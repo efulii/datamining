@@ -5,6 +5,8 @@ Defterin Hazırlık + Bölüm 1 kısmı Kübra'nın V2 defteriyle (ve `BIL545_Pr
 
 **Ortam:** scikit-learn 1.9.1, pandas 3.0.5, `SEED = 42`. Bütün değerlendirmeler `CV_GRUP` ile (ev sahibine göre katmanlı gruplu bölme, 5 kat × 5 tekrar). Ölçüt makro F1.
 
+> **Not (2026-11-15):** Ekibin birleşik defteri `proje1/BIL545_Proje1_Birlesik.ipynb` Colab'da **scikit-learn 1.6.1 / pandas 2.2.3** ile çalıştırıldı. `StratifiedGroupKFold` bölmeleri sürüme bağlı olduğu için oradaki Bölüm 2 sayıları bu sayfadakilerden 0,002–0,005 kadar farklı (ör. RF 0,663 ± 0,014, HistGB 0,667 ± 0,015; HistGB − RF için 5×2 t p = 0,45). Birleşik defterdeki Bölüm 2 yorumları o defterin kendi çıktılarına göre yazıldı. Sonuçlar iki sürümde de aynı: topluluklar önde, HistGB − RF farkı anlamlı değil, RF − LR anlamlı.
+
 ## Sonuç özeti
 
 | Bölüm | Sonuç |
