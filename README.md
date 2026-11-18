@@ -6,13 +6,13 @@
 **Grup tipi:** 5 kişi (temel kapsam + Ek paket 1 + Ek paket 2)
 
 ## Grup
-| | Ad Soyad | Öğrenci no | GitHub |
-|---|---|---|---|
-| Üye 1 | | | |
-| Üye 2 | | | |
-| Üye 3 | | | |
-| Üye 4 | | | |
-| Üye 5 | | | |
+| | Ad Soyad | Öğrenci No |
+|---|---|---|
+| Üye 1 | Nurseda Akgül | 244329048 |
+| Üye 2 | Kübra Girit Kopuz | 244329057 |
+| Üye 3 | Barış Refik Aykent | 244329058 |
+| Üye 4 | Elif Öztürk | 244329059 |
+| Üye 5 | Alicem Elverdi | 244329066 |
 
 **Grup adı:** Grup04  
 **İletişim sorumlusu:** …
