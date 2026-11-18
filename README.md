@@ -1,7 +1,7 @@
 # BIL545 · Veri Madenciliğinde İleri Konular · 2026–2027 Güz
 
 **Konu:** 9.19 İstanbul'da Airbnb ilanları  
-**Soru (tek cümle):** _…_  
+**Soru (tek cümle):** Bir ilanın yapısal, konum ve ev sahibi özelliklerinden fiyat dilimi (ucuz / orta / pahalı) ne kadar doğru tahmin edilebilir ve bunu hangi özellikler belirler?  
 **Hedef:** Fiyat dilimi (`price` sütunundan türetilen sınıflar)  
 **Grup tipi:** 5 kişi (temel kapsam + Ek paket 1 + Ek paket 2)
 
