@@ -15,7 +15,7 @@
 | Üye 5 | Alicem Elverdi | 244329066 |
 
 **Grup adı:** Grup04  
-**İletişim sorumlusu:** …
+**İletişim sorumlusu:** Barış Refik Aykent
 
 ## Veri kümesi ve lisans
 | Alan | Bilgi |
