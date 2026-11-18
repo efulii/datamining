@@ -33,7 +33,7 @@ https://data.insideairbnb.com/turkey/marmara/istanbul/<SNAPSHOT>/data/listings.c
 ```
 
 ## Defterlerin çalıştırılması
-1. `proje1/BIL545_Proje1.ipynb` dosyasını Colab'da açın.
+1. `proje1/BIL545_Proje1_Birlesik.ipynb` dosyasını Colab'da açın.
 2. **Çalışma Zamanı → Tümünü çalıştır**. Sürümler ilk hücrede yazdırılır, tohum `SEED = 42`.
 3. Proje 2, Proje 1'in çıktılarını (`p1_temiz_veri.csv`, `p1_hat.joblib`) kullanır.
 
