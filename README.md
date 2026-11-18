@@ -32,8 +32,6 @@ Veri depoya konmaz. Defterin "Veriyi yükleme" hücresi dosyayı şu adresten in
 https://data.insideairbnb.com/turkey/marmara/istanbul/<SNAPSHOT>/data/listings.csv.gz
 ```
 
-Inside Airbnb eski anlık görüntüleri bir süre sonra kaldırabilir. Bu durumda grubun sakladığı kopyayı Colab'a `listings.csv.gz` adıyla yükleyin.
-
 ## Defterlerin çalıştırılması
 1. `proje1/BIL545_Proje1.ipynb` dosyasını Colab'da açın.
 2. **Çalışma Zamanı → Tümünü çalıştır**. Sürümler ilk hücrede yazdırılır, tohum `SEED = 42`.
