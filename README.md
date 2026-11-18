@@ -14,7 +14,7 @@
 | Üye 4 | | | |
 | Üye 5 | | | |
 
-**Grup adı:** …  
+**Grup adı:** Grup04  
 **İletişim sorumlusu:** …
 
 ## Veri kümesi ve lisans
