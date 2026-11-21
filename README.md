@@ -43,7 +43,22 @@ https://data.insideairbnb.com/turkey/marmara/istanbul/<SNAPSHOT>/data/listings.c
 | `proje2/` | Proje 2 defteri (final) | 14. hafta |
 
 ## Sonuç özeti
-_Proje 1 tesliminde doldurulacak._
+İstanbul'daki 24.553 Airbnb ilanını fiyatına göre üç dilime ayırdık (ucuz < 2.750 TL, orta, pahalı ≥ 5.100 TL) ve ilanın özelliklerinden hangi dilimde olduğunu tahmin etmeye çalıştık. Kısaca öğrendiklerimiz:
+
+| | Ne bulduk? |
+|---|---|
+| **En iyi skor** | Rastgele orman makro F1'de **0,663**, yani ilanların yaklaşık üçte ikisini doğru dilime koyuyor. Rastgele tahmin 0,334'te kalıyor. Gradyan artırma biraz daha yüksek çıktı (0,667), ama testlerde bu farkın tesadüf olabileceği görüldü; bu yüzden ormanı seçtik. |
+| **En zor dilim** | Orta dilim. Hem ucuzla hem pahalıyla sınırı olduğu için model en çok burada karışıyor. Ucuzu pahalı sanma gibi büyük hatalar ise az. |
+| **Fiyatı en çok belirleyenler** | En az kaç gece kalınması gerektiği (aylık kiralanan evler gecelik hesapta çok daha ucuz görünüyor), evin büyüklüğü (kapasite, yatak odası), lisans durumu ve konum. |
+| **En büyük tuzak** | Aynı ev sahibinin birbirine çok benzeyen ilanları var. Bunlar hem eğitime hem teste düşerse model ezberleyip skoru yaklaşık **8 puan** şişiriyor. Bu yüzden bütün deneylerde veriyi ev sahibine göre böldük. |
+| **İstatistik testler** | İlanları birbirinden bağımsız sayan testler olmayan bir farkı "anlamlı" gösterdi. Ev sahibini hesaba katan testlerde bu fark kayboldu. |
+| **Birliktelik kuralları** | Örneğin "en az 100 gece → ucuz" ve "kısa kalış + 3'ten fazla yatak odası → pahalı" gibi kurallar, modelin önemli bulduğu özelliklerle aynı hikâyeyi anlatıyor. Weka aynı kuralları buldu. |
+| **Ek paket 1** | Budanmış küçük bir ağaç (36 yaprak), 4.000'den fazla yapraklı budanmamış ağaçtan daha iyi. Ormanın kendi OOB skoru gerçek test skorundan çok daha iyimser (0,754'e karşı 0,659). Hiçbir anlamı olmayan rastgele bir sütun bile Gini öneminde ortalarda çıkabiliyor. |
+| **Ek paket 2** | Öznitelik seçimi ormanı iyileştirmedi. En iyi durumda (ormanın kendi önemiyle 30 sütun) skor aynı kaldı, diğer yöntemlerde düştü. |
+
+**Sınırlar:** Elimizdeki fiyat, ev sahibinin istediği fiyat; gerçekten kiralanan fiyatı ya da doluluğu bilmiyoruz. Veri tek bir günün (25 Eylül 2026) fotoğrafı. Bulduklarımız ilişki, neden-sonuç değil: büyük bir ev açmak fiyatı yükseltmiyor, büyük evler zaten pahalı.
+
+Ayrıntılar, grafikler ve bütün sayılar `proje1/BIL545_Proje1_Birlesik.ipynb` defterinde.
 
 ## Katkı beyanı
 _Ayrıntısı defterlerin sonundaki "Katkı beyanı" bölümündedir._
