@@ -2,6 +2,18 @@
 
 Teslim ve sunum: **14. hafta**. Ortak defter: [`BIL545_Proje2.ipynb`](BIL545_Proje2.ipynb) · [Colab'da aç](https://colab.research.google.com/github/efulii/datamining/blob/main/proje2/BIL545_Proje2.ipynb)
 
+## Proje 1'den gelenler (`veri/`)
+
+| Dosya | İçerik |
+|---|---|
+| `p1_temiz_veri.csv` | 24.553 ilan: model girdileri, hedef (`y`), `host_id`, bağlam ve kat dışı tahminler (`p1_oof_*`) |
+| `p1_hat.joblib` | Proje 1 modeli: ön işleme + rastgele orman (300 ağaç), bütün veride eğitilmiş |
+| `p1_protokol.json` | Eşikler, öznitelikler, bölme, skorlar, sürümler, uyarılar |
+
+Teslim defterinin aynı sürümlerle (scikit-learn 1.6.1, pandas 2.2.3, numpy 2.4.6) yeniden çalıştırılmasıyla üretildi: makro F1 0,663 ± 0,014, kat dışı 0,664 (teslim defteriyle aynı). Ortak defterin "Proje 1'den devralınanlar" kod hücresi bu dosyaları buradan indirir. Hata analizlerinde son modelin eğitim ilanlarına tahmini değil, **kat dışı tahminler** kullanılmalı.
+
+Veri: [Inside Airbnb](https://insideairbnb.com/), İstanbul, 25.09.2026 · CC BY 4.0.
+
 ## Görev dağılımı
 
 | Bölüm | Konu | Sorumlu |
@@ -14,6 +26,6 @@ Teslim ve sunum: **14. hafta**. Ortak defter: [`BIL545_Proje2.ipynb`](BIL545_Pro
 
 ## Çalışma düzeni
 
-1. Herkes kendi bölümünü kendi defterinde çalışır ve **kendi GitHub hesabından** yükler (`proje2/BIL545_Proje2_<Bölüm>_<Ad>.ipynb`). Katkı puanının %25'i commit geçmişine bakıyor.
+1. Herkes kendi bölümünü kendi defterinde çalışır (`proje2/BIL545_Proje2_<Bölüm>_<Ad>.ipynb`).
 2. Ortak defter (`BIL545_Proje2.ipynb`) şablondur; bölümler hazır olunca burada birleştirilir. Birleşik deftere herkes yalnız kendi hücrelerini koyar.
 3. Colab'dan GitHub'a kaydetmek için: **Dosya → GitHub'a bir kopya kaydet** → depo `efulii/datamining`, dal `main`, yol `proje2/<dosya adı>.ipynb`.
