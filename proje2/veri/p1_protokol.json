@@ -56,20 +56,20 @@
     "on_isleme": "medyan doldurma + add_indicator + StandardScaler; bire-bir kodlama; mulk_tipi nadir (<30) birleşik"
   },
   "model": {
-    "ad": "Rastgele orman · 300 ağaç",
+    "ad": "Rastgele orman · 150 ağaç",
     "parametreler": {
       "max_features": "sqrt",
       "min_samples_leaf": 2,
-      "n_estimators": 300,
+      "n_estimators": 150,
       "random_state": 42
     }
   },
   "degerlendirme": {
     "bolme": "StratifiedGroupKFold(groups=host_id), 5 kat × 5 tekrar, tohum 42–46 (CV_GRUP)",
     "olcut": "f1_macro (ikincil: balanced_accuracy)",
-    "makro_F1_ort": 0.6633,
-    "makro_F1_std": 0.014,
-    "dengeli_dogruluk_ort": 0.6631,
+    "makro_F1_ort": 0.6624,
+    "makro_F1_std": 0.0142,
+    "dengeli_dogruluk_ort": 0.6622,
     "baseline_stratified": 0.3344,
     "oof_makro_F1_ilk_tur": 0.6641
   },
@@ -78,7 +78,7 @@
     "scikit-learn": "1.6.1",
     "pandas": "2.2.3",
     "numpy": "2.4.6",
-    "uretim": "Teslim defterinin (Grup04_resmi_depo/proje1) 0–2.5 hücreleri, Colab'daki sürümlerle (scikit-learn 1.6.1, pandas 2.2.3, numpy 2.4.6) yeniden çalıştırıldı; sonuçlar teslim defterinin Colab çıktılarıyla aynı (makro F1 0,663 ± 0,014; kat dışı 0,664)."
+    "uretim": "Teslim defterinin (Grup04_resmi_depo/proje1) 0–2.5 hücreleri, Colab'daki sürümlerle (scikit-learn 1.6.1, pandas 2.2.3, numpy 2.4.6) ve tek değişiklikle (ağaç sayısı 150) yeniden çalıştırıldı."
   },
   "uyarilar": [
     "Hata analizleri p1_oof_* sütunlarıyla yapılmalı; p1_hat.joblib'in eğitim ilanlarına tahmini ezber içerir.",
@@ -86,5 +86,23 @@
     "Kök ayrım 'en az konaklama ≤ 20 gece' (2.2): 100 gecelik teklifler ayrı bir alt grup olarak incelenmeli.",
     "HistGB − RF farkı anlamlı değil (2.4); model seçimi skora dayanmıyor.",
     "CV_GRUP bölmeleri scikit-learn sürümüne bağlı; 1.6.1 dışında sayılar ~0,005 oynayabilir."
-  ]
+  ],
+  "duzeltme": {
+    "degisiklik": "Rastgele orman ağaç sayısı 300 → 150",
+    "gerekce": "Proje 1 Ek paket 1 (E1.2 doyum eğrisi): hata yaklaşık 150 ağaçta doyuyor; Proje 2'de model defalarca yeniden eğitileceği için süre yarıya iniyor.",
+    "etki": {
+      "makro_F1_25_bolme": {
+        "300_agac": 0.6633,
+        "150_agac": 0.6624
+      },
+      "kat_disi_makro_F1": {
+        "300_agac": 0.6641,
+        "150_agac": 0.6641
+      },
+      "model_dosyasi_MB": {
+        "300_agac": 37.4,
+        "150_agac": 18.6
+      }
+    }
+  }
 }

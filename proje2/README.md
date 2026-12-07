@@ -7,10 +7,18 @@ Teslim ve sunum: **14. hafta**. Ortak defter: [`BIL545_Proje2.ipynb`](BIL545_Pro
 | Dosya | İçerik |
 |---|---|
 | `p1_temiz_veri.csv` | 24.553 ilan: model girdileri, hedef (`y`), `host_id`, bağlam ve kat dışı tahminler (`p1_oof_*`) |
-| `p1_hat.joblib` | Proje 1 modeli: ön işleme + rastgele orman (300 ağaç), bütün veride eğitilmiş |
+| `p1_hat.joblib` | Proje 1 modeli: ön işleme + rastgele orman (**150 ağaç**), bütün veride eğitilmiş |
 | `p1_protokol.json` | Eşikler, öznitelikler, bölme, skorlar, sürümler, uyarılar |
 
-Teslim defterinin aynı sürümlerle (scikit-learn 1.6.1, pandas 2.2.3, numpy 2.4.6) yeniden çalıştırılmasıyla üretildi: makro F1 0,663 ± 0,014, kat dışı 0,664 (teslim defteriyle aynı). Ortak defterin "Proje 1'den devralınanlar" kod hücresi bu dosyaları buradan indirir. Hata analizlerinde son modelin eğitim ilanlarına tahmini değil, **kat dışı tahminler** kullanılmalı.
+Teslim defterinin aynı sürümlerle (scikit-learn 1.6.1, pandas 2.2.3, numpy 2.4.6) yeniden çalıştırılmasıyla üretildi. **Tek değişiklik: ağaç sayısı 300 → 150.** Gerekçe Proje 1 Ek paket 1'in doyum eğrisi (E1.2): hata yaklaşık 150 ağaçta doyuyor; Proje 2'de model defalarca yeniden eğitileceği için süre yarıya iniyor.
+
+| | 300 ağaç (Proje 1 teslim) | 150 ağaç (Proje 2) |
+|---|---|---|
+| Makro F1, 25 bölme | 0,663 ± 0,014 | 0,662 ± 0,014 |
+| Kat dışı makro F1 | 0,664 | 0,664 |
+| Model dosyası | 37 MB | 19 MB |
+
+Bu değişiklik ortak defterin "Proje 1'den devralınanlar ve düzeltmeler" bölümünde raporlanmalı. Ortak defterin "Proje 1'den devralınanlar" kod hücresi bu dosyaları buradan indirir. Hata analizlerinde son modelin eğitim ilanlarına tahmini değil, **kat dışı tahminler** kullanılmalı.
 
 Veri: [Inside Airbnb](https://insideairbnb.com/), İstanbul, 25.09.2026 · CC BY 4.0.
 
