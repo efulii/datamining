@@ -22,6 +22,16 @@ Bu değişiklik ortak defterin "Proje 1'den devralınanlar ve düzeltmeler" böl
 
 Veri: [Inside Airbnb](https://insideairbnb.com/), İstanbul, 25.09.2026 · CC BY 4.0.
 
+## Bölüm 1'den gelenler (Ek paket 1 için)
+
+| Dosya | İçerik |
+|---|---|
+| `veri/b1_kumeler.csv` | 24.553 ilan: `id`, `kume_no` (1–4), `kume` (ad). `p1_temiz_veri.csv` ile `id` üzerinden birleşir |
+
+Kümeler: K1 Az donanımlı küçük (5.961), K2 Donanımlı küçük (10.617), K3 Aile tipi daire (6.021), K4 Büyük grup evi (1.954). Ayar: `kapasite, yatak_odasi, yatak, banyo_sayisi, olanak_sayisi` → medyan doldurma → log1p → StandardScaler → KMeans(k=4, n_init=10, random_state=42); numaralar ortalama kapasiteye göre. Ayrıntı: [`BIL545_Proje2_Bolum1_Baris.ipynb`](BIL545_Proje2_Bolum1_Baris.ipynb) (1.4 ve "Ek paket 1 için çıktı").
+
+**E1.2 uyarısı:** Bu dosya bütün veride kurulmuş kümeleri içerir; E1.1 (kümelere göre hata) ve E1.3 için uygundur. E1.2'de küme etiketini öznitelik yaparken aynı adımlar hattın içinde, her katta yalnız eğitim kısmında öğrenilmelidir, yoksa sızıntı olur.
+
 ## Görev dağılımı
 
 | Bölüm | Konu | Sorumlu |
