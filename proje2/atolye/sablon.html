@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İstanbul Kümeleme Atölyesi</title>
+<meta name="claude:search" content="Proje 2 Bölüm 1 için etkileşimli kümeleme atölyesi: İstanbul Airbnb ilanlarını evin yapısına göre kümeler. Hopkins istatistiği, Ben-Hur kararlılık analizi, k-ortalamalar ile HDBSCAN karşılaştırması ve fiyat dilimiyle dış doğrulama ayarları değiştirilerek denenir. Kutu grafikleri, harita ve tablolarla bir laboratuvar tezgâhı gibi çalışır.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning tool, sibling of the Proje 1 fiyat atölyesi: calm, exact, one dataset on the bench
+   IDEA a survey sheet: the city's listings sorted into piles; each step a numbered plate of the survey
+   PICTURE per step the live result: Hopkins dial, stability box plots, PCA piles, cluster maps
+   COLOUR land #fbfbf2 ground, sea #bfe3ee band, ink #13242e; clusters in the notebook's matplotlib colours
+   TYPE Overpass 800 titles/figures, Overpass text · LAYOUT controls 330px left, result right; phone: result then controls */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--sea:light-dark(#bfe3ee,#123544);--card:light-dark(#fff,#132a35);--ink:light-dark(#13242e,#e6f0f2);--mut:light-dark(#4f6470,#9fb4bd);--line:light-dark(#d9dfd6,#26404c);--t0:light-dark(#1f7a99,#5cc0e0);--t1:light-dark(#a8551b,#e39a5f);--t2:light-dark(#d6127e,#ff6fb4);--bad:light-dark(#b3261e,#ff8a80);--badbg:light-dark(#fde8e6,#3a1714);--ok:light-dark(#e6f3f6,#163a47)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}html{scroll-padding-top:72px}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3.5vw,44px) max(4vw,16px)}.wrap{max-width:1280px;margin:0 auto}
+h2{font-weight:800;font-size:24px;line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}h3{font-size:16px;margin:0 0 8px;font-weight:600}
+a{color:var(--t0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--sea)}.top h1{font-weight:800;font-size:clamp(30px,5vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+.top p{margin:0;max-width:76ch}.src{color:var(--mut);font-size:14px;margin-top:8px!important}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.links a{font:600 14px Overpass,sans-serif;padding:7px 12px;border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;border:1.5px solid var(--line);min-height:36px}
+.links a:hover{border-color:var(--ink)}
+.okuma{margin-top:14px;max-width:96ch;font-size:15px}.okuma summary{font-weight:600;cursor:pointer;min-height:32px}
+nav.steps{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.steps .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px max(4vw,16px)}
+nav.steps a{flex:none;font:600 15px Overpass,sans-serif;padding:8px 14px;border-radius:10px;color:var(--ink);text-decoration:none;min-height:40px}
+nav.steps a[aria-current=page]{background:var(--ink);color:var(--bg)}
+@media(max-width:900px){nav.steps{position:static}}
+</style>
+<header class="band top"><div class="wrap">
+  <h1>İstanbul kümeleme atölyesi</h1>
+  <p>Proje 2 · Bölüm 1. 24.553 İstanbul ilanını yalnız <b>evin yapısına</b> bakarak (kapasite, yatak odası, yatak, banyo, olanak sayısı) gruplara ayır. Ayarı değiştir, sonucun nasıl değiştiğini gör, defterdeki sonuçla karşılaştır. k-ortalamalar, Hopkins ve kararlılık analizi tarayıcında hesaplanır; HDBSCAN defterden gelir.</p>
+  <p class="src">Veri: Inside Airbnb, İstanbul, 25 Eylül 2026 (CC BY 4.0) · Proje 1'in temizlenmiş verisi · Defter sürümü {{COMMIT}} · <span id="nInfo">Veri yükleniyor…</span></p>
+  <div class="links">
+    <a href="https://github.com/efulii/datamining/tree/main/proje2" target="_blank" rel="noopener">GitHub · proje2 ↗</a>
+    <a href="https://github.com/efulii/datamining/blob/main/proje2/BIL545_Proje2_Bolum1_Baris.ipynb" target="_blank" rel="noopener">Bölüm 1 defteri ↗</a>
+    <a href="https://colab.research.google.com/github/efulii/datamining/blob/main/proje2/BIL545_Proje2_Bolum1_Baris.ipynb" target="_blank" rel="noopener">Colab'da aç ↗</a>
+    <a href="https://github.com/efulii/datamining/blob/main/proje2/veri/b1_kumeler.csv" target="_blank" rel="noopener">b1_kumeler.csv ↗</a>
+    <a href="https://claude.ai/artifact/AY18JALeHhx2DQhFs5dADJ" target="_blank" rel="noopener">Proje 1 fiyat atölyesi ↗</a>
+  </div>
+  <details class="okuma"><summary>Okuma notu · Ben-Hur, Elisseeff ve Guyon (2002)</summary>{{OKUMA}}</details>
+</div></header>
+<nav class="steps" aria-label="Adımlar"><div class="wrap">
+  <a href="#e11">1.1 Eğilim ve ölçekleme</a><a href="#e12">1.2 k seçimi</a><a href="#e13">1.3 İki yöntem</a><a href="#e14">1.4 Profiller ve savunma</a><a href="#varsayim">Varsayım defteri</a>
+</div></nav>
+
+<style>
+.bench{display:grid;grid-template-columns:330px minmax(0,1fr);grid-template-areas:"ctl res";gap:24px;align-items:start}
+.ctl{grid-area:ctl;display:grid;gap:16px;position:sticky;top:70px}.res{grid-area:res;display:grid;gap:16px}
+@media(max-width:900px){.bench{grid-template-columns:minmax(0,1fr);grid-template-areas:"res" "ctl"}.ctl{position:static}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.lbl{font-size:14px;color:var(--mut);margin:0 0 6px}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{flex:1;font:600 14px Overpass,sans-serif;min-height:44px;border:0;background:transparent;color:var(--ink);cursor:pointer;padding:6px 6px;line-height:1.2}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:600 14px Overpass,sans-serif;min-height:38px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.chip.leak{border-style:dashed;border-color:var(--bad)}.chip.geo{border-style:dashed;border-color:var(--t1)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--t2);outline-offset:2px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer}.chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--t0)}
+input[type=range]{width:100%;accent-color:var(--t0);min-height:32px}
+.btn{font:600 14px Overpass,sans-serif;min-height:40px;padding:6px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btn:hover,.chip:hover{border-color:var(--ink)}
+.pbtn{font:800 16px Overpass,sans-serif;min-height:48px;padding:8px 18px;border-radius:10px;border:0;background:var(--t2);color:#fff;cursor:pointer}
+.pbtn:disabled{opacity:.55;cursor:wait}
+.inl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.st{font-size:14px;color:var(--mut);margin:0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.6em,1fr));gap:10px}
+.f1{border-left:3px solid var(--line);padding:2px 0 2px 10px}.f1.k{border-color:var(--t2)}
+.f1 small{display:block;font-size:13px;color:var(--mut)}.f1 i{font-style:normal;font-size:13px;color:var(--mut);display:block}
+.f1 b{font-weight:800;font-size:clamp(22px,3vw,28px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.read{margin:0;padding:10px 14px;border-radius:10px;background:var(--ok);font-size:15px}
+.warn{margin:0;padding:10px 14px;border-radius:10px;background:var(--badbg);border-left:4px solid var(--bad);font-size:15px}
+.yorum{border-left:4px solid var(--t0)}.yorum h3{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.yorum h3 small{font-weight:400;color:var(--mut);font-size:13px}
+.yorum p{margin:0 0 10px;max-width:80ch}.yorum p:last-child{margin:0}
+.ders{border-left:4px solid var(--t1)}.ders p{margin:0 0 8px;max-width:80ch}.ders p:last-child{margin:0}
+.fig{position:relative;height:clamp(280px,36vw,380px)}.fig>svg,.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}th{color:var(--mut);font-weight:600}
+tr.on td{font-weight:800}
+.sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.stk{display:grid;gap:6px}.stk .r{display:grid;grid-template-columns:minmax(6em,13em) minmax(0,1fr);gap:8px;align-items:center;font-size:14px}
+.stk .bar{display:flex;height:22px;border-radius:4px;overflow:hidden}
+.stk .bar span{display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden}
+.maps{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.maps figure{margin:0}.maps canvas{width:100%;aspect-ratio:1;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.maps figcaption{font-size:13px;color:var(--mut);line-height:1.3;margin-top:4px}
+.step[hidden]{display:none}
+.leg{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--mut)}
+.proje{display:grid;gap:6px;padding:10px 12px;border:1px dashed var(--line);border-radius:10px;font-size:14px}
+.proje code{font-size:13px;overflow-wrap:anywhere}
+ul.vd{margin:0;padding-left:20px}ul.vd li{margin:8px 0;max-width:90ch}
+@media(max-width:600px){table{font-size:13px}th,td{padding:5px 4px}}
+</style>
+<main>
+
+<!-- 1.1 -->
+<section class="band step" id="e11"><div class="wrap">
+<h2>1.1 Veri kümelenmeye eğilimli mi?</h2>
+<div class="bench">
+ <aside class="ctl" aria-label="1.1 ayarları">
+  <div class="box" style="display:grid;gap:14px">
+   <div><p class="lbl">Ölçekleme</p><div class="seg" data-g="h_olc"><button data-v="yok">Ölçeksiz</button><button data-v="std">Standard&shy;Scaler</button><button data-v="log" aria-pressed="true">log1p + Std</button></div></div>
+   <div><p class="lbl">Rastgele noktaların kutusu</p><div class="seg" data-g="h_kutu"><button data-v="0">en küçük–en büyük</button><button data-v="1" aria-pressed="true">%1–99 aralığı</button></div></div>
+   <div><p class="lbl">Uzaklığın üssü</p><div class="seg" data-g="h_us"><button data-v="0" aria-pressed="true">yok (u, w)</button><button data-v="1">d üssü (uᵈ, wᵈ)</button></div></div>
+   <label class="chk"><input type="checkbox" id="h_tit" checked> Tekrarlı satırlara küçük titreşim (%1 std)</label>
+   <div class="inl"><button class="pbtn" id="h_run">Hesapla</button><span class="st" id="h_st"></span></div>
+   <div class="inl"><button class="btn" id="h_proje">Projedeki ayar</button><button class="btn" id="h_kitap">Ders kitabı formülü</button></div>
+   <p class="st">Her hesap 400 rastgele nokta × 3 tekrar kullanır (defterde 1.227 × 20). Bu yüzden sonuçlar defterdekinden biraz oynar.</p>
+  </div>
+ </aside>
+ <div class="res">
+  <div class="box"><h3 id="h_title">Hopkins istatistiği</h3><div class="figs" id="h_figs"></div>
+   <div class="fig" style="height:120px;margin-top:10px"><svg id="h_svg" role="img" aria-label="H ve H₀ değerlerinin 0,5 ile 1 arasındaki ölçek üzerindeki yeri"></svg></div></div>
+  <p class="read" id="h_read">Ayarı seç ve “Hesapla”ya bas.</p>
+  <div class="box ders"><h3>Nasıl okunur?</h3>
+   <p><b>H = Σu / (Σu + Σw)</b>. <i>u</i>: kutunun içine rastgele atılan bir noktadan en yakın ilana uzaklık. <i>w</i>: rastgele seçilen bir ilandan en yakın başka ilana uzaklık. Veri kümeliyse ilanlar birbirine yakındır (w küçük), rastgele noktalar ise boşluklara düşer (u büyük). Bu durumda H 1'e yaklaşır. Veri rastgele dağılmışsa H ≈ 0,5 olur.</p>
+   <p><b>H₀ (sütunlar karıştırılmış):</b> Her sütun kendi içinde karıştırılır. Böylece sütunlar arası ilişki bozulur ama her sütunun dağılımı (yığılmalar, uç değerler) aynı kalır. <b>H − H₀ farkı</b> gerçek çok boyutlu yapının payını gösterir.</p>
+  </div>
+  <div class="box"><h3>En sık ev tipleri (kişi/oda/yatak/banyo)</h3><div class="scroll"><table id="h_tip"></table></div></div>
+  <div class="box"><h3>Defterdeki sonuç (1.227 nokta × 20 tekrar)</h3><div class="scroll"><table id="h_ref"></table></div></div>
+  <div class="box yorum"><h3>Yorum <small>defterden</small></h3>{{Y11}}</div>
+ </div>
+</div></div></section>
+
+<!-- 1.2 -->
+<section class="band step" id="e12" hidden><div class="wrap">
+<h2>1.2 Kaç küme? Kararlılık ve dirsek</h2>
+<div class="bench">
+ <aside class="ctl" aria-label="1.2 ayarları">
+  <div class="box" style="display:grid;gap:14px">
+   <div><p class="lbl">Ölçekleme</p><div class="seg" data-g="k_olc"><button data-v="yok">Ölçeksiz</button><button data-v="std">Standard&shy;Scaler</button><button data-v="log" aria-pressed="true">log1p + Std</button></div></div>
+   <div><p class="lbl">Kümelenen sütunlar</p><div class="chips" id="k_cols"></div></div>
+   <div><p class="lbl">Her k için alt örnek çifti: <b id="k_tv">20</b></p><input type="range" id="k_tek" min="5" max="50" step="5" value="20" aria-label="Tekrar sayısı"></div>
+   <div class="inl"><button class="pbtn" id="k_run">Çalıştır</button><span class="st" id="k_st"></span></div>
+   <div class="inl"><button class="btn" id="k_ref">Defterdeki sonucu göster</button></div>
+   <p class="st">Her tekrar: ilanların rastgele %80'iyle iki ayrı k-ortalamalar kurulur, ikisinde de bulunan ilanlarda Jaccard benzerliği ölçülür (1 = aynı bölme).</p>
+  </div>
+ </aside>
+ <div class="res">
+  <div class="box"><h3 id="k_title">Defterdeki sonuç · 50 alt örnek çifti</h3>
+   <div class="two"><div><p class="lbl">Kararlılık: her nokta bir alt örnek çifti</p><div class="fig"><svg id="k_box" role="img" aria-label="Her k için Jaccard benzerliklerinin kutu grafiği"></svg></div></div>
+   <div><p class="lbl">Dirsek: küme içi kareler toplamı (inertia)</p><div class="fig"><svg id="k_elb" role="img" aria-label="k'ya göre inertia çizgisi"></svg></div></div></div></div>
+  <p class="read" id="k_read"></p>
+  <div class="box"><div class="scroll"><table id="k_tab"></table></div></div>
+  <div class="box ders"><h3>Nasıl okunur?</h3><p><b>Benzetme:</b> Aynı sınıfı iki öğretmene ayrı ayrı “gruplara ayır” diyorsun, her biri öğrencilerin %80'ini görüyor. İkisi de aynı grupları kuruyorsa gruplar gerçektir. Her seferinde başka gruplar çıkıyorsa, veride olmayan bir ayrım zorlanıyordur. Doğru k'da noktalar 1'e yığılır, fazla k'da aşağı doğru dağılır.</p><p>Dene: olanak sayısını çıkar, ölçeklemeyi değiştir. Hangi k'nın kararlı kaldığına bak.</p></div>
+  <div class="box yorum"><h3>Yorum <small>defterden</small></h3>{{Y12}}</div>
+ </div>
+</div></div></section>
+
+<!-- 1.3 -->
+<section class="band step" id="e13" hidden><div class="wrap">
+<h2>1.3 İki yöntem: k-ortalamalar ve HDBSCAN</h2>
+<div class="bench">
+ <aside class="ctl" aria-label="1.3 ayarları">
+  <div class="box" style="display:grid;gap:14px">
+   <div><p class="lbl">HDBSCAN · en küçük küme boyutu</p><div class="seg" data-g="d_m"><button data-v="50">50</button><button data-v="100">100</button><button data-v="200" aria-pressed="true">200</button><button data-v="500">500</button><button data-v="1000">1000</button></div></div>
+   <label class="chk"><input type="checkbox" id="d_tit"> Titreşimli (yalnız 200 için hesaplandı)</label>
+   <p class="st">HDBSCAN tarayıcıda çalışamayacak kadar ağır. Bu sonuçlar defterde, aynı veri ve aynı ölçeklemeyle (log1p + Std) hesaplandı. Grafik 4.000 ilanlık bir örneklemdir; noktalar üst üste binmesin diye hafif titreşimle çizildi.</p>
+  </div>
+ </aside>
+ <div class="res">
+  <div class="box"><div class="figs" id="d_figs"></div></div>
+  <div class="box"><div class="two">
+   <div><p class="lbl">k-ortalamalar (k=4)</p><div class="fig"><canvas id="d_km" role="img" aria-label="k-ortalamalar kümeleri, iki ana bileşen düzleminde"></canvas></div></div>
+   <div><p class="lbl" id="d_lbl">HDBSCAN</p><div class="fig"><canvas id="d_hd" role="img" aria-label="HDBSCAN kümeleri ve gürültü, iki ana bileşen düzleminde"></canvas></div></div>
+  </div><p class="st" id="d_pc"></p></div>
+  <p class="read" id="d_read"></p>
+  <div class="box"><h3>HDBSCAN'in en büyük 5 kümesi</h3><div class="scroll"><table id="d_big"></table></div></div>
+  <div class="box"><h3>Tarama: en küçük küme boyutu</h3><div class="scroll"><table id="d_sweep"></table></div></div>
+  <div class="box ders"><h3>Nasıl okunur?</h3><p>Dikey şeritlerin her biri bir ev tipidir (ör. “2/1/1/1”). Şerit içindeki dikey yayılma olanak sayısından gelir. Yoğunluk temelli bir yöntem her yoğun şeridi bir “küme” sayar. <b>Benzetme:</b> Otoparkta 600 beyaz Clio varsa, bu bir “segment” değil, popüler bir modeldir.</p></div>
+  <div class="box yorum"><h3>Yorum <small>defterden</small></h3>{{Y13}}</div>
+ </div>
+</div></div></section>
+
+<!-- 1.4 -->
+<section class="band step" id="e14" hidden><div class="wrap">
+<h2>1.4 Kümeler kim, gerçek mi?</h2>
+<div class="bench">
+ <aside class="ctl" aria-label="1.4 ayarları">
+  <div class="box" style="display:grid;gap:14px">
+   <div><p class="lbl">Küme sayısı k: <b id="p_kv">4</b></p><input type="range" id="p_k" min="2" max="8" value="4" aria-label="Küme sayısı"></div>
+   <div><p class="lbl">Kümelenen sütunlar</p><div class="chips" id="p_cols"></div></div>
+   <div><p class="lbl">Ölçekleme</p><div class="seg" data-g="p_olc"><button data-v="yok">Ölçeksiz</button><button data-v="std">Standard&shy;Scaler</button><button data-v="log" aria-pressed="true">log1p + Std</button></div></div>
+   <div class="proje"><b>Projedeki ayar</b><code>5 yapı sütunu · medyan doldurma · log1p + StandardScaler · KMeans(k=4, n_init=10, random_state=42)</code><span class="st" id="p_durum"></span><button class="btn" id="p_proje">Projedeki ayarı yükle</button></div>
+   <p class="st">Kesikli kenarlı seçenekler bilerek konuldu: <b>konum</b> kümeleri haritaya böler, <b>fiyat</b> ise sızıntıyı gösterir.</p>
+  </div>
+ </aside>
+ <div class="res">
+  <div class="box"><h3 id="p_title">Kümeler kuruluyor…</h3><div class="figs" id="p_figs"></div></div>
+  <p class="warn" id="p_warn" hidden></p>
+  <p class="read" id="p_read"></p>
+  <div class="box"><h3>Profil (medyanlar)</h3><div class="scroll"><table id="p_prof"></table></div></div>
+  <div class="box"><h3>Fiyat dilimi dağılımı <small class="st" id="p_fnot">· fiyat kümelemede kullanılmadı</small></h3><div class="stk" id="p_stk"></div>
+   <div class="leg" style="margin-top:8px"><span><i class="sw" style="background:#1f7a99"></i>ucuz</span><span><i class="sw" style="background:#c9822e"></i>orta</span><span><i class="sw" style="background:#d6127e"></i>pahalı</span></div></div>
+  <div class="box"><h3>Fiyat dilimiyle ilişkinin gücü (Cramér's V)</h3><div id="p_v"></div><p class="st" style="margin-top:6px">Kıyas: aynı işi tek bir sütun (kapasiteyi 1–2 / 3–4 / 5–6 / 7+ diye bölmek) ne kadar yapıyor? 24.553 ilanla her fark “anlamlı” çıkar; bu yüzden p-değeri değil, ilişkinin gücü.</p></div>
+  <div class="box"><h3>Harita</h3><div class="maps" id="p_maps"></div></div>
+  <div class="box yorum"><h3>Yorum <small id="p_ynot">defterden · projedeki ayar için</small></h3>{{Y14}}</div>
+ </div>
+</div></div></section>
+
+<section class="band step" id="varsayim" hidden><div class="wrap">
+ <h2>Varsayım defteri · Bölüm 1 satırları</h2>
+ <div class="box">{{VARSAYIM}}</div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap st">BIL545 Grup04 · Proje 2 · Bölüm 1 Kümeleme (Barış Aykent). Hesaplar scikit-learn'ün k-ortalamalar (k-means++), Hopkins ve Ben-Hur adımlarını izleyen tarayıcı koduyla yapılır. Projedeki ayarda 1.4 defterin küme etiketlerini birebir kullanır; başka ayarlarda kümeler tarayıcıda kurulur.</div></footer>
+
+<script src="motor.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s), RENK = ['#1f77b4','#ff7f0e','#2ca02c','#d62728','#9467bd','#8c564b','#e377c2','#17becf'], DR = ['#1f7a99','#c9822e','#d6127e'];
+const fmt = (x, n = 3) => x.toLocaleString('tr-TR', { minimumFractionDigits: n, maximumFractionDigits: n });
+const tam = x => Math.round(x).toLocaleString('tr-TR');
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim() || '#888';
+const renkCoz = (() => { const e = document.createElement('i'); e.style.display = 'none'; document.body.appendChild(e); return v => { e.style.color = `var(${v})`; return getComputedStyle(e).color; }; })();
+let V = null, X = null;
+const SUT = ['Kapasite', 'Yatak odası', 'Yatak', 'Banyo', 'Olanak', 'Konum', 'Fiyat'];
+const ADLAR = ['K1 Az donanımlı küçük', 'K2 Donanımlı küçük', 'K3 Aile tipi daire', 'K4 Büyük grup evi'];
+const sec = g => document.querySelector(`[data-g=${g}] [aria-pressed=true]`).dataset.v;
+document.querySelectorAll('.seg').forEach(s => s.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; s.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); s.dispatchEvent(new Event('degisti')); }));
+const segAyarla = (g, v) => document.querySelectorAll(`[data-g=${g}] button`).forEach(x => x.setAttribute('aria-pressed', x.dataset.v === String(v)));
+const bekle = () => new Promise(r => setTimeout(r, 20));
+function ciz(svg, fn) { const ro = new ResizeObserver(() => { const W = svg.clientWidth, H = svg.clientHeight; if (W) svg.innerHTML = fn(W, H); }); ro.observe(svg); svg._ro = ro; }
+function sutunlar(id, varsayilan, ekstra) {
+  const el = $(id), list = [0, 1, 2, 3, 4].concat(ekstra);
+  el.innerHTML = list.map(j => `<button class="chip${j === 5 ? ' geo' : j === 6 ? ' leak' : ''}" data-j="${j}" aria-pressed="${varsayilan.includes(j)}">${SUT[j]}</button>`).join('');
+  el.addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; const on = b.getAttribute('aria-pressed') !== 'true'; if (!on && el.querySelectorAll('[aria-pressed=true]').length <= 1) return; b.setAttribute('aria-pressed', on); el.dispatchEvent(new Event('degisti')); });
+  return () => [...el.querySelectorAll('[aria-pressed=true]')].map(b => +b.dataset.j);
+}
+// Konum iki sütundur (enlem, boylam)
+const genis = js => js.flatMap(j => j === 5 ? [5, 6] : j === 6 ? [7] : [j]);
+
+// ---------- 1.1 ----------
+function h11Ref() {
+  $('#h_ref').innerHTML = '<tr><th>Ölçekleme</th><th>H</th><th>H₀ (karıştırılmış)</th><th>Fark</th></tr>' +
+    [['Ölçeksiz', '0,872 ± 0,007', '0,840 ± 0,007', '0,032'], ['StandardScaler', '0,917 ± 0,009', '0,910 ± 0,005', '0,008'], ['log1p + StandardScaler', '0,940 ± 0,004', '0,909 ± 0,005', '0,031']]
+      .map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('') + '<tr><td>Kontrol: düzgün rastgele veri</td><td>0,497</td><td></td><td></td></tr>';
+  const say = new Map(); for (let i = 0; i < V.n; i++) { const k = [0, 1, 2, 3].map(j => V.X[j][i]).join('/'); say.set(k, (say.get(k) || 0) + 1); }
+  const top = [...say].sort((a, b) => b[1] - a[1]).slice(0, 6); let kum = 0;
+  $('#h_tip').innerHTML = '<tr><th>Tip</th><th>İlan</th><th>Pay</th><th>Birikimli</th></tr>' + top.map(([k, n]) => { kum += n; return `<tr><td>${k}</td><td>${tam(n)}</td><td>%${fmt(100 * n / V.n, 1)}</td><td>%${fmt(100 * kum / V.n, 1)}</td></tr>`; }).join('');
+}
+async function h11() {
+  const b = $('#h_run'); b.disabled = true; $('#h_st').textContent = 'Hesaplanıyor… (birkaç saniye)'; await bekle();
+  const o = { kutu: +sec('h_kutu'), us: +sec('h_us'), titret: $('#h_tit').checked, m: 400, tekrar: 3, seed: 42 };
+  const M = Motor.hazirla(X, [0, 1, 2, 3, 4], sec('h_olc'));
+  const a = Motor.hopkins(M, o); await bekle(); const z = Motor.hopkins(M, { ...o, karistir: true, seed: 43 });
+  const fark = a.H - z.H, olcAd = { yok: 'ölçeksiz', std: 'StandardScaler', log: 'log1p + StandardScaler' }[sec('h_olc')];
+  $('#h_title').textContent = `Hopkins istatistiği · ${olcAd}`;
+  $('#h_figs').innerHTML = [['Hopkins H', a.H, `± ${fmt(a.sd)}`, 'k'], ['H₀ sütunlar karıştırılmış', z.H, `± ${fmt(z.sd)}`, ''], ['Fark H − H₀', fark, 'gerçek çok boyutlu yapı', '']]
+    .map(([l, v, i, c]) => `<div class="f1 ${c}"><small>${l}</small><b>${fmt(v)}</b><i>${i}</i></div>`).join('');
+  const sv = $('#h_svg'); sv._ro && sv._ro.disconnect();
+  ciz(sv, (W, H) => { const x = v => 20 + (W - 40) * (Math.max(.45, Math.min(1, v)) - .45) / .55, y = H / 2, ink = renkCoz('--ink'), mut = renkCoz('--mut');
+    let s = `<line x1="20" x2="${W - 20}" y1="${y}" y2="${y}" stroke="${mut}" stroke-width="2"/>`;
+    for (const t of [.5, .6, .7, .8, .9, 1]) s += `<line x1="${x(t)}" x2="${x(t)}" y1="${y - 5}" y2="${y + 5}" stroke="${mut}"/><text x="${x(t)}" y="${y + 22}" font-size="12" text-anchor="middle" fill="${mut}">${fmt(t, 1)}</text>`;
+    s += `<text x="${x(.5)}" y="${y - 30}" font-size="12" fill="${mut}" text-anchor="start">rastgele</text><text x="${x(1)}" y="${y - 30}" font-size="12" fill="${mut}" text-anchor="end">kümeli</text>`;
+    s += `<circle cx="${x(z.H)}" cy="${y}" r="8" fill="${renkCoz('--t1')}"/><circle cx="${x(a.H)}" cy="${y}" r="8" fill="${renkCoz('--t2')}"/>`;
+    s += `<text x="${x(a.H)}" y="${y - 13}" font-size="12" text-anchor="middle" fill="${ink}" font-weight="700">H</text><text x="${x(z.H)}" y="${y + 40}" font-size="12" text-anchor="middle" fill="${ink}" font-weight="700">H₀</text>`;
+    return s; });
+  let t;
+  if (a.H > .995 && z.H > .995) t = `Hem gerçek veri hem karıştırılmış veri 1,000 veriyor. Bu ölçü bu ayarda hiçbir şey ayırt etmiyor. ${o.us ? 'd üssü (5. kuvvet) büyük u değerlerini patlatıyor; ' : ''}${!o.kutu ? 'kutu en uç ilanlara kadar uzadığı için rastgele noktalar boşluğa düşüyor; ' : ''}${!o.titret ? 'tekrarlı satırlarda w = 0 oluyor. ' : ''}Defterde bu yüzden %1–99 kutusu, üssüz formül ve titreşim kullanıldı.`;
+  else if (fark < .015) t = `H yüksek (${fmt(a.H)}), ama karıştırılmış veride de neredeyse aynı (${fmt(z.H)}). Yükseklik sütunlar arası yapıdan değil, her sütunun kendi yığılmasından ve uç değerlerinden geliyor. ${sec('h_olc') === 'std' ? 'StandardScaler uç değerleri (50 odalı ilanlar) baskın bırakıyor.' : ''}`;
+  else t = `H = ${fmt(a.H)}, karıştırılmış veride ${fmt(z.H)}. Yüksekliğin çoğu ev tiplerinin yığılmasından geliyor; gerçek çok boyutlu yapının payı ${fmt(fark)}. Beklenti: keskin kümeler değil, küçükten büyüğe bir süreklilik üzerinde yoğunluk farkları.`;
+  $('#h_read').textContent = t; $('#h_st').textContent = ''; b.disabled = false;
+}
+
+// ---------- 1.2 ----------
+let k12Son = null;
+function k12Ciz(sonuc, baslik) {
+  k12Son = sonuc; $('#k_title').textContent = baslik;
+  const ks = Object.keys(sonuc).map(Number);
+  const box = $('#k_box'), elb = $('#k_elb'); box._ro && box._ro.disconnect(); elb._ro && elb._ro.disconnect();
+  ciz(box, (W, H) => { const L = 40, B = 28, x = i => L + (W - L - 10) * (i + .5) / ks.length, y = v => 10 + (H - B - 10) * (1 - (v - .3) / .7), mut = renkCoz('--mut'), ink = renkCoz('--ink');
+    let s = ''; for (const t of [.4, .5, .6, .7, .8, .9, 1]) s += `<line x1="${L}" x2="${W - 10}" y1="${y(t)}" y2="${y(t)}" stroke="${mut}" stroke-opacity="${t === .9 ? .9 : .2}" ${t === .9 ? 'stroke-dasharray="4 3"' : ''}/><text x="${L - 6}" y="${y(t) + 4}" font-size="11" text-anchor="end" fill="${mut}">${fmt(t, 1)}</text>`;
+    const bw = Math.min(46, (W - L) / ks.length * .5);
+    ks.forEach((k, i) => { const j = sonuc[k].j, q = p => Motor.yuzdelik(j, p), cx = x(i);
+      s += `<line x1="${cx}" x2="${cx}" y1="${y(Math.min(...j))}" y2="${y(Math.max(...j))}" stroke="${ink}" stroke-opacity=".5"/><rect x="${cx - bw / 2}" y="${y(q(75))}" width="${bw}" height="${Math.max(1, y(q(25)) - y(q(75)))}" fill="none" stroke="${ink}"/><line x1="${cx - bw / 2}" x2="${cx + bw / 2}" y1="${y(q(50))}" y2="${y(q(50))}" stroke="${renkCoz('--t1')}" stroke-width="2.5"/>`;
+      const r = Motor.rng(k); for (const v of j) s += `<circle cx="${cx + (r() - .5) * bw * .7}" cy="${y(Math.max(.3, v))}" r="2.6" fill="#d62728" fill-opacity=".55"/>`;
+      s += `<text x="${cx}" y="${H - 8}" font-size="12" text-anchor="middle" fill="${ink}">k=${k}</text>`; });
+    return s; });
+  ciz(elb, (W, H) => { const L = 56, B = 28, I = ks.map(k => sonuc[k].inertia), mx = Math.max(...I), mn = Math.min(...I) * .9, x = i => L + (W - L - 14) * i / (ks.length - 1), y = v => 12 + (H - B - 12) * (1 - (v - mn) / (mx - mn)), mut = renkCoz('--mut'), ink = renkCoz('--ink');
+    let s = ''; for (let t = 0; t <= 4; t++) { const v = mn + (mx - mn) * t / 4; s += `<line x1="${L}" x2="${W - 10}" y1="${y(v)}" y2="${y(v)}" stroke="${mut}" stroke-opacity=".2"/><text x="${L - 6}" y="${y(v) + 4}" font-size="11" text-anchor="end" fill="${mut}">${W < 420 ? Math.round(v / 1000) + 'b' : tam(v)}</text>`; }
+    s += `<polyline fill="none" stroke="${renkCoz('--t0')}" stroke-width="2.5" points="${I.map((v, i) => x(i) + ',' + y(v)).join(' ')}"/>`;
+    I.forEach((v, i) => { s += `<circle cx="${x(i)}" cy="${y(v)}" r="4.5" fill="${renkCoz('--t0')}"/><text x="${x(i)}" y="${H - 8}" font-size="12" text-anchor="middle" fill="${ink}">${ks[i]}</text>`; });
+    return s; });
+  $('#k_tab').innerHTML = '<tr><th>k</th><th>Jaccard medyan</th><th>en düşük</th><th>≥ 0,90 olan</th><th>inertia</th><th>inertia düşüşü</th></tr>' + ks.map((k, i) => { const j = sonuc[k].j, d = i ? 100 * (1 - sonuc[k].inertia / sonuc[ks[i - 1]].inertia) : null;
+    return `<tr><td>${k}</td><td>${fmt(Motor.yuzdelik(j, 50))}</td><td>${fmt(Math.min(...j))}</td><td>%${Math.round(100 * j.filter(v => v >= .9).length / j.length)}</td><td>${tam(sonuc[k].inertia)}</td><td>${d === null ? '–' : '%' + fmt(d, 1)}</td></tr>`; }).join('');
+  const med = ks.map(k => [k, Motor.yuzdelik(sonuc[k].j, 50), Math.min(...sonuc[k].j)]), kararli = med.filter(r => r[1] >= .95 && r[0] > 2).map(r => r[0]);
+  const iki = med.filter(r => r[1] >= .9 && r[2] < .6).map(r => r[0]);
+  $('#k_read').textContent = `k=2 dışında medyanı 0,95'in üstünde kalan k: ${kararli.length ? kararli.join(', ') : 'yok'}. ${iki.length ? `İki tepeli görünenler (çoğu yüksek, bazıları çok düşük): ${iki.join(', ')}. Bu, veride birbirine yakın iki farklı bölme olduğu anlamına gelir.` : ''} Kararlılığın çöktüğü ilk k, veride olmayan sınırların çizilmeye başladığı yerdir.`;
+}
+async function k12() {
+  const b = $('#k_run'); b.disabled = true; const js = genis(k12cols()), tek = +$('#k_tek').value, olc = sec('k_olc');
+  const T = Motor.tekille(Motor.hazirla(X, js, olc)), w = new Float64Array(T.m); for (const u of T.idx) w[u]++;
+  const sonuc = {};
+  for (let k = 2; k <= 8; k++) { $('#k_st').textContent = `k=${k} hesaplanıyor…`; await bekle();
+    sonuc[k] = { j: Motor.kararlilik(T, k, tek, 100 + k), inertia: Motor.kmeans(T.U, T.m, T.d, w, k, 5, 42).inertia }; }
+  k12Ciz(sonuc, `Senin ayarın · ${tek} alt örnek çifti · ${k12cols().map(j => SUT[j]).join(', ')}`); $('#k_st').textContent = ''; b.disabled = false;
+}
+let k12cols;
+
+// ---------- 1.3 ----------
+function d13() {
+  const R = V.ref, m = sec('d_m'), t = $('#d_tit'); t.disabled = m !== '200'; if (t.disabled) t.checked = false;
+  const key = t.checked ? '200t' : m, h = R.hd[key], km = R.k13['k-ortalamalar (k=4)'];
+  $('#d_figs').innerHTML = [['HDBSCAN küme', h.kume], ['Gürültü', '%' + fmt(h.gurultu, 1)], ['Tek tipten oluşan küme', h.tek ?? R.k13['HDBSCAN (titreşimli)']['tek tipten oluşan küme (≥%95)']], ['k-ortalamalar ile uyum (ARI)', key === '200t' ? '0,154' : key === '200' ? '0,158' : '–']]
+    .map(([l, v], i) => `<div class="f1 ${i ? '' : 'k'}"><small>${l}</small><b>${v}</b></div>`).join('');
+  $('#d_lbl').textContent = `HDBSCAN · en küçük küme ${m}${t.checked ? ' · titreşimli' : ''}`;
+  const P = R.pca, xs = P.x, ys = P.y, x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const boya = (cv, lab) => { const W = cv.clientWidth, H = cv.clientHeight; if (!W) return; const dpr = devicePixelRatio || 1; cv.width = W * dpr; cv.height = H * dpr; const c = cv.getContext('2d'); c.scale(dpr, dpr); c.clearRect(0, 0, W, H);
+    const px = v => 8 + (W - 16) * (v - x0) / (x1 - x0), py = v => H - 8 - (H - 16) * (v - y0) / (y1 - y0), gri = renkCoz('--line');
+    for (let pass = 0; pass < 2; pass++) for (let i = 0; i < xs.length; i++) { const l = lab[i]; if ((l < 0) !== (pass === 0)) continue; c.fillStyle = l < 0 ? gri : RENK[l % 8]; if (l >= 8) c.fillStyle = `hsl(${(l * 47) % 360} 60% 50%)`; c.fillRect(px(xs[i]) - 1.4, py(ys[i]) - 1.4, 2.8, 2.8); } };
+  const kmc = $('#d_km'), hdc = $('#d_hd'); boya(kmc, P.km); boya(hdc, h.l);
+  if (!kmc._ro) { kmc._ro = new ResizeObserver(() => d13()); kmc._ro.observe(kmc); }
+  $('#d_pc').textContent = `Yatay eksen PC1 (varyansın %${Math.round(100 * P.ev[0])}'i, büyüklük ekseni gibi), dikey PC2 (%${Math.round(100 * P.ev[1])}). Gri: gürültü.`;
+  const big = R.hd[m].buyuk;
+  $('#d_big').innerHTML = '<tr><th>Küme</th><th>İlan</th><th>En sık tip</th><th>Tipin payı</th></tr>' + big.map((r, i) => `<tr${r[2] >= 95 ? ' class="on"' : ''}><td>${i + 1}</td><td>${tam(r[0])}</td><td>${r[1]}</td><td>%${r[2]}</td></tr>`).join('');
+  $('#d_sweep').innerHTML = '<tr><th>En küçük küme</th><th>Küme</th><th>Tek tipten oluşan</th><th>Gürültü</th></tr>' + ['50', '100', '200', '500', '1000'].map(q => `<tr${q === m ? ' class="on"' : ''}><td>${q}</td><td>${R.hd[q].kume}</td><td>${R.hd[q].tek}</td><td>%${fmt(R.hd[q].gurultu, 1)}</td></tr>`).join('') + `<tr><td>k-ortalamalar (k=4)</td><td>4</td><td>0</td><td>%0,0</td></tr>`;
+  $('#d_read').textContent = +m <= 100 ? `En küçük küme ${m}: yöntem yığınları tek tek küme yapıyor (${h.kume} küme, ${h.tek} tanesi tek ev tipi). Bulduğu şey segment değil, ev tipi listesi.` :
+    +m >= 500 ? `En küçük küme ${m}: küme sayısı düşüyor (${h.kume}), ama ilanların %${fmt(h.gurultu, 0)}'ı gürültü sayılıyor. Yöntem ilanların büyük kısmını dışarıda bırakıyor.` :
+    `En küçük küme 200${t.checked ? ', titreşimli' : ''}: ${h.kume} küme, ilanların %${fmt(h.gurultu, 1)}'i gürültü. En büyük küme tamamen “2/1/1/1”. ${t.checked ? 'Titreşim sonucu değiştirmedi: yığınlar %1 sarsıntıya dayanacak kadar yoğun.' : 'Titreşimi aç: yığınlar dağılıyor mu?'}`;
+}
+
+// ---------- 1.4 ----------
+let p14cols;
+function p14() {
+  const k = +$('#p_k').value, sec14 = p14cols(), js = genis(sec14), olc = sec('p_olc'); $('#p_kv').textContent = k;
+  const T = Motor.tekille(Motor.hazirla(X, js, olc)), w = new Float64Array(T.m); for (const u of T.idx) w[u]++;
+  const km = Motor.kmeans(T.U, T.m, T.d, w, k, 10, 42), ham = Array.from(T.idx, u => km.lab[u]);
+  // ortalama kapasiteye göre sırala
+  const ort = Array.from({ length: k }, (_, c) => { let s = 0, n = 0; for (let i = 0; i < V.n; i++) if (ham[i] === c) { s += V.X[0][i]; n++; } return [c, n ? s / n : 0]; }).sort((a, b) => a[1] - b[1]);
+  const harita = new Map(ort.map(([c], i) => [c, i])), proje = k === 4 && olc === 'log' && sec14.join() === '0,1,2,3,4';
+  // Projedeki ayarda defterin etiketleri birebir kullanılır (tarayıcı k-ortalamaları birkaç ilan farklı)
+  const lab = proje ? V.kume_nb.map(c => c - 1) : ham.map(c => harita.get(c));
+  const grup = Array.from({ length: k }, () => []); lab.forEach((c, i) => grup[c].push(i));
+  const med = (a) => { if (!a.length) return NaN; const s = Float64Array.from(a).sort(); const h = (s.length - 1) / 2; return (s[Math.floor(h)] + s[Math.ceil(h)]) / 2; };
+  const ad = c => proje ? ADLAR[c] : `K${c + 1} · ${med(grup[c].map(i => V.X[0][i]))} kişi, ${med(grup[c].map(i => V.X[4][i]))} olanak`;
+  const prof = grup.map((g, c) => ({ c, n: g.length, m: [0, 1, 2, 3, 4].map(j => med(g.map(i => V.X[j][i]))), ev: 100 * g.filter(i => V.ev[i]).length / g.length,
+    f: med(g.map(i => V.fiyat[i])), fe: med(g.filter(i => V.ev[i]).map(i => V.fiyat[i])), d: [0, 1, 2].map(t => 100 * g.filter(i => V.dilim[i] === t).length / g.length) }));
+  $('#p_title').textContent = `${k} küme · ${sec14.map(j => SUT[j]).join(', ')} · ${{ yok: 'ölçeksiz', std: 'StandardScaler', log: 'log1p + Std' }[olc]}`;
+  const kap = V.X[0].map(v => v <= 2 ? 0 : v <= 4 ? 1 : v <= 6 ? 2 : 3);
+  const vK = Motor.cramer(lab, V.dilim), vC = Motor.cramer(kap, V.dilim), vO = Motor.cramer(V.oda, V.dilim);
+  $('#p_figs').innerHTML = [['Cramér\'s V · kümeler', fmt(vK), 'fiyat dilimiyle', 'k'], ['Kıyas · kapasite 4 grup', fmt(vC), 'tek sütun', ''], ['En büyük kümenin payı', '%' + fmt(100 * Math.max(...prof.map(p => p.n)) / V.n, 0), `en küçük: ${tam(Math.min(...prof.map(p => p.n)))} ilan`, ''], ['Inertia', tam(km.inertia), 'küme içi kareler', '']]
+    .map(([l, v, i, c]) => `<div class="f1 ${c}"><small>${l}</small><b>${v}</b><i>${i}</i></div>`).join('');
+  const sw = c => `<i class="sw" style="background:${RENK[c]}"></i>`;
+  $('#p_prof').innerHTML = '<tr><th>Küme</th><th>İlan</th><th>Kişi</th><th>Oda</th><th>Yatak</th><th>Banyo</th><th>Olanak</th><th>Tüm ev</th><th>Medyan fiyat</th><th>Yalnız tüm ev</th></tr>' +
+    prof.map(p => `<tr><td>${sw(p.c)}${ad(p.c)}</td><td>${tam(p.n)}</td>${p.m.map(v => `<td>${fmt(v, Number.isInteger(v) ? 0 : 1)}</td>`).join('')}<td>%${Math.round(p.ev)}</td><td>${tam(p.f)} TL</td><td>${isNaN(p.fe) ? '–' : tam(p.fe) + ' TL'}</td></tr>`).join('');
+  $('#p_stk').innerHTML = prof.map(p => `<div class="r"><span>${sw(p.c)}${ad(p.c)}</span><div class="bar">${p.d.map((v, t) => `<span style="width:${v}%;background:${DR[t]}">${v >= 7 ? '%' + Math.round(v) : ''}</span>`).join('')}</div></div>`).join('');
+  const mx = .6; $('#p_v').innerHTML = [['Kümeler (senin ayarın)', vK, renkCoz('--t2')], ['Kapasite 4 grup (tek sütun)', vC, '#888'], ['Oda tipi', vO, '#888']]
+    .map(([l, v, c]) => `<div class="stk"><div class="r"><span>${l}</span><div class="bar" style="background:none"><span style="width:${Math.min(100, 100 * v / mx)}%;background:${c};justify-content:flex-end;padding-right:6px">${fmt(v)}</span></div></div></div>`).join('');
+  const sizinti = sec14.includes(6);
+  $('#p_warn').hidden = !sizinti && !sec14.includes(5);
+  $('#p_fnot').textContent = sizinti ? '· DİKKAT: fiyat bu sefer kümelemeye girdi' : '· fiyat kümelemede kullanılmadı';
+  $('#p_warn').innerHTML = sizinti ? `<b>Sızıntı:</b> Fiyat kümelemeye girdi. Cramér's V ${fmt(vK)}'e çıktı, ama bu bir başarı değil: küme etiketi cevabı içinde taşıyor. Bu etiket Ek paket 1'de fiyat dilimi tahmininde öznitelik olsaydı, model cevabı soruya gömülü bulurdu. 1.4'teki dış doğrulama da anlamını yitirir.` :
+    `<b>Konum eklendi:</b> Kümeler artık evin yapısını değil, büyük ölçüde haritayı bölüyor. Haritaya bak. Bu başka bir soru (“bölgeler”) ve fiyat dilimiyle ilişki ${vK > .341 ? 'artıyor' : 'değişiyor'}, çünkü konum fiyatı etkileyen ayrı bir eksen.`;
+  const k1k2 = prof.length >= 2 ? prof : null;
+  let r = proje ? `Projedeki ayar. K1 ve K2 aynı ev (“2 kişi, 1 oda”), tek farkları donanım (${prof[0].m[4]}'a karşı ${prof[1].m[4]} olanak). Fiyat farkı yalnız tüm ev ilanlarında da sürüyor (${tam(prof[0].fe)}'e karşı ${tam(prof[1].fe)} TL). Kümeler fiyatı kapasiteden daha iyi açıklamıyor (${fmt(vK)}'e karşı ${fmt(vC)}); değerleri segment tanımında.` :
+    `Kümeler fiyat dilimiyle ${vK > vC + .01 ? 'tek sütundan daha güçlü' : vK < vC - .01 ? 'tek sütundan daha zayıf' : 'tek sütunla aynı güçte'} ilişkili (${fmt(vK)}'e karşı ${fmt(vC)}). ${!sec14.includes(4) ? 'Olanak sayısı çıkınca K1/K2 ayrımı (aynı ev, farklı donanım) kayboluyor.' : ''} ${k > 4 && !sizinti ? '1.2\'deki kararlılık sonucuna göre k≥5 kararsız: bu kümeler başka bir alt örnekte farklı çıkabilir.' : ''}`;
+  $('#p_read').textContent = r;
+  $('#p_durum').innerHTML = proje ? '<span style="color:var(--t0);font-weight:600">✓ Şu an projedeki ayar yüklü</span>' : 'Şu an farklı bir ayar deniyorsun';
+  $('#p_ynot').textContent = proje ? 'defterden · projedeki ayar için' : 'defterden · projedeki ayar (k=4, 5 yapı sütunu, log1p) içindir, şu anki denemeye değil';
+  // haritalar
+  const lat = V.lat, lon = V.lon, q = (a, p) => Motor.yuzdelik(a, p), la0 = q(lat, 1), la1 = q(lat, 99), lo0 = q(lon, 1), lo1 = q(lon, 99);
+  $('#p_maps').innerHTML = prof.map(p => `<figure><canvas data-c="${p.c}" role="img" aria-label="${ad(p.c)} haritası"></canvas><figcaption>${sw(p.c)}${ad(p.c)} · ${tam(p.n)} ilan</figcaption></figure>`).join('');
+  const gri = renkCoz('--line');
+  document.querySelectorAll('#p_maps canvas').forEach(cv => { const W = cv.clientWidth || 150, dpr = devicePixelRatio || 1; cv.width = W * dpr; cv.height = W * dpr; const c = cv.getContext('2d'); c.scale(dpr, dpr);
+    const px = v => W * (v - lo0) / (lo1 - lo0), py = v => W - W * (v - la0) / (la1 - la0), cc = +cv.dataset.c;
+    c.fillStyle = gri; for (let i = 0; i < V.n; i += 2) c.fillRect(px(lon[i]), py(lat[i]), 1, 1);
+    c.fillStyle = RENK[cc]; for (const i of grup[cc]) c.fillRect(px(lon[i]) - .7, py(lat[i]) - .7, 1.6, 1.6); });
+}
+
+// ---------- adımlar ----------
+const ADIM = ['e11', 'e12', 'e13', 'e14', 'varsayim'];
+function goster() { const h = location.hash.slice(1), a = ADIM.includes(h) ? h : 'e11';
+  ADIM.forEach(s => $('#' + s).hidden = s !== a); document.querySelectorAll('nav.steps a').forEach(x => x.setAttribute('aria-current', x.getAttribute('href') === '#' + a ? 'page' : 'false'));
+  if (V) { if (a === 'e13') d13(); if (a === 'e14') requestAnimationFrame(p14); } }
+addEventListener('hashchange', () => { goster(); scrollTo({ top: $('nav.steps').offsetTop }); });
+goster();
+
+fetch('veri.json').then(r => r.json()).then(d => {
+  V = d; V.n = d.X[0].length; V.lat = d.lat.map(v => v / 1e4); V.lon = d.lon.map(v => v / 1e4);
+  X = [...d.X, V.lat, V.lon, d.fiyat];
+  $('#nInfo').textContent = `${tam(V.n)} ilan · ${d.eksik.length} ilanda eksik yapı bilgisi (medyanla dolduruldu)`;
+  h11Ref(); h11();
+  k12cols = sutunlar('#k_cols', [0, 1, 2, 3, 4], []);
+  const ref = {}; for (const [k, v] of Object.entries(d.ref.k12)) ref[k] = { j: v.j, inertia: v.inertia };
+  k12Ciz(ref, 'Defterdeki sonuç · 50 alt örnek çifti · 5 yapı sütunu · log1p + Std');
+  p14cols = sutunlar('#p_cols', [0, 1, 2, 3, 4], [5, 6]);
+  $('#h_run').onclick = h11;
+  $('#h_proje').onclick = () => { segAyarla('h_olc', 'log'); segAyarla('h_kutu', 1); segAyarla('h_us', 0); $('#h_tit').checked = true; h11(); };
+  $('#h_kitap').onclick = () => { segAyarla('h_kutu', 0); segAyarla('h_us', 1); $('#h_tit').checked = false; h11(); };
+  $('#k_run').onclick = k12; $('#k_ref').onclick = () => k12Ciz(ref, 'Defterdeki sonuç · 50 alt örnek çifti · 5 yapı sütunu · log1p + Std');
+  $('#k_tek').oninput = e => $('#k_tv').textContent = e.target.value;
+  document.querySelector('[data-g=d_m]').addEventListener('degisti', d13); $('#d_tit').onchange = d13;
+  let zam; const p14g = () => { clearTimeout(zam); zam = setTimeout(p14, 60); };
+  $('#p_k').oninput = p14g; $('#p_cols').addEventListener('degisti', p14g); document.querySelector('[data-g=p_olc]').addEventListener('degisti', p14g);
+  $('#p_proje').onclick = () => { $('#p_k').value = 4; segAyarla('p_olc', 'log'); document.querySelectorAll('#p_cols .chip').forEach(b => b.setAttribute('aria-pressed', +b.dataset.j <= 4)); p14(); };
+  goster();
+}).catch(e => { $('#nInfo').textContent = 'Veri yüklenemedi: ' + e.message; });
+}
+</script>
+</body>
+</html>

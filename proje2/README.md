@@ -32,6 +32,11 @@ Kümeler: K1 Az donanımlı küçük (5.961), K2 Donanımlı küçük (10.617), 
 
 **E1.2 uyarısı:** Bu dosya bütün veride kurulmuş kümeleri içerir; E1.1 (kümelere göre hata) ve E1.3 için uygundur. E1.2'de küme etiketini öznitelik yaparken aynı adımlar hattın içinde, her katta yalnız eğitim kısmında öğrenilmelidir, yoksa sızıntı olur.
 
+## Kümeleme atölyesi (Bölüm 1, etkileşimli)
+
+[İstanbul Kümeleme Atölyesi](https://claude.ai/artifact/4qdqCEroPyxHrkpgCbJfkP): 1.1–1.4 adımlarını ayar değiştirerek dene (ölçekleme, sütunlar, k, Hopkins formülü, HDBSCAN boyutu, sızıntı denemesi). Yorumlar, okuma notu ve varsayım defteri Bölüm 1 defterinden alınır.
+Kaynak: `atolye/`. Defter değişince: `python atolye/topla.py` (veri.json) ve `python atolye/yap.py` (index.html).
+
 ## Görev dağılımı
 
 | Bölüm | Konu | Sorumlu |
