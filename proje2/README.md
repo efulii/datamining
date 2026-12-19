@@ -1,6 +1,33 @@
 # Proje 2 · Kümeleme, aykırı gözlem, alt grup analizi
 
-Teslim ve sunum: **14. hafta**. Ortak defter: [`BIL545_Proje2.ipynb`](BIL545_Proje2.ipynb) · [Colab'da aç](https://colab.research.google.com/github/efulii/datamining/blob/main/proje2/BIL545_Proje2.ipynb)
+Teslim ve sunum: **14. hafta** (teslim sunumdan bir gün önce; geç teslimde günlük %5 kesinti, 3 günden sonra kabul yok). Ortak defter: [`BIL545_Proje2.ipynb`](BIL545_Proje2.ipynb) · [Colab'da aç](https://colab.research.google.com/github/efulii/datamining/blob/main/proje2/BIL545_Proje2.ipynb)
+
+## Durum (19.12.2026)
+
+Güncel kontrol: [Kümeleme atölyesi → Teslim durumu](https://claude.ai/artifact/4qdqCEroPyxHrkpgCbJfkP#durum) (depodan `atolye/durum.py` ile okunur).
+
+| Parça | Sorumlu | Defter | Durum |
+|---|---|---|---|
+| Bölüm 1 · Kümeleme | Barış | [`BIL545_Proje2_Bolum1_Baris.ipynb`](BIL545_Proje2_Bolum1_Baris.ipynb) | Ortak deftere taşındı |
+| Bölüm 2 · Aykırı gözlem | Kübra | [`BIL545_Proje2_Bolum2_Kubra.ipynb`](BIL545_Proje2_Bolum2_Kubra.ipynb) | Kendi defterinde hazır (13.12), ortak deftere taşınacak |
+| Bölüm 3 · Alt grup analizi ve adillik | Elif | [`BIL545_Proje2_Bolum3_Elif.ipynb`](BIL545_Proje2_Bolum3_Elif.ipynb) | Ortak deftere taşındı (18.12) |
+| Ek paket 1 · Kümeler ve sınıflandırma | Nurseda | – | Başlanmadı |
+| Ek paket 2 · Popüler konular | Alicem | – | Başlanmadı |
+| Proje 1'den devralınanlar ve düzeltmeler | Kübra | ortak defter | Boş |
+| Tez ve araştırma yönleri | Elif | ortak defter | Boş |
+| Model kartı | Alicem | ortak defter | Boş |
+| Grup bilgisi, Sonuç ve sınırlılıklar, birleştirme | Barış | ortak defter | Boş |
+
+Teslimden önce: katkı ve yapay zekâ beyanında herkesin satırı, Kaynaklar'da her bölümün makalesi (Ben-Hur 2002, Liu 2008, Mehrabi 2021) ve ortak defterin Colab'da **Tümünü çalıştır** ile baştan sona hatasız çalışması.
+
+## Ara bulgular
+
+| Bölüm | Ne bulduk? |
+|---|---|
+| **1 · Kümeleme** | Fiyat görmeden, yalnız evin yapısıyla 4 kararlı küme (Ben-Hur kararlılığı, k=4 medyan Jaccard 0,976): az donanımlı küçük, donanımlı küçük, aile tipi daire, büyük grup evi. Fiyat K1'den K4'e düzenli artıyor (K1'in %59'u ucuz, K4'ün %82'si pahalı). En ilginç ayrım aynı büyüklükteki K1/K2 arasında: tek fark donanım (9'a karşı 35 olanak). Ama kümeler fiyatı tek başına kapasiteden daha iyi açıklamıyor (Cramér's V 0,341'e karşı 0,353); değerleri segment tanımında. HDBSCAN bu veride ev tipi yığınlarını küme sanıyor. |
+| **2 · Aykırı gözlem** | Isolation Forest kendi içinde kararlı (Spearman 0,990), ama LOF ile uyumu düşük (0,357) ve en aykırı 20 ilanda ortak yok: IF büyük evleri, LOF sıradan küçük evleri, fiyat kuralı fiyatın iki ucunu seçiyor. İncelenen 20 ilandan 12'si veri hatası (5 fiyat, 7 yapı), 3'ü gerçek ama olağandışı. Aykırıları çıkarmak ya da işaretlemek modeli anlamlı biçimde değiştirmiyor (bütün farklar ±0,004 içinde). |
+| **3 · Alt grup ve adillik** | Hata oranı gruplar arasında benzer, ama yönü tersine dönüyor (100+ gecelik tekliflerde düşük, 5+ kişilik evlerde yüksek tahmin). En büyük adillik farkı süper ev sahibinde: fırsat eşitliği farkı 0,263 ± 0,042. Model grupların taban oranını biliyor; fark argmax karar kuralında büyüyor. Gruba göre eşikle fark 0,043'e iniyor, bedeli makro F1'de −0,011. |
+| **Ek paketler** | Henüz yok. |
 
 ## Proje 1'den gelenler (`veri/`)
 
@@ -35,17 +62,17 @@ Kümeler: K1 Az donanımlı küçük (5.961), K2 Donanımlı küçük (10.617), 
 ## Kümeleme atölyesi (Bölüm 1, etkileşimli)
 
 [İstanbul Kümeleme Atölyesi](https://claude.ai/artifact/4qdqCEroPyxHrkpgCbJfkP): 1.1–1.4 adımlarını ayar değiştirerek dene (ölçekleme, sütunlar, k, Hopkins formülü, HDBSCAN boyutu, sızıntı denemesi). Yorumlar, okuma notu ve varsayım defteri Bölüm 1 defterinden alınır.
-Kaynak: `atolye/`. Defter değişince: `python atolye/topla.py` (veri.json) ve `python atolye/yap.py` (index.html).
+Sayfanın **Teslim durumu** sekmesi depodaki defterleri yönergeye göre kontrol eder. Kaynak: `atolye/`. Defter değişince: `python atolye/topla.py` (veri.json) ve `python atolye/yap.py` (index.html, durum sekmesi dahil).
 
 ## Görev dağılımı
 
-| Bölüm | Konu | Sorumlu |
-|---|---|---|
-| Bölüm 1 | Kümeleme | Barış |
-| Bölüm 2 | Aykırı gözlem | Kübra |
-| Bölüm 3 | Alt grup analizi | Elif |
-| Ek paket 1 | Kümeler ve sınıflandırma | Nurseda |
-| Ek paket 2 | Popüler konular | Alicem |
+| Bölüm | Konu | Sorumlu | Ortak defterde ayrıca |
+|---|---|---|---|
+| Bölüm 1 | Kümeleme | Barış | Birleştirme, grup bilgisi, sonuç ve sınırlılıklar |
+| Bölüm 2 | Aykırı gözlem | Kübra | Proje 1'den devralınanlar ve düzeltmeler |
+| Bölüm 3 | Alt grup analizi | Elif | Tez ve araştırma yönleri |
+| Ek paket 1 | Kümeler ve sınıflandırma | Nurseda | |
+| Ek paket 2 | Popüler konular | Alicem | Model kartı |
 
 ## Çalışma düzeni
 

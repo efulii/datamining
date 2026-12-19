@@ -40,7 +40,7 @@ https://data.insideairbnb.com/turkey/marmara/istanbul/<SNAPSHOT>/data/listings.c
 | Klasör | İçerik | Teslim |
 |---|---|---|
 | `proje1/` | Proje 1 defteri (vize) | 8. hafta |
-| `proje2/` | Proje 2 defteri (final) | 14. hafta |
+| `proje2/` | Proje 2 defteri (final) · sürüyor, durum ve ara bulgular: [`proje2/README.md`](proje2/README.md) | 14. hafta |
 
 ## Sonuç özeti
 İstanbul'daki 24.553 Airbnb ilanını fiyatına göre üç dilime ayırdık (ucuz < 2.750 TL, orta, pahalı ≥ 5.100 TL) ve ilanın özelliklerinden hangi dilimde olduğunu tahmin etmeye çalıştık. Kısaca öğrendiklerimiz:
