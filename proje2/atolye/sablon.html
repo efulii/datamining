@@ -52,7 +52,7 @@ nav.steps a[aria-current=page]{background:var(--ink);color:var(--bg)}
   <details class="okuma"><summary>Okuma notu · Ben-Hur, Elisseeff ve Guyon (2002)</summary>{{OKUMA}}</details>
 </div></header>
 <nav class="steps" aria-label="Adımlar"><div class="wrap">
-  <a href="#e11">1.1 Eğilim ve ölçekleme</a><a href="#e12">1.2 k seçimi</a><a href="#e13">1.3 İki yöntem</a><a href="#e14">1.4 Profiller ve savunma</a><a href="#varsayim">Varsayım defteri</a>
+  <a href="#e11">1.1 Eğilim ve ölçekleme</a><a href="#e12">1.2 k seçimi</a><a href="#e13">1.3 İki yöntem</a><a href="#e14">1.4 Profiller ve savunma</a><a href="#varsayim">Varsayım defteri</a><a href="#durum" class="dur">Teslim durumu</a>
 </div></nav>
 
 <style>
@@ -217,6 +217,22 @@ ul.vd{margin:0;padding-left:20px}ul.vd li{margin:8px 0;max-width:90ch}
 <section class="band step" id="varsayim" hidden><div class="wrap">
  <h2>Varsayım defteri · Bölüm 1 satırları</h2>
  <div class="box">{{VARSAYIM}}</div>
+</div></section>
+
+<style>
+nav.steps a.dur{margin-left:auto;border:1.5px solid var(--t2)}nav.steps a.dur[aria-current=page]{background:var(--t2);color:#fff;border-color:var(--t2)}
+.rz{display:inline-block;font:600 13px Overpass,sans-serif;padding:2px 9px;border-radius:999px;white-space:nowrap;line-height:1.5}
+.rz.ok{background:light-dark(#dff3e4,#163d26);color:light-dark(#1b6b34,#8ee0a8)}
+.rz.yarim{background:light-dark(#fdf0d5,#3d3115);color:light-dark(#8a5a00,#f2c56b);white-space:normal}
+.rz.yok{background:var(--badbg);color:var(--bad)}.rz.na{background:transparent;color:var(--mut)}
+table.durum{min-width:760px}table.durum td{white-space:normal;vertical-align:top;text-align:left}table.durum th{text-align:left}
+table.durum td small{color:var(--mut)}
+ul.kural{list-style:none;padding:0;margin:0;display:grid;gap:8px}ul.kural li{display:flex;gap:10px;align-items:baseline;max-width:100ch}ul.kural .rz{flex:none}
+</style>
+<section class="band step" id="durum" hidden><div class="wrap">
+ <h2>Teslim durumu · Proje 2</h2>
+ <p class="st" style="margin:-4px 0 14px">Depodaki defterlere bakılarak yönergenin zorunlu parçaları (3.2–3.3) kontrol edildi. Sorumlular ekipte kabul edilen görev dağılımına göre.</p>
+ <div class="box">{{DURUM}}</div>
 </div></section>
 </main>
 <footer class="band"><div class="wrap st">BIL545 Grup04 · Proje 2 · Bölüm 1 Kümeleme (Barış Aykent). Hesaplar scikit-learn'ün k-ortalamalar (k-means++), Hopkins ve Ben-Hur adımlarını izleyen tarayıcı koduyla yapılır. Projedeki ayarda 1.4 defterin küme etiketlerini birebir kullanır; başka ayarlarda kümeler tarayıcıda kurulur.</div></footer>
@@ -385,7 +401,7 @@ function p14() {
 }
 
 // ---------- adımlar ----------
-const ADIM = ['e11', 'e12', 'e13', 'e14', 'varsayim'];
+const ADIM = ['e11', 'e12', 'e13', 'e14', 'varsayim', 'durum'];
 function goster() { const h = location.hash.slice(1), a = ADIM.includes(h) ? h : 'e11';
   ADIM.forEach(s => $('#' + s).hidden = s !== a); document.querySelectorAll('nav.steps a').forEach(x => x.setAttribute('aria-current', x.getAttribute('href') === '#' + a ? 'page' : 'false'));
   if (V) { if (a === 'e13') d13(); if (a === 'e14') requestAnimationFrame(p14); } }

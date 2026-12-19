@@ -2,7 +2,8 @@ import nbformat as nbf, json, numpy as np, pandas as pd, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 plt.show=lambda *a,**k: plt.close('all')
-nb=nbf.read('/home/claude/p2b1/BIL545_Proje2_Bolum1_Baris.ipynb',4)
+# Not: veriyi indiren yükleme hücresi için defterin klasöründe çalıştırın
+nb=nbf.read(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','BIL545_Proje2_Bolum1_Baris.ipynb'),4)
 ns={"display":lambda *a,**k:None,"__name__":"__main__"}
 import os; os.chdir('/home/claude/p2b1')
 for c in nb.cells:

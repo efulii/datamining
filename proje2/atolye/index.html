@@ -52,7 +52,7 @@ nav.steps a[aria-current=page]{background:var(--ink);color:var(--bg)}
   <details class="okuma"><summary>Okuma notu · Ben-Hur, Elisseeff ve Guyon (2002)</summary><p>Ben-Hur, Elisseeff ve Guyon, küme sayısını iç ölçütlerle değil <b>kararlılıkla</b> seçmeyi önerir: veriden iki alt örnek alınır, ikisi ayrı ayrı kümelenir ve ortak noktalarda iki bölmenin ne kadar örtüştüğü (ör. Jaccard) ölçülür. Bu çok kez tekrarlanınca her k için bir benzerlik dağılımı çıkar; doğru k'da dağılım 1'e yığılır, gereğinden büyük k'da ise algoritma veride olmayan sınırlar çizdiği için yayılır. Makalenin zayıf yanını bizim veride de gördük: en kararlı çözüm genellikle en kaba olanıdır (k=2, "küçük ev / büyük ev"). Bu yüzden kararlılığı tek ölçüt değil, yorumlanabilirlik ve dirsekle birlikte kullandık (1.2).</p></details>
 </div></header>
 <nav class="steps" aria-label="Adımlar"><div class="wrap">
-  <a href="#e11">1.1 Eğilim ve ölçekleme</a><a href="#e12">1.2 k seçimi</a><a href="#e13">1.3 İki yöntem</a><a href="#e14">1.4 Profiller ve savunma</a><a href="#varsayim">Varsayım defteri</a>
+  <a href="#e11">1.1 Eğilim ve ölçekleme</a><a href="#e12">1.2 k seçimi</a><a href="#e13">1.3 İki yöntem</a><a href="#e14">1.4 Profiller ve savunma</a><a href="#varsayim">Varsayım defteri</a><a href="#durum" class="dur">Teslim durumu</a>
 </div></nav>
 
 <style>
@@ -228,6 +228,42 @@ ul.vd{margin:0;padding-left:20px}ul.vd li{margin:8px 0;max-width:90ch}
  <div class="box"><p><i>(Ortak defterdeki "Varsayım defteri" bölümüne taşınacak.)</i></p>
 <ul class="vd"><li><b>Karar:</b> Kümeler yalnız evin yapısıyla kuruldu (kapasite, yatak odası, yatak, banyo, olanak sayısı); fiyat ve fiyatla ilgili sütunlar dışarıda bırakıldı. — <b>Gerekçe:</b> Küme etiketi Ek paket 1'de fiyat dilimi tahmininde öznitelik olacak; fiyatı içeren bir etiket hedef sızıntısı yaratır. Fiyat yalnız 1.4'te dış doğrulama için kullanıldı.</li><li><b>Karar:</b> Eksik değerler medyanla dolduruldu; "eksikti" göstergesi hesaplandı ama kümelemeye katılmadı. — <b>Gerekçe:</b> Proje 1'deki kuralla tutarlılık. Eksik yalnız 445 ilanda (%1,8); 0/1 gösterge sütunu mesafeyi bozardı.</li><li><b>Karar:</b> Ölçekleme log1p + StandardScaler. — <b>Gerekçe:</b> Ölçeksiz veride olanak sayısı, yalnız StandardScaler'da uç değerler (çarpıklık: yatak odası 13,1, banyo 17,3) mesafeye hâkim oluyor. Log sonrası çarpıklık 1,0 / 3,3'e iniyor (1.1).</li><li><b>Karar:</b> Hopkins istatistiğinde rastgele noktalar %1–99 aralığından çekildi, d üssü kullanılmadı, tekrarlı satırlara küçük titreşim (%1 std) eklendi ve sonuç sütun karıştırmalı sıfır modelle (H₀) kıyaslandı. — <b>Gerekçe:</b> Ders kitabı formülü uç değerler ve tekrarlar yüzünden karıştırılmış veride bile 1,000 veriyordu; bu haliyle bilgi taşımıyordu.</li><li><b>Karar:</b> k=4. — <b>Gerekçe (makaleye dayalı):</b> Ben-Hur vd. (2002) kararlılık yöntemi: 50 çift %80 alt örnek, ortak ilanlarda Jaccard benzerliği. k=4 hem kararlı (medyan 0,976) hem dirseğin işaret ettiği nokta; k=2 daha kararlı ama bilgi vermiyor, k=3 iki tepeli (kararsız), k≥5 dağılıyor (1.2).</li><li><b>Karar:</b> Ana yöntem k-ortalamalar (n_init=10, random_state=42); kararlılık analizinde hız için n_init=3. — <b>Gerekçe:</b> HDBSCAN bu veride ev tipi yığınlarını küme sanıyor (6 küme tek tipten oluşuyor, %25 gürültü); titreşimle de değişmedi (1.3).</li><li><b>Karar:</b> HDBSCAN'de en küçük küme 200 ilan. — <b>Gerekçe:</b> Verinin yaklaşık %1'i. Denenen değerler: 50 → 97 küme (80'i tek tip), 100 → 60 (46), 200 → 12 (6), 500 → 7 (2) ama gürültü %33, 1000 → 4 küme ama gürültü %45. Küçük değerler yığınları tek tek küme yapıyor, büyük değerler ilanların yarısına yakınını dışarıda bırakıyor; sonuç hiçbir ayarda segment sorusuna cevap vermiyor.</li><li><b>Karar:</b> Fiyatla ilişkinin gücü Cramér's V ile ölçüldü, p-değeri tek başına yorumlanmadı. — <b>Gerekçe:</b> 24.553 ilanla her fark "anlamlı" çıkar (p ≈ 0). Etki büyüklüğü ve tek sütunluk kaba bölmeyle kıyas (kapasite 4 grup) daha bilgilendirici.</li></ul></div>
 </div></section>
+
+<style>
+nav.steps a.dur{margin-left:auto;border:1.5px solid var(--t2)}nav.steps a.dur[aria-current=page]{background:var(--t2);color:#fff;border-color:var(--t2)}
+.rz{display:inline-block;font:600 13px Overpass,sans-serif;padding:2px 9px;border-radius:999px;white-space:nowrap;line-height:1.5}
+.rz.ok{background:light-dark(#dff3e4,#163d26);color:light-dark(#1b6b34,#8ee0a8)}
+.rz.yarim{background:light-dark(#fdf0d5,#3d3115);color:light-dark(#8a5a00,#f2c56b);white-space:normal}
+.rz.yok{background:var(--badbg);color:var(--bad)}.rz.na{background:transparent;color:var(--mut)}
+table.durum{min-width:760px}table.durum td{white-space:normal;vertical-align:top;text-align:left}table.durum th{text-align:left}
+table.durum td small{color:var(--mut)}
+ul.kural{list-style:none;padding:0;margin:0;display:grid;gap:8px}ul.kural li{display:flex;gap:10px;align-items:baseline;max-width:100ch}ul.kural .rz{flex:none}
+</style>
+<section class="band step" id="durum" hidden><div class="wrap">
+ <h2>Teslim durumu · Proje 2</h2>
+ <p class="st" style="margin:-4px 0 14px">Depodaki defterlere bakılarak yönergenin zorunlu parçaları (3.2–3.3) kontrol edildi. Sorumlular ekipte kabul edilen görev dağılımına göre.</p>
+ <div class="box"><div class="figs"><div class="f1 k"><small>Tamamlanan parça</small><b>2 / 10</b><i>ortak defterde</i></div><div class="f1"><small>Ortak defter baştan sona</small><b>çalışmadı</b><i>Tümünü çalıştır kuralı</i></div><div class="f1"><small>Son yükleme (proje2)</small><b style="font-size:18px">18.12.2026 12:44</b><i>Claude · 95a73c4</i></div></div>
+<h3 style="margin-top:18px">Bölümler</h3><div class="scroll"><table class="durum"><thead><tr><th>Parça</th><th>Sorumlu</th><th>Durum</th><th>Kendi defteri</th><th>Ortak defter</th><th>Okuma</th><th>Varsayım</th><th>Katkı</th><th>YZ</th><th>Kaynak</th></tr></thead><tbody>
+<tr><td><b>Bölüm 1 · Kümeleme</b></td><td>Barış</td><td><span class="rz ok">Ortak defterde</span></td><td>Bolum1_Baris<br><small>4/4 yorum · 13.12.2026 07:33</small></td><td>4/4 yorum · 5/5 kod</td><td><span class="rz ok">var</span></td><td><span class="rz ok">var</span></td><td><span class="rz yok">eksik</span></td><td><span class="rz ok">var</span></td><td><span class="rz yok">eksik</span></td></tr>
+<tr><td><b>Bölüm 2 · Aykırı gözlem</b></td><td>Kübra</td><td><span class="rz yarim">Kendi defterinde hazır, ortak deftere taşınmadı</span></td><td>Bolum2_Kubra<br><small>3/3 yorum · 13.12.2026 22:25</small></td><td>0/3 yorum · 0/3 kod</td><td><span class="rz yok">eksik</span></td><td><span class="rz yok">eksik</span></td><td><span class="rz yok">eksik</span></td><td><span class="rz yok">eksik</span></td><td><span class="rz yok">eksik</span></td></tr>
+<tr><td><b>Bölüm 3 · Alt grup ve adillik</b></td><td>Elif</td><td><span class="rz ok">Ortak defterde</span></td><td>Bolum3_Elif<br><small>5/5 yorum · 18.12.2026 12:44</small></td><td>5/5 yorum · 5/5 kod</td><td><span class="rz ok">var</span></td><td><span class="rz ok">var</span></td><td><span class="rz ok">var</span></td><td><span class="rz ok">var</span></td><td><span class="rz ok">var</span></td></tr>
+<tr><td><b>Ek paket 1 · Kümeler ve sınıflandırma</b></td><td>Nurseda</td><td><span class="rz yok">Başlanmadı / yüklenmedi</span></td><td><small>yok</small></td><td>0/3 yorum · 0/3 kod</td><td><span class="rz na">–</span></td><td><span class="rz yok">eksik</span></td><td><span class="rz yok">eksik</span></td><td><span class="rz yok">eksik</span></td><td><span class="rz na">–</span></td></tr>
+<tr><td><b>Ek paket 2 · Popüler konular</b></td><td>Alicem</td><td><span class="rz yok">Başlanmadı / yüklenmedi</span></td><td><small>yok</small></td><td>0/2 yorum · 0/2 kod</td><td><span class="rz na">–</span></td><td><span class="rz yok">eksik</span></td><td><span class="rz yok">eksik</span></td><td><span class="rz yok">eksik</span></td><td><span class="rz na">–</span></td></tr>
+</tbody></table></div><h3 style="margin-top:18px">Ortak parçalar</h3><div class="scroll"><table class="durum"><thead><tr><th>Parça</th><th>Sorumlu</th><th>Durum</th></tr></thead><tbody>
+<tr><td><b>Grup bilgisi</b></td><td>Barış (birleştirme)</td><td><span class="rz yok">boş</span></td></tr>
+<tr><td><b>Proje 1&#x27;den devralınanlar ve düzeltmeler (%10)</b></td><td>Kübra</td><td><span class="rz yok">boş</span></td></tr>
+<tr><td><b>Sonuç ve sınırlılıklar</b></td><td>Barış (birleştirme)</td><td><span class="rz yok">boş</span></td></tr>
+<tr><td><b>Model kartı</b></td><td>Alicem</td><td><span class="rz yok">boş</span></td></tr>
+<tr><td><b>Tez ve araştırma yönleri (%5)</b></td><td>Elif</td><td><span class="rz yok">boş</span></td></tr>
+</tbody></table></div><h3 style="margin-top:18px">Teslim kuralları (yönerge 3.2–3.3)</h3><ul class="kural">
+<li><span class="rz yok">eksik</span> Bazı kod hücreleri çalıştırılmamış ya da sırasız. Birleştirmeden sonra ortak defter Colab&#x27;da baştan sona bir kez çalıştırılmalı.</li>
+<li><span class="rz yok">eksik</span> Eksik satırlar: Barış, Kübra, Nurseda, Alicem. Katkı puanı bu beyana ve commit geçmişine göre veriliyor.</li>
+<li><span class="rz yok">eksik</span> Eksik: Kübra, Nurseda, Alicem. Kullanmayan “Kullanılmadı” yazmalı; beyan edilmemiş kullanım dürüstlük ihlali sayılıyor.</li>
+<li><span class="rz yok">eksik</span> Eksik: Bölüm 2.</li>
+<li><span class="rz yok">eksik</span> Eksik makale: Bölüm 1, Bölüm 2.</li>
+<li><span class="rz yok">eksik</span> proje2/veri/ içinde CSV var. Taslak depoda sorun değil; resmi depoya (Uskudar-Universitesi) veri dosyaları konmamalı, yalnız indirme adımı kalmalı.</li>
+</ul><p class="st" style="margin-top:12px">Anlık görüntü: 19.12.2026 14:24 · efulii/datamining, proje2/ · Sayfa GitHub'a kendi bağlanamıyor (tarayıcı güvenliği); durum <code>proje2/atolye/durum.py</code> ile depodan okunup sayfaya yazılıyor. Güncellemek için Claude'a “durumu güncelle” demen yeterli.</p></div>
+</div></section>
 </main>
 <footer class="band"><div class="wrap st">BIL545 Grup04 · Proje 2 · Bölüm 1 Kümeleme (Barış Aykent). Hesaplar scikit-learn'ün k-ortalamalar (k-means++), Hopkins ve Ben-Hur adımlarını izleyen tarayıcı koduyla yapılır. Projedeki ayarda 1.4 defterin küme etiketlerini birebir kullanır; başka ayarlarda kümeler tarayıcıda kurulur.</div></footer>
 
@@ -395,7 +431,7 @@ function p14() {
 }
 
 // ---------- adımlar ----------
-const ADIM = ['e11', 'e12', 'e13', 'e14', 'varsayim'];
+const ADIM = ['e11', 'e12', 'e13', 'e14', 'varsayim', 'durum'];
 function goster() { const h = location.hash.slice(1), a = ADIM.includes(h) ? h : 'e11';
   ADIM.forEach(s => $('#' + s).hidden = s !== a); document.querySelectorAll('nav.steps a').forEach(x => x.setAttribute('aria-current', x.getAttribute('href') === '#' + a ? 'page' : 'false'));
   if (V) { if (a === 'e13') d13(); if (a === 'e14') requestAnimationFrame(p14); } }
