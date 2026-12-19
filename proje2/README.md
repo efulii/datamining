@@ -4,7 +4,7 @@ Teslim ve sunum: **14. hafta** (teslim sunumdan bir gün önce; geç teslimde g�
 
 ## Durum (19.12.2026)
 
-Güncel kontrol: [Kümeleme atölyesi → Teslim durumu](https://claude.ai/artifact/4qdqCEroPyxHrkpgCbJfkP#durum) (depodan `atolye/durum.py` ile okunur).
+Güncel kontrol: [Proje 2 sayfası → Teslim durumu](https://claude.ai/artifact/4qdqCEroPyxHrkpgCbJfkP#durum) (depodan `atolye/durum.py` ile okunur).
 
 | Parça | Sorumlu | Defter | Durum |
 |---|---|---|---|
@@ -60,10 +60,10 @@ Kümeler: K1 Az donanımlı küçük (5.961), K2 Donanımlı küçük (10.617), 
 
 **E1.2 uyarısı:** Bu dosya bütün veride kurulmuş kümeleri içerir; E1.1 (kümelere göre hata) ve E1.3 için uygundur. E1.2'de küme etiketini öznitelik yaparken aynı adımlar hattın içinde, her katta yalnız eğitim kısmında öğrenilmelidir, yoksa sızıntı olur.
 
-## Kümeleme atölyesi (Bölüm 1, etkileşimli)
+## Proje 2 sayfası (etkileşimli)
 
-[İstanbul Kümeleme Atölyesi](https://claude.ai/artifact/4qdqCEroPyxHrkpgCbJfkP): 1.1–1.4 adımlarını ayar değiştirerek dene (ölçekleme, sütunlar, k, Hopkins formülü, HDBSCAN boyutu, sızıntı denemesi). Yorumlar, okuma notu ve varsayım defteri Bölüm 1 defterinden alınır.
-Sayfanın **Teslim durumu** sekmesi depodaki defterleri yönergeye göre kontrol eder. Kaynak: `atolye/`. Defter değişince: `python atolye/topla.py` (veri.json) ve `python atolye/yap.py` (index.html, durum sekmesi dahil).
+[İstanbul Airbnb · Proje 2](https://claude.ai/artifact/4qdqCEroPyxHrkpgCbJfkP): bütün bölümler aşağı doğru tek sayfada (Bölüm 1 Barış, Bölüm 2 Kübra, Bölüm 3 Elif, Ek paket 1 Nurseda, Ek paket 2 Alicem), her bölümde defterdeki grafikler, tablolar ve sahibinin yorumu; sonda **Teslim durumu**. Bölüm 1 ayrıca etkileşimli bir kümeleme atölyesidir (ayar değiştirerek deneme, sızıntı denemesi).
+Kaynak: `atolye/`. Bölümler, ortak defterde tamamlanmışsa oradan, değilse sahibinin kendi defterinden alınır (`bolumler.py`); durum `durum.py` ile depodan okunur. Yeniden üretmek için: `python atolye/topla.py` (Bölüm 1 verisi, yalnız Bölüm 1 değişince) ve `python atolye/yap.py`.
 
 ## Görev dağılımı
 

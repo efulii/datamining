@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>İstanbul Kümeleme Atölyesi</title>
-<meta name="claude:search" content="Proje 2 Bölüm 1 için etkileşimli kümeleme atölyesi: İstanbul Airbnb ilanlarını evin yapısına göre kümeler. Hopkins istatistiği, Ben-Hur kararlılık analizi, k-ortalamalar ile HDBSCAN karşılaştırması ve fiyat dilimiyle dış doğrulama ayarları değiştirilerek denenir. Kutu grafikleri, harita ve tablolarla bir laboratuvar tezgâhı gibi çalışır.">
+<title>İstanbul Airbnb · Proje 2</title>
+<meta name="claude:search" content="BIL545 Grup04 Proje 2 sayfası: İstanbul Airbnb ilanları üzerinde kümeleme, aykırı gözlem, alt grup ve adillik analizi ile iki ek paket, bölüm bölüm aşağı doğru akan tek sayfada. Her bölümde defterdeki grafikler, tablolar ve yorumlar; kümeleme bölümü ayarları değiştirilerek denenebilen bir atölye. Sonda ekibin teslim durumunu gösteren bir kontrol tablosu var.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
@@ -39,21 +39,53 @@ nav.steps a[aria-current=page]{background:var(--ink);color:var(--bg)}
 @media(max-width:900px){nav.steps{position:static}}
 </style>
 <header class="band top"><div class="wrap">
-  <h1>İstanbul kümeleme atölyesi</h1>
-  <p>Proje 2 · Bölüm 1. 24.553 İstanbul ilanını yalnız <b>evin yapısına</b> bakarak (kapasite, yatak odası, yatak, banyo, olanak sayısı) gruplara ayır. Ayarı değiştir, sonucun nasıl değiştiğini gör, defterdeki sonuçla karşılaştır. k-ortalamalar, Hopkins ve kararlılık analizi tarayıcında hesaplanır; HDBSCAN defterden gelir.</p>
-  <p class="src">Veri: Inside Airbnb, İstanbul, 25 Eylül 2026 (CC BY 4.0) · Proje 1'in temizlenmiş verisi · Defter sürümü d9cb607 · <span id="nInfo">Veri yükleniyor…</span></p>
+  <p class="kim" style="margin:0 0 6px">BIL545 · Grup04 · Proje 2 (final)</p>
+  <h1>İstanbul Airbnb · fiyat diliminin arkasındaki yapı</h1>
+  <p>Proje 1'de 24.553 İstanbul ilanının fiyat dilimini (ucuz, orta, pahalı) tahmin eden bir model kurduk. Proje 2'de bu modele ve veriye üç yeni açıdan bakıyoruz: ilanlar doğal gruplara ayrılıyor mu (kümeleme), hangi ilanlar sıra dışı (aykırı gözlem), model bazı gruplara karşı daha mı hatalı (alt grup ve adillik). Sayfa aşağı doğru bölüm bölüm ilerler; her bölümde grafikler, tablolar ve sahibinin yorumu var. Bölüm 1 ayrıca etkileşimlidir: ayarı değiştirip sonucu deneyebilirsin.</p>
+  <p class="src">Veri: Inside Airbnb, İstanbul, 25 Eylül 2026 (CC BY 4.0) · Proje 1'in temizlenmiş verisi ve 150 ağaçlı modeli · <span id="nInfo">Veri yükleniyor…</span></p>
+  <div class="ekip">
+    <a href="#b1"><b>Bölüm 1 · Kümeleme</b><span>Barış Refik Aykent</span></a>
+    <a href="#b2"><b>Bölüm 2 · Aykırı gözlem</b><span>Kübra Girit Kopuz</span></a>
+    <a href="#b3"><b>Bölüm 3 · Alt grup ve adillik</b><span>Elif Öztürk</span></a>
+    <a href="#ek1"><b>Ek paket 1 · Kümeler ve sınıflandırma</b><span>Nurseda Akgül</span></a>
+    <a href="#ek2"><b>Ek paket 2 · Popüler konular</b><span>Alicem Elverdi</span></a>
+  </div>
   <div class="links">
     <a href="https://github.com/efulii/datamining/tree/main/proje2" target="_blank" rel="noopener">GitHub · proje2 ↗</a>
-    <a href="https://github.com/efulii/datamining/blob/main/proje2/BIL545_Proje2_Bolum1_Baris.ipynb" target="_blank" rel="noopener">Bölüm 1 defteri ↗</a>
-    <a href="https://colab.research.google.com/github/efulii/datamining/blob/main/proje2/BIL545_Proje2_Bolum1_Baris.ipynb" target="_blank" rel="noopener">Colab'da aç ↗</a>
-    <a href="https://github.com/efulii/datamining/blob/main/proje2/veri/b1_kumeler.csv" target="_blank" rel="noopener">b1_kumeler.csv ↗</a>
+    <a href="https://colab.research.google.com/github/efulii/datamining/blob/main/proje2/BIL545_Proje2.ipynb" target="_blank" rel="noopener">Ortak defter · Colab ↗</a>
+    <a href="https://claude.ai/artifact/DfzxDyiwa55GhmZoGQKZnn" target="_blank" rel="noopener">Proje 1 sayfası ↗</a>
     <a href="https://claude.ai/artifact/AY18JALeHhx2DQhFs5dADJ" target="_blank" rel="noopener">Proje 1 fiyat atölyesi ↗</a>
   </div>
-  <details class="okuma"><summary>Okuma notu · Ben-Hur, Elisseeff ve Guyon (2002)</summary><p>Ben-Hur, Elisseeff ve Guyon, küme sayısını iç ölçütlerle değil <b>kararlılıkla</b> seçmeyi önerir: veriden iki alt örnek alınır, ikisi ayrı ayrı kümelenir ve ortak noktalarda iki bölmenin ne kadar örtüştüğü (ör. Jaccard) ölçülür. Bu çok kez tekrarlanınca her k için bir benzerlik dağılımı çıkar; doğru k'da dağılım 1'e yığılır, gereğinden büyük k'da ise algoritma veride olmayan sınırlar çizdiği için yayılır. Makalenin zayıf yanını bizim veride de gördük: en kararlı çözüm genellikle en kaba olanıdır (k=2, "küçük ev / büyük ev"). Bu yüzden kararlılığı tek ölçüt değil, yorumlanabilirlik ve dirsekle birlikte kullandık (1.2).</p></details>
 </div></header>
-<nav class="steps" aria-label="Adımlar"><div class="wrap">
-  <a href="#e11">1.1 Eğilim ve ölçekleme</a><a href="#e12">1.2 k seçimi</a><a href="#e13">1.3 İki yöntem</a><a href="#e14">1.4 Profiller ve savunma</a><a href="#varsayim">Varsayım defteri</a><a href="#durum" class="dur">Teslim durumu</a>
+<nav class="steps" aria-label="Bölümler"><div class="wrap">
+  <a href="#b1">Bölüm 1 · Barış</a><a href="#b2">Bölüm 2 · Kübra</a><a href="#b3">Bölüm 3 · Elif</a><a href="#ek1">Ek 1 · Nurseda</a><a href="#ek2">Ek 2 · Alicem</a><a href="#durum" class="dur">Teslim durumu</a>
 </div></nav>
+<style>
+.kim{font:600 14px Overpass,sans-serif;color:var(--t2);margin:0 0 4px}
+.ekip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px;margin-top:16px}
+.ekip a{display:grid;gap:2px;padding:10px 12px;border-radius:10px;background:var(--card);border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px}
+.ekip a:hover{border-color:var(--ink)}.ekip span{color:var(--mut);font-size:13px}
+.bolum{border-top:6px solid var(--sea);padding-bottom:8px}
+.bolum h2{font-size:clamp(28px,4vw,38px);line-height:1.05;margin:0 0 6px}
+.bbas{margin-bottom:14px}.bbas .links{margin-top:10px}
+.okuma.box{margin:0 0 14px;max-width:96ch}.okuma summary,details.box summary,details.tb summary{font-weight:600;cursor:pointer;min-height:32px}
+nav.alt{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+nav.alt a{font:600 14px Overpass,sans-serif;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);color:var(--ink);text-decoration:none}
+nav.alt a:hover{border-color:var(--ink)}
+.step{padding-top:8px}.ab2{font-size:22px;border-left:4px solid var(--t2);padding-left:10px}
+.adim{display:grid;gap:12px;padding:22px 0;border-top:1px solid var(--line)}.adim:first-of-type{border-top:0}
+.ab{font-size:22px;font-weight:800;margin:0;border-left:4px solid var(--t2);padding-left:10px}
+figure.gr{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}
+figure.gr img{display:block;width:100%;height:auto;cursor:zoom-in}
+figure.gr figcaption{font-size:14px;color:#4f6470;margin-top:6px;max-width:100ch}
+details.tb{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+details.tb table{margin:8px 0;font-size:13px}details.tb pre{font-size:12.5px;white-space:pre-wrap;background:var(--bg);padding:8px 10px;border-radius:8px;margin:8px 0}
+.alt p{margin:0 0 6px}.alt table{font-size:13px;margin:6px 0}.alt td,.alt th{white-space:normal;text-align:left}
+ol.plan{margin:0;padding-left:22px}ol.plan li{margin:6px 0}
+dialog.lb{max-width:min(96vw,1400px);width:100%;border:0;border-radius:12px;padding:12px;background:var(--card);color:var(--ink)}
+dialog.lb::backdrop{background:rgb(0 0 0 / .7)}dialog.lb img{width:100%;height:auto;display:block;background:#fff;margin-top:8px}
+</style>
+
 
 <style>
 .bench{display:grid;grid-template-columns:330px minmax(0,1fr);grid-template-areas:"ctl res";gap:24px;align-items:start}
@@ -109,9 +141,21 @@ ul.vd{margin:0;padding-left:20px}ul.vd li{margin:8px 0;max-width:90ch}
 </style>
 <main>
 
+<section class="band bolum" id="b1"><div class="wrap">
+<div class="bbas"><p class="kim">Bölüm 1 · Barış Refik Aykent</p><h2>Kümeleme</h2>
+<p class="st">Makale: Ben-Hur, Elisseeff ve Guyon (2002). A stability based method for discovering structure in clustered data. <i>Pacific Symposium on Biocomputing</i>. · Defter sürümü d9cb607</p>
+<div class="links">
+  <a href="https://github.com/efulii/datamining/blob/main/proje2/BIL545_Proje2_Bolum1_Baris.ipynb" target="_blank" rel="noopener">Defter ↗</a>
+  <a href="https://colab.research.google.com/github/efulii/datamining/blob/main/proje2/BIL545_Proje2_Bolum1_Baris.ipynb" target="_blank" rel="noopener">Colab'da aç ↗</a>
+  <a href="https://github.com/efulii/datamining/blob/main/proje2/veri/b1_kumeler.csv" target="_blank" rel="noopener">b1_kumeler.csv ↗</a>
+</div></div>
+<p style="max-width:80ch;margin:0 0 12px">24.553 ilanı yalnız <b>evin yapısına</b> bakarak (kapasite, yatak odası, yatak, banyo, olanak sayısı) gruplara ayırıyoruz; fiyat yalnız sonda dış doğrulama için kullanılıyor. Her adımda ayarı değiştir, sonucu defterdekiyle karşılaştır. k-ortalamalar, Hopkins ve kararlılık analizi tarayıcında hesaplanır; HDBSCAN defterden gelir.</p>
+<details class="okuma box"><summary>Okuma notu</summary><p>Ben-Hur, Elisseeff ve Guyon, küme sayısını iç ölçütlerle değil <b>kararlılıkla</b> seçmeyi önerir: veriden iki alt örnek alınır, ikisi ayrı ayrı kümelenir ve ortak noktalarda iki bölmenin ne kadar örtüştüğü (ör. Jaccard) ölçülür. Bu çok kez tekrarlanınca her k için bir benzerlik dağılımı çıkar; doğru k'da dağılım 1'e yığılır, gereğinden büyük k'da ise algoritma veride olmayan sınırlar çizdiği için yayılır. Makalenin zayıf yanını bizim veride de gördük: en kararlı çözüm genellikle en kaba olanıdır (k=2, "küçük ev / büyük ev"). Bu yüzden kararlılığı tek ölçüt değil, yorumlanabilirlik ve dirsekle birlikte kullandık (1.2).</p></details>
+<nav class="alt" aria-label="Bölüm 1 adımları"><a href="#e11">1.1 Eğilim ve ölçekleme</a><a href="#e12">1.2 k seçimi</a><a href="#e13">1.3 İki yöntem</a><a href="#e14">1.4 Profiller ve savunma</a></nav>
+</div></section>
 <!-- 1.1 -->
 <section class="band step" id="e11"><div class="wrap">
-<h2>1.1 Veri kümelenmeye eğilimli mi?</h2>
+<h2 class="ab2">1.1 Veri kümelenmeye eğilimli mi?</h2>
 <div class="bench">
  <aside class="ctl" aria-label="1.1 ayarları">
   <div class="box" style="display:grid;gap:14px">
@@ -141,8 +185,8 @@ ul.vd{margin:0;padding-left:20px}ul.vd li{margin:8px 0;max-width:90ch}
 </div></div></section>
 
 <!-- 1.2 -->
-<section class="band step" id="e12" hidden><div class="wrap">
-<h2>1.2 Kaç küme? Kararlılık ve dirsek</h2>
+<section class="band step" id="e12"><div class="wrap">
+<h2 class="ab2">1.2 Kaç küme? Kararlılık ve dirsek</h2>
 <div class="bench">
  <aside class="ctl" aria-label="1.2 ayarları">
   <div class="box" style="display:grid;gap:14px">
@@ -168,8 +212,8 @@ ul.vd{margin:0;padding-left:20px}ul.vd li{margin:8px 0;max-width:90ch}
 </div></div></section>
 
 <!-- 1.3 -->
-<section class="band step" id="e13" hidden><div class="wrap">
-<h2>1.3 İki yöntem: k-ortalamalar ve HDBSCAN</h2>
+<section class="band step" id="e13"><div class="wrap">
+<h2 class="ab2">1.3 İki yöntem: k-ortalamalar ve HDBSCAN</h2>
 <div class="bench">
  <aside class="ctl" aria-label="1.3 ayarları">
   <div class="box" style="display:grid;gap:14px">
@@ -195,8 +239,8 @@ ul.vd{margin:0;padding-left:20px}ul.vd li{margin:8px 0;max-width:90ch}
 </div></div></section>
 
 <!-- 1.4 -->
-<section class="band step" id="e14" hidden><div class="wrap">
-<h2>1.4 Kümeler kim, gerçek mi?</h2>
+<section class="band step" id="e14"><div class="wrap">
+<h2 class="ab2">1.4 Kümeler kim, gerçek mi?</h2>
 <div class="bench">
  <aside class="ctl" aria-label="1.4 ayarları">
   <div class="box" style="display:grid;gap:14px">
@@ -223,11 +267,2421 @@ ul.vd{margin:0;padding-left:20px}ul.vd li{margin:8px 0;max-width:90ch}
  </div>
 </div></div></section>
 
-<section class="band step" id="varsayim" hidden><div class="wrap">
- <h2>Varsayım defteri · Bölüm 1 satırları</h2>
- <div class="box"><p><i>(Ortak defterdeki "Varsayım defteri" bölümüne taşınacak.)</i></p>
-<ul class="vd"><li><b>Karar:</b> Kümeler yalnız evin yapısıyla kuruldu (kapasite, yatak odası, yatak, banyo, olanak sayısı); fiyat ve fiyatla ilgili sütunlar dışarıda bırakıldı. — <b>Gerekçe:</b> Küme etiketi Ek paket 1'de fiyat dilimi tahmininde öznitelik olacak; fiyatı içeren bir etiket hedef sızıntısı yaratır. Fiyat yalnız 1.4'te dış doğrulama için kullanıldı.</li><li><b>Karar:</b> Eksik değerler medyanla dolduruldu; "eksikti" göstergesi hesaplandı ama kümelemeye katılmadı. — <b>Gerekçe:</b> Proje 1'deki kuralla tutarlılık. Eksik yalnız 445 ilanda (%1,8); 0/1 gösterge sütunu mesafeyi bozardı.</li><li><b>Karar:</b> Ölçekleme log1p + StandardScaler. — <b>Gerekçe:</b> Ölçeksiz veride olanak sayısı, yalnız StandardScaler'da uç değerler (çarpıklık: yatak odası 13,1, banyo 17,3) mesafeye hâkim oluyor. Log sonrası çarpıklık 1,0 / 3,3'e iniyor (1.1).</li><li><b>Karar:</b> Hopkins istatistiğinde rastgele noktalar %1–99 aralığından çekildi, d üssü kullanılmadı, tekrarlı satırlara küçük titreşim (%1 std) eklendi ve sonuç sütun karıştırmalı sıfır modelle (H₀) kıyaslandı. — <b>Gerekçe:</b> Ders kitabı formülü uç değerler ve tekrarlar yüzünden karıştırılmış veride bile 1,000 veriyordu; bu haliyle bilgi taşımıyordu.</li><li><b>Karar:</b> k=4. — <b>Gerekçe (makaleye dayalı):</b> Ben-Hur vd. (2002) kararlılık yöntemi: 50 çift %80 alt örnek, ortak ilanlarda Jaccard benzerliği. k=4 hem kararlı (medyan 0,976) hem dirseğin işaret ettiği nokta; k=2 daha kararlı ama bilgi vermiyor, k=3 iki tepeli (kararsız), k≥5 dağılıyor (1.2).</li><li><b>Karar:</b> Ana yöntem k-ortalamalar (n_init=10, random_state=42); kararlılık analizinde hız için n_init=3. — <b>Gerekçe:</b> HDBSCAN bu veride ev tipi yığınlarını küme sanıyor (6 küme tek tipten oluşuyor, %25 gürültü); titreşimle de değişmedi (1.3).</li><li><b>Karar:</b> HDBSCAN'de en küçük küme 200 ilan. — <b>Gerekçe:</b> Verinin yaklaşık %1'i. Denenen değerler: 50 → 97 küme (80'i tek tip), 100 → 60 (46), 200 → 12 (6), 500 → 7 (2) ama gürültü %33, 1000 → 4 küme ama gürültü %45. Küçük değerler yığınları tek tek küme yapıyor, büyük değerler ilanların yarısına yakınını dışarıda bırakıyor; sonuç hiçbir ayarda segment sorusuna cevap vermiyor.</li><li><b>Karar:</b> Fiyatla ilişkinin gücü Cramér's V ile ölçüldü, p-değeri tek başına yorumlanmadı. — <b>Gerekçe:</b> 24.553 ilanla her fark "anlamlı" çıkar (p ≈ 0). Etki büyüklüğü ve tek sütunluk kaba bölmeyle kıyas (kapasite 4 grup) daha bilgilendirici.</li></ul></div>
+<section class="band step" id="b1-vd"><div class="wrap"><details class="box"><summary>Varsayım defteri · Bölüm 1 satırları</summary><p><i>(Ortak defterdeki "Varsayım defteri" bölümüne taşınacak.)</i></p>
+<ul class="vd"><li><b>Karar:</b> Kümeler yalnız evin yapısıyla kuruldu (kapasite, yatak odası, yatak, banyo, olanak sayısı); fiyat ve fiyatla ilgili sütunlar dışarıda bırakıldı. — <b>Gerekçe:</b> Küme etiketi Ek paket 1'de fiyat dilimi tahmininde öznitelik olacak; fiyatı içeren bir etiket hedef sızıntısı yaratır. Fiyat yalnız 1.4'te dış doğrulama için kullanıldı.</li><li><b>Karar:</b> Eksik değerler medyanla dolduruldu; "eksikti" göstergesi hesaplandı ama kümelemeye katılmadı. — <b>Gerekçe:</b> Proje 1'deki kuralla tutarlılık. Eksik yalnız 445 ilanda (%1,8); 0/1 gösterge sütunu mesafeyi bozardı.</li><li><b>Karar:</b> Ölçekleme log1p + StandardScaler. — <b>Gerekçe:</b> Ölçeksiz veride olanak sayısı, yalnız StandardScaler'da uç değerler (çarpıklık: yatak odası 13,1, banyo 17,3) mesafeye hâkim oluyor. Log sonrası çarpıklık 1,0 / 3,3'e iniyor (1.1).</li><li><b>Karar:</b> Hopkins istatistiğinde rastgele noktalar %1–99 aralığından çekildi, d üssü kullanılmadı, tekrarlı satırlara küçük titreşim (%1 std) eklendi ve sonuç sütun karıştırmalı sıfır modelle (H₀) kıyaslandı. — <b>Gerekçe:</b> Ders kitabı formülü uç değerler ve tekrarlar yüzünden karıştırılmış veride bile 1,000 veriyordu; bu haliyle bilgi taşımıyordu.</li><li><b>Karar:</b> k=4. — <b>Gerekçe (makaleye dayalı):</b> Ben-Hur vd. (2002) kararlılık yöntemi: 50 çift %80 alt örnek, ortak ilanlarda Jaccard benzerliği. k=4 hem kararlı (medyan 0,976) hem dirseğin işaret ettiği nokta; k=2 daha kararlı ama bilgi vermiyor, k=3 iki tepeli (kararsız), k≥5 dağılıyor (1.2).</li><li><b>Karar:</b> Ana yöntem k-ortalamalar (n_init=10, random_state=42); kararlılık analizinde hız için n_init=3. — <b>Gerekçe:</b> HDBSCAN bu veride ev tipi yığınlarını küme sanıyor (6 küme tek tipten oluşuyor, %25 gürültü); titreşimle de değişmedi (1.3).</li><li><b>Karar:</b> HDBSCAN'de en küçük küme 200 ilan. — <b>Gerekçe:</b> Verinin yaklaşık %1'i. Denenen değerler: 50 → 97 küme (80'i tek tip), 100 → 60 (46), 200 → 12 (6), 500 → 7 (2) ama gürültü %33, 1000 → 4 küme ama gürültü %45. Küçük değerler yığınları tek tek küme yapıyor, büyük değerler ilanların yarısına yakınını dışarıda bırakıyor; sonuç hiçbir ayarda segment sorusuna cevap vermiyor.</li><li><b>Karar:</b> Fiyatla ilişkinin gücü Cramér's V ile ölçüldü, p-değeri tek başına yorumlanmadı. — <b>Gerekçe:</b> 24.553 ilanla her fark "anlamlı" çıkar (p ≈ 0). Etki büyüklüğü ve tek sütunluk kaba bölmeyle kıyas (kapasite 4 grup) daha bilgilendirici.</li></ul></details></div></section>
+
+<section class="band bolum" id="b2"><div class="wrap">
+<div class="bbas"><p class="kim">Bölüm 2 · Kübra Girit Kopuz</p><h2>Aykırı gözlem</h2>
+<p class="st">Makale: Liu, Ting ve Zhou (2008). Isolation forest. <i>IEEE ICDM</i>, 413–422.</p>
+<div class="links"><a href="https://github.com/efulii/datamining/blob/main/proje2/BIL545_Proje2_Bolum2_Kubra.ipynb" target="_blank" rel="noopener">Defter · kendi defteri ↗</a><a href="https://colab.research.google.com/github/efulii/datamining/blob/main/proje2/BIL545_Proje2_Bolum2_Kubra.ipynb" target="_blank" rel="noopener">Colab'da aç ↗</a></div></div>
+<details class="okuma box"><summary>Okuma notu</summary><p>Liu, Ting ve Zhou (2008), aykırı gözlemleri normal kayıtların profilini modelleyerek değil, doğrudan yalıtarak bulan Isolation Forest yöntemini önermektedir. Yöntem aykırı gözlemlerin "az ve farklı" olduğu varsayımına dayanmaktadır: veri rastgele seçilen bir öznitelikte rastgele bir noktadan tekrar tekrar bölündüğünde, aykırı bir kayıt birkaç bölmede tek başına kalırken normal bir kaydı yalıtmak çok daha fazla bölme gerektirmektedir; bir kaydın ağaçlardaki ortalama yol uzunluğu normalleştirilerek 0–1 arasında bir skora dönüştürülmekte, skorun 1'e yaklaşması aykırılığa, 0,5'in belirgin biçimde altında kalması normalliğe işaret etmektedir. Makalede her ağacın küçük bir alt örneklemle (256 kayıt) kurulmasının yöntemi doğrusal zamanlı kıldığı ve aykırıların birbirini gizlemesini (<i>masking</i>) ve normal kayıtların aykırı sanılmasını (<i>swamping</i>) azalttığı gösterilmektedir. Yöntem mesafe hesaplamadığı için ölçeğe ve çarpık dağılımlara görece dayanıklıdır; ancak bölmeler tek tek öznitelikler üzerinde yapıldığından, "bu büyüklükteki bir ev için pahalı" gibi öznitelikler arası ilişkiye bağlı aykırılıkları yakalamada yerel yoğunluğa bakan LOF'tan zayıf kalabileceği beklenmekte ve 2.1'de iki yöntem bu nedenle birlikte kullanılmaktadır.</p></details>
+<nav class="alt" aria-label="Bölüm 2 adımları"><a href="#b2-1">2.1 İki yöntem</a><a href="#b2-2">2.2 En aykırı 20 kayıt</a><a href="#b2-3">2.3 Modele etkisi</a></nav>
+<article class="adim" id="b2-1"><h3 class="ab">2.1 İki yöntem</h3>
+<div class="st alt"><p>Isolation Forest ve LOF; iki sıralamanın uyumu.</p></div>
+<figure class="gr"><img src="grafik/b2_01.png" width="1389" height="509" loading="lazy" alt="2.1 İki yöntem grafiği"><figcaption>Grafik: soldaki noktalar köşegene yakın olsaydı iki yöntem aynı sıralamayı verirdi; sağda aynı ilanlar fiyat ve kapasiteye göre.</figcaption></figure>
+<details class="tb"><summary>Tablolar ve çıktılar (5)</summary><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>count</th>
+      <th>mean</th>
+      <th>std</th>
+      <th>min</th>
+      <th>50%</th>
+      <th>99%</th>
+      <th>max</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Isolation Forest</td>
+      <td>2.455e+04</td>
+      <td>0.422</td>
+      <td>0.059</td>
+      <td>0.349</td>
+      <td>0.409</td>
+      <td>0.619</td>
+      <td>0.729</td>
+    </tr>
+    <tr>
+      <td>LOF (k=50)</td>
+      <td>2.455e+04</td>
+      <td>1.164</td>
+      <td>0.246</td>
+      <td>0.942</td>
+      <td>1.089</td>
+      <td>2.145</td>
+      <td>6.229</td>
+    </tr>
+    <tr>
+      <td>Baseline (fiyat sağlam z)</td>
+      <td>2.455e+04</td>
+      <td>0.658</td>
+      <td>0.581</td>
+      <td>0</td>
+      <td>0.499</td>
+      <td>2.612</td>
+      <td>7.427</td>
+    </tr>
+  </tbody>
+</table></div><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Spearman</th>
+      <th>Jaccard (en aykırı 246)</th>
+      <th>ortak (en aykırı 20)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>IF ↔ IF (farklı tohumlar)</td>
+      <td>0.990 ± 0.001</td>
+      <td>0.850 ± 0.019</td>
+      <td>16.5 ± 1.0</td>
+    </tr>
+    <tr>
+      <td>IF ↔ LOF (k=20)</td>
+      <td>0.327 ± 0.008</td>
+      <td>0.011 ± 0.001</td>
+      <td>0.0 ± 0.0</td>
+    </tr>
+    <tr>
+      <td>IF ↔ LOF (k=50)</td>
+      <td>0.357 ± 0.010</td>
+      <td>0.030 ± 0.002</td>
+      <td>0.0 ± 0.0</td>
+    </tr>
+    <tr>
+      <td>IF ↔ LOF (k=100)</td>
+      <td>0.397 ± 0.011</td>
+      <td>0.042 ± 0.002</td>
+      <td>0.0 ± 0.0</td>
+    </tr>
+    <tr>
+      <td>LOF (k=20) ↔ LOF (k=100)</td>
+      <td>0.662</td>
+      <td>0.134</td>
+      <td>1.0</td>
+    </tr>
+    <tr>
+      <td>IF ↔ Baseline</td>
+      <td>0.430 ± 0.013</td>
+      <td>0.044 ± 0.003</td>
+      <td>0.0 ± 0.0</td>
+    </tr>
+    <tr>
+      <td>LOF (k=50) ↔ Baseline</td>
+      <td>0.188</td>
+      <td>0.010</td>
+      <td>0.0</td>
+    </tr>
+  </tbody>
+</table></div><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Isolation Forest</th>
+      <th>LOF (k=50)</th>
+      <th>Baseline (fiyat sağlam z)</th>
+      <th>bütün veri</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>medyan fiyat (TL)</td>
+      <td>1.71e+04</td>
+      <td>3378</td>
+      <td>5.573e+04</td>
+      <td>3710</td>
+    </tr>
+    <tr>
+      <td>fiyat ≥ 50.000 TL (%)</td>
+      <td>7.3</td>
+      <td>1.6</td>
+      <td>60.6</td>
+      <td>0.6</td>
+    </tr>
+    <tr>
+      <td>fiyat &lt; 500 TL (%)</td>
+      <td>0.4</td>
+      <td>0.4</td>
+      <td>30.1</td>
+      <td>1.7</td>
+    </tr>
+    <tr>
+      <td>medyan kapasite</td>
+      <td>15</td>
+      <td>2</td>
+      <td>3</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>kapasite 16 (üst sınır) (%)</td>
+      <td>46.3</td>
+      <td>8.5</td>
+      <td>7.7</td>
+      <td>0.6</td>
+    </tr>
+    <tr>
+      <td>en az 100 gece (%)</td>
+      <td>37</td>
+      <td>13</td>
+      <td>54.9</td>
+      <td>31.8</td>
+    </tr>
+    <tr>
+      <td>kat dışı doğru tahmin (%)</td>
+      <td>82.1</td>
+      <td>59.3</td>
+      <td>61.8</td>
+      <td>66.4</td>
+    </tr>
+  </tbody>
+</table></div><pre>Python       3.13.18
+numpy        2.4.6
+pandas       2.2.3
+scikit-learn 1.6.1
+
+24,553 ilan · 8,550 ev sahibi · 24 girdi · 25 bölme (ev sahibi kesişimi yok)
+Proje 1 modeli: Rastgele orman · 150 ağaç · makro F1 0.662 ± 0.014
+Kontrol · kat dışı tahminlerden makro F1: 0.664 (protokolde 0.664)
+Fiyat: medyan 3,710 TL · en düşük 79 TL · en yüksek 4,989,148 TL</pre><pre>Uzay: 24,553 ilan × 9 sütun · birebir aynı noktada duran ilan: 481 · aynı noktadaki en büyük yığın: 14 ilan</pre></details>
+<div class="box yorum"><h3>Yorum <small>Kübra · defterden</small></h3><p><b>Ne bulduk:</b> Isolation Forest kendi içinde kararlıdır: beş farklı tohumla elde edilen sıralamalar neredeyse aynıdır (Spearman 0,990 ± 0,001; en aykırı 246 ilanda Jaccard 0,850 ± 0,019). Buna karşın iki yöntemin sıralamaları arasındaki uyum düşüktür (IF ↔ LOF k=50: Spearman 0,357 ± 0,010, Jaccard 0,030 ± 0,002) ve en aykırı 20 ilanın hiçbiri iki listede ortak değildir. Bu sonuç komşu sayısına bağlı değildir: k = 20, 50 ve 100'de uyum 0,33–0,40 aralığında kalmaktadır. Ancak LOF'un kendi sıralaması da k'ya duyarlıdır (k=20 ↔ k=100: Spearman 0,662, Jaccard 0,134). İki yöntem farklı ilanları seçmektedir:</p>
+<ol><li><b>Isolation Forest büyük ve pahalı evleri seçmiştir.</b> En aykırı %1'in medyan kapasitesi 15 kişi ve medyan fiyatı 17.098 TL'dir; bu ilanların %46,3'ü kapasitenin üst sınırı olan 16 kişidedir (bütün veride %0,6).</li><li><b>LOF sıradan görünen küçük evleri seçmiştir.</b> En aykırı %1'in medyan kapasitesi 2 kişi, medyan fiyatı 3.378 TL'dir ve bütün verinin medyanına yakındır.</li><li><b>Baseline fiyatın iki ucunu seçmiştir.</b> Bu ilanların %60,6'sı 50.000 TL'nin üstünde, %30,1'i 500 TL'nin altındadır ve %54,9'u en az 100 gecelik konaklama istemektedir.</li></ol>
+<p>En pahalı ilanlar beklenenin aksine iki yöntemin de listesine girmemiştir: gecelik 1,96 ve 1,73 milyon TL'lik ilanlar baseline'da 2. ve 3. sıradayken Isolation Forest'ta 1.422. ve 2.165., LOF'ta 1.103. ve 1.359. sıradadır. Yalnız en yüksek fiyatlı ilan (4,99 milyon TL) iki yöntemde de en aykırı %1'e girmektedir.</p>
+<p><b>Ne anlama geliyor:</b> İki yöntemin uyuşmaması birinin hatalı olduğunu göstermemektedir; iki yöntem farklı aykırılık tanımlarına dayanmaktadır. Isolation Forest kayıtları tek tek öznitelikler üzerinde böldüğü için, birkaç sütunda birden genel dağılımın ucunda kalan ilanları (çok kapasiteli, çok odalı, pahalı evler) kolay yalıtmaktadır; bu, okuma notunda yazılan beklentiyle uyumludur. LOF ise bir ilanın yoğunluğunu komşularının yoğunluğuyla karşılaştırdığı için, kalabalık bölgelerin kenarında kalan ilanları aykırı saymaktadır. Bu bölgeler, kapasite ve oda sayısının tam sayı olması yüzünden birbirinden ayrık yığınlardan oluşmaktadır. Her iki yöntemde de fiyat dokuz sütundan yalnızca biridir. Bu nedenle diğer sekiz özelliği sıradan olan bir ilanın fiyatı ne kadar uç olursa olsun çok değişkenli skoru sınırlı kalmaktadır. Bölümün odağı olan olağandışı fiyatlar açısından tek değişkenli baseline, çok değişkenli yöntemlerin kaçırdığı ilanları yakalamaktadır. Model açısından da gruplar farklıdır: Proje 1 modeli Isolation Forest'ın seçtiği ilanların %82,1'ini doğru tahmin ederken bu oran LOF'un seçtiklerinde %59,3, baseline'ınkilerde %61,8'dir (bütün veride %66,4). Büyük ve pahalı evler model için zor değildir; model asıl fiyatın uç olduğu ilanlarda zorlanmaktadır.</p>
+<p><b>Neyi söyleyemeyiz:</b> İki yöntemin uyuşması aykırıları doğru bulduklarını kanıtlamazdı; uyuşmamaları da yanlış bulduklarını kanıtlamaz. Elimizde hangi ilanın gerçekten hatalı olduğunu gösteren bir etiket yoktur. Bu nedenle hangi listenin daha anlamlı olduğu ancak kayıtlar tek tek incelenerek tartışılabilir (2.2). Sonuçlar seçilen dokuz sütuna, uygulanan log dönüşümüne ve standartlaştırmaya bağlıdır; farklı bir uzay ya da ağırlıklandırma farklı ilanları öne çıkarabilir. LOF'un sıralaması k'ya duyarlı olduğu için tek bir k değeriyle verilen bir LOF listesi kesin kabul edilmemelidir.</p></div>
+</article>
+<article class="adim" id="b2-2"><h3 class="ab">2.2 En aykırı 20 kayıt</h3>
+<div class="st alt"><p>Veri hatası mı, gerçek ama olağandışı mı?</p></div>
+<details class="tb" open><summary>Tablolar ve çıktılar (3)</summary><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>yöntem</th>
+      <th>sıra</th>
+      <th>id</th>
+      <th>ad</th>
+      <th>fiyat (TL/gece)</th>
+      <th>benzer medyan</th>
+      <th>kat (fiyat / benzer)</th>
+      <th>en az gece</th>
+      <th>aylık fiyatlı</th>
+      <th>ort. aylık fiyat (TL)</th>
+      <th>kişi/oda/yatak/banyo</th>
+      <th>oda tipi</th>
+      <th>mülk tipi</th>
+      <th>ilçe</th>
+      <th>ev sahibinin ilanı</th>
+      <th>gerçek / tahmin</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>IF</td>
+      <td>1</td>
+      <td>926215197700001768</td>
+      <td>Ormanın yanında Kocaman bir ev</td>
+      <td>172415</td>
+      <td>2732</td>
+      <td>63.1</td>
+      <td>100</td>
+      <td>evet</td>
+      <td>7.675e+06</td>
+      <td>16/22/50/22</td>
+      <td>Entire home/apt</td>
+      <td>Entire cottage</td>
+      <td>Beykoz</td>
+      <td>2</td>
+      <td>pahalı / pahalı</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>IF</td>
+      <td>2</td>
+      <td>1538584362564424300</td>
+      <td>Gold Pansiyon</td>
+      <td>1612</td>
+      <td>3196</td>
+      <td>0.5</td>
+      <td>1</td>
+      <td>hayır</td>
+      <td></td>
+      <td>16/15/25/15</td>
+      <td>Private room</td>
+      <td>Room in hotel</td>
+      <td>Pendik</td>
+      <td>2</td>
+      <td>ucuz / pahalı</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>IF</td>
+      <td>3</td>
+      <td>35479841</td>
+      <td>Rüya Gibi Bir Tatil Ultra Lux VILLA</td>
+      <td>28112</td>
+      <td>2732</td>
+      <td>10.3</td>
+      <td>100</td>
+      <td>evet</td>
+      <td>8.761e+05</td>
+      <td>15/10/10/6.5</td>
+      <td>Entire home/apt</td>
+      <td>Entire villa</td>
+      <td>Sile</td>
+      <td>1</td>
+      <td>pahalı / pahalı</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>IF</td>
+      <td>4</td>
+      <td>828270328572366653</td>
+      <td>VEGA KONUK EVİ Güven ve Huzurla</td>
+      <td>589</td>
+      <td>1168</td>
+      <td>0.5</td>
+      <td>100</td>
+      <td>evet</td>
+      <td>1.836e+04</td>
+      <td>16/25/50/25</td>
+      <td>Private room</td>
+      <td>Private room in guesthouse</td>
+      <td>Beykoz</td>
+      <td>1</td>
+      <td>ucuz / pahalı</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>IF</td>
+      <td>5</td>
+      <td>824439547077324389</td>
+      <td>Konforlu ve hijyenik konaklama</td>
+      <td>707</td>
+      <td>854</td>
+      <td>0.8</td>
+      <td>100</td>
+      <td>evet</td>
+      <td>2.754e+04</td>
+      <td>1/23/30/23</td>
+      <td>Private room</td>
+      <td>Room in hotel</td>
+      <td>Arnavutkoy</td>
+      <td>3</td>
+      <td>ucuz / ucuz</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>IF</td>
+      <td>6</td>
+      <td>670881940030779986</td>
+      <td>Arkası Orman Önü Deniz Sahilköy Plajın</td>
+      <td>33434</td>
+      <td>2732</td>
+      <td>12.2</td>
+      <td>100</td>
+      <td>evet</td>
+      <td>1.226e+06</td>
+      <td>16/7/16/5</td>
+      <td>Entire home/apt</td>
+      <td>Entire villa</td>
+      <td>Sile</td>
+      <td>3</td>
+      <td>pahalı / pahalı</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>IF</td>
+      <td>7</td>
+      <td>770682249896084172</td>
+      <td>Denize sıfır konumda aile oteli</td>
+      <td>982</td>
+      <td>1168</td>
+      <td>0.8</td>
+      <td>100</td>
+      <td>evet</td>
+      <td>3.06e+04</td>
+      <td>16/14/19/21</td>
+      <td>Private room</td>
+      <td>Room in hotel</td>
+      <td>Buyukcekmece</td>
+      <td>3</td>
+      <td>ucuz / ucuz</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>IF</td>
+      <td>8</td>
+      <td>583232357247029881</td>
+      <td>Nehir kenarında jakuzili şömineli buti</td>
+      <td>5472</td>
+      <td>1252</td>
+      <td>4.4</td>
+      <td>100</td>
+      <td>evet</td>
+      <td>1.705e+05</td>
+      <td>2/12/13/12</td>
+      <td>Private room</td>
+      <td>Room in boutique hotel</td>
+      <td>Sile</td>
+      <td>1</td>
+      <td>pahalı / ucuz</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>IF</td>
+      <td>9</td>
+      <td>1027332258934331264</td>
+      <td>BİGGA pansiyon sizin için sadece erke</td>
+      <td>1162</td>
+      <td>1168</td>
+      <td>1</td>
+      <td>100</td>
+      <td>evet</td>
+      <td>3.623e+04</td>
+      <td>16/7/15/7</td>
+      <td>Private room</td>
+      <td>Room in aparthotel</td>
+      <td>Pendik</td>
+      <td>1</td>
+      <td>ucuz / ucuz</td>
+    </tr>
+    <tr>
+      <td>9</td>
+      <td>IF</td>
+      <td>10</td>
+      <td>926187580364718034</td>
+      <td>Ormanın yanında inziva oteli</td>
+      <td>4320</td>
+      <td>1168</td>
+      <td>3.7</td>
+      <td>100</td>
+      <td>evet</td>
+      <td>1.683e+05</td>
+      <td>16/22/50/22</td>
+      <td>Private room</td>
+      <td>Room in hotel</td>
+      <td>Beykoz</td>
+      <td>2</td>
+      <td>orta / ucuz</td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td>LOF</td>
+      <td>1</td>
+      <td>1644838555106966388</td>
+      <td>Deniz manzaralı daire bahçeli</td>
+      <td>5294</td>
+      <td>7273</td>
+      <td>0.7</td>
+      <td>2</td>
+      <td>hayır</td>
+      <td></td>
+      <td>6/1/1/1</td>
+      <td>Entire home/apt</td>
+      <td>Entire rental unit</td>
+      <td>Uskudar</td>
+      <td>24</td>
+      <td>pahalı / pahalı</td>
+    </tr>
+    <tr>
+      <td>11</td>
+      <td>LOF</td>
+      <td>2</td>
+      <td>1265658659282041038</td>
+      <td>Premium Skyline &amp; Galata View Room</td>
+      <td>2659</td>
+      <td>2971</td>
+      <td>0.9</td>
+      <td>1</td>
+      <td>hayır</td>
+      <td></td>
+      <td>2/1/1/0.5</td>
+      <td>Private room</td>
+      <td>Room in hotel</td>
+      <td>Beyoglu</td>
+      <td>20</td>
+      <td>ucuz / ucuz</td>
+    </tr>
+    <tr>
+      <td>12</td>
+      <td>LOF</td>
+      <td>3</td>
+      <td>1513263430649805686</td>
+      <td>Stories of Galata’da Butik Oda No6</td>
+      <td>3080</td>
+      <td>2971</td>
+      <td>1</td>
+      <td>1</td>
+      <td>hayır</td>
+      <td></td>
+      <td>2/1/1/0.5</td>
+      <td>Private room</td>
+      <td>Room in hotel</td>
+      <td>Beyoglu</td>
+      <td>8</td>
+      <td>orta / orta</td>
+    </tr>
+    <tr>
+      <td>13</td>
+      <td>LOF</td>
+      <td>4</td>
+      <td>1562894003722927369</td>
+      <td>Toya Next {1+1}</td>
+      <td>7837</td>
+      <td>5100</td>
+      <td>1.5</td>
+      <td>3</td>
+      <td>hayır</td>
+      <td></td>
+      <td>4/1/1/1</td>
+      <td>Entire home/apt</td>
+      <td>Entire home</td>
+      <td>Bagcilar</td>
+      <td>61</td>
+      <td>pahalı / orta</td>
+    </tr>
+    <tr>
+      <td>14</td>
+      <td>LOF</td>
+      <td>5</td>
+      <td>648438068284015973</td>
+      <td>Charming Apt w/Balcony Near Taksim &amp; N</td>
+      <td>5494</td>
+      <td>5100</td>
+      <td>1.1</td>
+      <td>7</td>
+      <td>hayır</td>
+      <td></td>
+      <td>4/1/1/1</td>
+      <td>Entire home/apt</td>
+      <td>Entire home</td>
+      <td>Sisli</td>
+      <td>1</td>
+      <td>pahalı / orta</td>
+    </tr>
+    <tr>
+      <td>15</td>
+      <td>Baseline</td>
+      <td>1</td>
+      <td>7352957</td>
+      <td>İstanbul Tarabya da emsalsiz villa</td>
+      <td>4989148</td>
+      <td>2732</td>
+      <td>1826</td>
+      <td>100</td>
+      <td>evet</td>
+      <td>1.603e+08</td>
+      <td>13/5/9/3</td>
+      <td>Entire home/apt</td>
+      <td>Entire villa</td>
+      <td>Sariyer</td>
+      <td>1</td>
+      <td>pahalı / pahalı</td>
+    </tr>
+    <tr>
+      <td>16</td>
+      <td>Baseline</td>
+      <td>2</td>
+      <td>928032793497363589</td>
+      <td>Denize sıfır lüks daire</td>
+      <td>1963655</td>
+      <td>2669</td>
+      <td>735.8</td>
+      <td>100</td>
+      <td>evet</td>
+      <td>7.65e+07</td>
+      <td>4/2/2/1.5</td>
+      <td>Entire home/apt</td>
+      <td>Entire loft</td>
+      <td>Bakirkoy</td>
+      <td>1</td>
+      <td>pahalı / ucuz</td>
+    </tr>
+    <tr>
+      <td>17</td>
+      <td>Baseline</td>
+      <td>3</td>
+      <td>735235025482744411</td>
+      <td>شقة سوبر ديلوكس في اسطنبول</td>
+      <td>1726129</td>
+      <td>2669</td>
+      <td>646.8</td>
+      <td>100</td>
+      <td>evet</td>
+      <td>7.173e+07</td>
+      <td>4/2/1/1</td>
+      <td>Entire home/apt</td>
+      <td>Entire serviced apartment</td>
+      <td>Bagcilar</td>
+      <td>1</td>
+      <td>pahalı / ucuz</td>
+    </tr>
+    <tr>
+      <td>18</td>
+      <td>Baseline</td>
+      <td>4</td>
+      <td>740480327974685518</td>
+      <td>Toplam iki oda ve teras.</td>
+      <td>589097</td>
+      <td>2669</td>
+      <td>220.7</td>
+      <td>100</td>
+      <td>evet</td>
+      <td>1.836e+07</td>
+      <td>4/3/4/1</td>
+      <td>Entire home/apt</td>
+      <td>Entire rental unit</td>
+      <td>Sancaktepe</td>
+      <td>1</td>
+      <td>pahalı / ucuz</td>
+    </tr>
+    <tr>
+      <td>19</td>
+      <td>Baseline</td>
+      <td>5</td>
+      <td>53161849</td>
+      <td>Villa Pera Suite Hotel - Modern Standa</td>
+      <td>522517</td>
+      <td>1252</td>
+      <td>417.4</td>
+      <td>365</td>
+      <td>evet</td>
+      <td>1.695e+07</td>
+      <td>2/1/?/1</td>
+      <td>Private room</td>
+      <td>Room in hotel</td>
+      <td>Beyoglu</td>
+      <td>5</td>
+      <td>pahalı / ucuz</td>
+    </tr>
+  </tbody>
+</table></div><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>yöntem</th>
+      <th>sıra</th>
+      <th>ad</th>
+      <th>fiyat (TL/gece)</th>
+      <th>kişi/oda/yatak/banyo</th>
+      <th>gerçek / tahmin</th>
+      <th>karar</th>
+      <th>gerekçe</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>IF</td>
+      <td>1</td>
+      <td>Ormanın yanında Kocaman bir ev</td>
+      <td>172415</td>
+      <td>16/22/50/22</td>
+      <td>pahalı / pahalı</td>
+      <td>Gerçek ama olağandışı</td>
+      <td>22 odalı tesisin bütünü kiralanıyor; oda başına ≈7.800 TL makul. Aynı ev sahibinin 'inziva oteli' ilanıyla aynı yapı</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>IF</td>
+      <td>2</td>
+      <td>Gold Pansiyon</td>
+      <td>1612</td>
+      <td>16/15/25/15</td>
+      <td>ucuz / pahalı</td>
+      <td>Veri hatası (yapı)</td>
+      <td>Pansiyon odası; 16 kişi / 15 oda / 25 yatak bütün pansiyona ait. Fiyat (1.612 TL) bir oda için olağan</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>IF</td>
+      <td>3</td>
+      <td>Rüya Gibi Bir Tatil Ultra Lux VILLA</td>
+      <td>28112</td>
+      <td>15/10/10/6.5</td>
+      <td>pahalı / pahalı</td>
+      <td>Gerçek ama olağandışı</td>
+      <td>15 kişilik, 10 odalı Şile villası; uzun dönem villa fiyatı tutarlı</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>IF</td>
+      <td>4</td>
+      <td>VEGA KONUK EVİ Güven ve Huzurla</td>
+      <td>589</td>
+      <td>16/25/50/25</td>
+      <td>ucuz / pahalı</td>
+      <td>Veri hatası (yapı)</td>
+      <td>Konuk evi odası; 25 oda / 50 yatak bütün tesise ait. Fiyat (589 TL) bir oda için olağan</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>IF</td>
+      <td>5</td>
+      <td>Konforlu ve hijyenik konaklama</td>
+      <td>707</td>
+      <td>1/23/30/23</td>
+      <td>ucuz / ucuz</td>
+      <td>Veri hatası (yapı)</td>
+      <td>Otel odası, 1 kişilik; 23 oda / 30 yatak / 23 banyo bütün otele ait</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>IF</td>
+      <td>6</td>
+      <td>Arkası Orman Önü Deniz Sahilköy Plajın</td>
+      <td>33434</td>
+      <td>16/7/16/5</td>
+      <td>pahalı / pahalı</td>
+      <td>Gerçek ama olağandışı</td>
+      <td>16 kişilik, 7 odalı Şile villası; fiyat yapıyla tutarlı</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>IF</td>
+      <td>7</td>
+      <td>Denize sıfır konumda aile oteli</td>
+      <td>982</td>
+      <td>16/14/19/21</td>
+      <td>ucuz / ucuz</td>
+      <td>Veri hatası (yapı)</td>
+      <td>Aile oteli odası; 14 oda / 21 banyo bütün otele ait. Fiyat (982 TL) bir oda için olağan</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>IF</td>
+      <td>8</td>
+      <td>Nehir kenarında jakuzili şömineli buti</td>
+      <td>5472</td>
+      <td>2/12/13/12</td>
+      <td>pahalı / ucuz</td>
+      <td>Veri hatası (yapı)</td>
+      <td>Butik otel odası, 2 kişilik; 12 oda / 12 banyo bütün otele ait. Jakuzili oda için fiyat makul</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>IF</td>
+      <td>9</td>
+      <td>BİGGA pansiyon sizin için sadece erke</td>
+      <td>1162</td>
+      <td>16/7/15/7</td>
+      <td>ucuz / ucuz</td>
+      <td>Veri hatası (yapı)</td>
+      <td>Pansiyon odası; 16 kişi / 7 oda bütün pansiyona ait. Fiyat bir oda için olağan</td>
+    </tr>
+    <tr>
+      <td>9</td>
+      <td>IF</td>
+      <td>10</td>
+      <td>Ormanın yanında inziva oteli</td>
+      <td>4320</td>
+      <td>16/22/50/22</td>
+      <td>orta / ucuz</td>
+      <td>Veri hatası (yapı)</td>
+      <td>Otel odası; 16 kişi / 22 oda / 50 yatak bütün otele ait (aynı ev sahibinin 'kocaman ev' ilanıyla aynı yapı)</td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td>LOF</td>
+      <td>1</td>
+      <td>Deniz manzaralı daire bahçeli</td>
+      <td>5294</td>
+      <td>6/1/1/1</td>
+      <td>pahalı / pahalı</td>
+      <td>Olağan</td>
+      <td>6 kişi / 1 oda / 1 yatak tutarsız görünse de kanepe yatakla olası; fiyat benzerlerinin 0,7 katı</td>
+    </tr>
+    <tr>
+      <td>11</td>
+      <td>LOF</td>
+      <td>2</td>
+      <td>Premium Skyline &amp; Galata View Room</td>
+      <td>2659</td>
+      <td>2/1/1/0.5</td>
+      <td>ucuz / ucuz</td>
+      <td>Olağan</td>
+      <td>Galata'da otel odası; yarım banyo (0,5) seyrek ama fiyat benzerleriyle aynı</td>
+    </tr>
+    <tr>
+      <td>12</td>
+      <td>LOF</td>
+      <td>3</td>
+      <td>Stories of Galata’da Butik Oda No6</td>
+      <td>3080</td>
+      <td>2/1/1/0.5</td>
+      <td>orta / orta</td>
+      <td>Olağan</td>
+      <td>Galata'da butik otel odası; yarım banyo seyrek ama fiyat benzerleriyle aynı</td>
+    </tr>
+    <tr>
+      <td>13</td>
+      <td>LOF</td>
+      <td>4</td>
+      <td>Toya Next {1+1}</td>
+      <td>7837</td>
+      <td>4/1/1/1</td>
+      <td>pahalı / orta</td>
+      <td>Olağan</td>
+      <td>61 ilanlı ev sahibinin 1+1 dairesi; fiyat benzerlerinin 1,5 katı</td>
+    </tr>
+    <tr>
+      <td>14</td>
+      <td>LOF</td>
+      <td>5</td>
+      <td>Charming Apt w/Balcony Near Taksim &amp; N</td>
+      <td>5494</td>
+      <td>4/1/1/1</td>
+      <td>pahalı / orta</td>
+      <td>Olağan</td>
+      <td>Taksim yakınında 1+1 daire; fiyat benzerleriyle aynı</td>
+    </tr>
+    <tr>
+      <td>15</td>
+      <td>Baseline</td>
+      <td>1</td>
+      <td>İstanbul Tarabya da emsalsiz villa</td>
+      <td>4989148</td>
+      <td>13/5/9/3</td>
+      <td>pahalı / pahalı</td>
+      <td>Veri hatası (fiyat)</td>
+      <td>Aylık fiyat 160,3 milyon TL; 13 kişilik villa için gerçek bir kira olamaz</td>
+    </tr>
+    <tr>
+      <td>16</td>
+      <td>Baseline</td>
+      <td>2</td>
+      <td>Denize sıfır lüks daire</td>
+      <td>1963655</td>
+      <td>4/2/2/1.5</td>
+      <td>pahalı / ucuz</td>
+      <td>Veri hatası (fiyat)</td>
+      <td>4 kişilik daire, aylık 76,5 milyon TL; benzerlerinin 736 katı</td>
+    </tr>
+    <tr>
+      <td>17</td>
+      <td>Baseline</td>
+      <td>3</td>
+      <td>شقة سوبر ديلوكس في اسطنبول</td>
+      <td>1726129</td>
+      <td>4/2/1/1</td>
+      <td>pahalı / ucuz</td>
+      <td>Veri hatası (fiyat)</td>
+      <td>4 kişilik daire, aylık 71,7 milyon TL; benzerlerinin 647 katı</td>
+    </tr>
+    <tr>
+      <td>18</td>
+      <td>Baseline</td>
+      <td>4</td>
+      <td>Toplam iki oda ve teras.</td>
+      <td>589097</td>
+      <td>4/3/4/1</td>
+      <td>pahalı / ucuz</td>
+      <td>Veri hatası (fiyat)</td>
+      <td>4 kişilik daire, aylık 18,4 milyon TL; benzerlerinin 221 katı</td>
+    </tr>
+    <tr>
+      <td>19</td>
+      <td>Baseline</td>
+      <td>5</td>
+      <td>Villa Pera Suite Hotel - Modern Standa</td>
+      <td>522517</td>
+      <td>2/1/?/1</td>
+      <td>pahalı / ucuz</td>
+      <td>Veri hatası (fiyat)</td>
+      <td>Otel odası, aylık 16,9 milyon TL; aynı otelin bir başka odası da aynı düzeyde (515.737 TL)</td>
+    </tr>
+  </tbody>
+</table></div><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>yöntem · karar</th>
+      <th>IF</th>
+      <th>LOF</th>
+      <th>Baseline</th>
+      <th>toplam</th>
+      <th>model doğru (kat dışı)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Gerçek ama olağandışı</td>
+      <td>3</td>
+      <td>0</td>
+      <td>0</td>
+      <td>3</td>
+      <td>3 / 3</td>
+    </tr>
+    <tr>
+      <td>Olağan</td>
+      <td>0</td>
+      <td>5</td>
+      <td>0</td>
+      <td>5</td>
+      <td>3 / 5</td>
+    </tr>
+    <tr>
+      <td>Veri hatası (fiyat)</td>
+      <td>0</td>
+      <td>0</td>
+      <td>5</td>
+      <td>5</td>
+      <td>1 / 5</td>
+    </tr>
+    <tr>
+      <td>Veri hatası (yapı)</td>
+      <td>7</td>
+      <td>0</td>
+      <td>0</td>
+      <td>7</td>
+      <td>3 / 7</td>
+    </tr>
+    <tr>
+      <td>toplam</td>
+      <td>10</td>
+      <td>5</td>
+      <td>5</td>
+      <td>20</td>
+      <td>10 / 20</td>
+    </tr>
+  </tbody>
+</table></div></details>
+<div class="box yorum"><h3>Yorum <small>Kübra · defterden</small></h3><p><b>Ne bulduk:</b> İncelenen 20 ilan dört gruba ayrılmıştır ve her yöntemin seçtiği ilanlar ayrı bir gruba düşmektedir:</p>
+<ol><li><b>Veri hatası (fiyat), 5 ilan, hepsi baseline'dan.</b> Bu ilanların aylık fiyatı 16,9 ile 160,3 milyon TL arasındadır. Dört kişilik dairelerin gecelik fiyatı benzer ilanların medyanının 221 ile 736 katıdır. Bu fiyatlar gerçek bir kira olamaz. Fiyatın yanlışlıkla mı girildiği yoksa rezervasyonu engellemek için bilerek mi yüksek tutulduğu veriden ayırt edilememektedir; her iki durumda da hedef etiket gerçek bir fiyatı yansıtmamaktadır.</li><li><b>Veri hatası (yapı), 7 ilan, hepsi Isolation Forest'tan.</b> Bunlar otel, pansiyon ya da konuk evi odası ilanlarıdır ve kapasite, oda, yatak ve banyo sayıları odaya değil bütün tesise aittir (ör. 1 kişilik bir odada 23 oda ve 23 banyo). Fiyatlar bir oda için olağandır (589–5.472 TL). Bozuk olan girdilerdir.</li><li><b>Gerçek ama olağandışı, 3 ilan, hepsi Isolation Forest'tan.</b> Şile'deki iki büyük villa ve 22 odalı bir tesisin bütünüdür. Fiyat yapıyla tutarlıdır.</li><li><b>Olağan, 5 ilan, hepsi LOF'tan.</b> Galata'daki yarım banyolu otel odaları ve 1+1 dairelerdir; fiyatları benzer ilanların 0,7 ile 1,5 katı arasındadır.</li></ol>
+<p>Kat dışı tahminlere göre Proje 1 modeli gerçek ama olağandışı ilanların 3'ünü de doğru tahmin etmiştir. Fiyat hatası olan 5 ilanın ise yalnız 1'ini, yapı hatası olan 7 ilanın 3'ünü doğru tahmin etmiştir. Fiyat hatalı ilanların dördüne model "ucuz" demiştir. Yapı hatalı iki ucuz pansiyon odasına (Gold Pansiyon, Vega Konuk Evi) ise "pahalı" demiştir.</p>
+<p><b>Ne anlama geliyor:</b> Veride iki farklı türde veri hatası bulunmaktadır ve her biri modeli farklı biçimde etkilemektedir. Fiyat hatalarında model girdilere bakarak makul bir tahmin yapmakta ("4 kişilik sıradan daire → ucuz"), ancak etiket bozuk olduğu için tahmin yanlış sayılmaktadır. Bu ilanlar modelin değil verinin hatasıdır ve test kümesinde modelin skorunu haksız biçimde düşürmektedir. Yapı hatalarında ise etiket doğru, girdiler bozuktur ve model bütün tesisin büyüklüğüne bakarak ucuz bir odayı pahalı sanmaktadır. Bu iki tür, 2.3'te iki farklı müdahaleyi gerektirmektedir: fiyat hatalı ilanların eğitimden çıkarılması ve yapı hatalı ilanların işaretlenmesi. Ayrıca 2.1'deki uyumsuzluğun nedeni de netleşmektedir: Isolation Forest çok değişkenli tutarsızlıkları (oda ilanında tesis büyüklüğü), baseline fiyat hatalarını yakalamakta, LOF'un seçtikleri ise bu örneklemde bir sorun taşımamaktadır.</p>
+<p><b>Neyi söyleyemeyiz:</b> Kararlar 20 ilanın elle incelenmesine dayanmaktadır; elimizde doğrulanmış bir hata etiketi yoktur. Karar verirken ilan adı, aylık fiyat, benzer ilanların medyanı ve aynı ev sahibinin diğer ilanları kullanılmıştır; ilan sayfaları açılıp doğrulanmamıştır. 20 ilan küçük bir örneklemdir. Bu nedenle "LOF yalnız yanlış alarm veriyor" ya da "veri hatalarının çoğu otel odalarındadır" gibi genellemeler yapılamaz; oranlar yalnız bu 20 ilan için geçerlidir. Fiyat hatalarının bütün veride kaç ilanı etkilediği de bilinmemektedir: baseline'ın ilk beşi hatalıdır, ancak eşiğin nereden geçtiği bu incelemeyle belirlenememektedir.</p></div>
+</article>
+<article class="adim" id="b2-3"><h3 class="ab">2.3 Modele etkisi</h3>
+<div class="st alt"><p>Bu kayıtlar çıkarıldığında ya da işaretlendiğinde Proje 1 modelinin sonucu.</p></div>
+<figure class="gr"><img src="grafik/b2_02.png" width="889" height="390" loading="lazy" alt="2.3 Modele etkisi grafiği"><figcaption>Grafik: her kutu, aynı 25 bölmede kurulumun referanstan farkı; 0 çizgisinin üstü iyileşme, altı kötüleşme demek.</figcaption></figure>
+<details class="tb"><summary>Tablolar ve çıktılar (2)</summary><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>makro F1</th>
+      <th>fark (kurulum − referans)</th>
+      <th>referansı geçtiği bölme</th>
+      <th>düzeltilmiş t, p</th>
+      <th>eğitimden çıkarılan (ilan/kat)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Referans</td>
+      <td>0.6624 ± 0.0142</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>Çıkar · fiyat kuralı</td>
+      <td>0.6630 ± 0.0142</td>
+      <td>+0.0006 ± 0.0042</td>
+      <td>14 / 25</td>
+      <td>0.793</td>
+      <td>198</td>
+    </tr>
+    <tr>
+      <td>Çıkar · IF</td>
+      <td>0.6625 ± 0.0147</td>
+      <td>+0.0002 ± 0.0039</td>
+      <td>15 / 25</td>
+      <td>0.933</td>
+      <td>197</td>
+    </tr>
+    <tr>
+      <td>Çıkar · LOF</td>
+      <td>0.6616 ± 0.0147</td>
+      <td>-0.0008 ± 0.0041</td>
+      <td>10 / 25</td>
+      <td>0.731</td>
+      <td>197</td>
+    </tr>
+    <tr>
+      <td>İşaretle · IF (fiyatsız)</td>
+      <td>0.6635 ± 0.0149</td>
+      <td>+0.0011 ± 0.0039</td>
+      <td>16 / 25</td>
+      <td>0.608</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table></div><pre>Referans                   makro F1 0.6624 ± 0.0142  (262 sn)
+Çıkar · fiyat kuralı       makro F1 0.6630 ± 0.0142  (209 sn)
+Çıkar · IF                 makro F1 0.6625 ± 0.0147  (203 sn)
+Çıkar · LOF                makro F1 0.6616 ± 0.0147  (291 sn)
+İşaretle · IF (fiyatsız)   makro F1 0.6635 ± 0.0149  (181 sn)</pre></details>
+<div class="box yorum"><h3>Yorum <small>Kübra · defterden</small></h3><p><b>Ne bulduk:</b> Aykırı ilanları eğitimden çıkarmak ya da işaretlemek Proje 1 modelinin başarımını anlamlı biçimde değiştirmemiştir. Referans hat 0,6624 ± 0,0142 makro F1 vermektedir (Proje 1 ile aynı). Kurulumların referanstan farkları şöyledir:</p>
+<ol><li><b>Çıkar · fiyat kuralı:</b> +0,0006 ± 0,0042 (14/25 bölmede önde, p = 0,793)</li><li><b>Çıkar · IF:</b> +0,0002 ± 0,0039 (15/25, p = 0,933)</li><li><b>Çıkar · LOF:</b> −0,0008 ± 0,0041 (10/25, p = 0,731)</li><li><b>İşaretle · IF (fiyatsız):</b> +0,0011 ± 0,0039 (16/25, p = 0,608)</li></ol>
+<p>Bütün farklar bölmeler arasındaki oynamanın (std ≈ 0,004) içinde kalmaktadır ve hiçbiri düzeltilmiş t testinde anlamlı değildir. Çıkarma kurulumlarında her katta eğitim verisinden ortalama 197–198 ilan çıkarılmıştır.</p>
+<p><b>Ne anlama geliyor:</b> Bu sonuç 2.2'deki bulgularla tutarlıdır ve üç nedenle açıklanabilir:</p>
+<ol><li><b>Hedef fiyatın kendisi değil, fiyat dilimidir.</b> Eşit frekanslı bölme sıralara baktığı için 5 milyon TL'lik bir ilan da yalnızca "pahalı" etiketi alır. Uç fiyatlar sınıf sınırlarını kaydırmaz; yalnızca kendi etiketleri yanlış olabilir. Bu da eğitimdeki yaklaşık 20.000 ilan içinde birkaç düzine gürültülü etiket demektir.</li><li><b>Rastgele orman az sayıdaki aykırı kayda karşı dayanıklıdır.</b> Her ağaç farklı bir bootstrap örneklemiyle eğitilir ve oylar ortalanır. Eğitimin %1'i kadar bozuk ya da olağandışı ilan, karar sınırlarını belirgin biçimde etkilememektedir.</li><li><b>Çıkarılan ilanların hepsi hatalı değildir.</b> 2.2'de Isolation Forest'ın ilk 10 ilanından 3'ü gerçek ama olağandışı, LOF'un ilk 5'inin hepsi olağan bulunmuştur. Bu ilanları çıkarmak bilgi de kaybettirmektedir. LOF kurulumunun tek olumsuz farkı veren kurulum olması bununla uyumludur.</li></ol>
+<p>En büyük ortalama fark işaretleme kurulumundadır (+0,0011). Bu, 2.2'deki yapı hatalarının (otel odası ilanında bütün tesisin büyüklüğü) modeli yanılttığı bulgusuyla aynı yönde, ancak istatistiksel olarak ayırt edilemeyecek kadar küçüktür. Pratik sonuç şudur: Proje 1'in hattı uç değerlere karşı zaten dayanıklıdır ve Proje 2'nin diğer bölümlerinde aykırı ilanlar için ek bir adım gerekmemektedir.</p>
+<p><b>Neyi söyleyemeyiz:</b> Farkın anlamlı çıkmaması etkinin sıfır olduğunu kanıtlamaz; 25 bölmeyle ±0,001 düzeyindeki farklar ayırt edilememektedir. Yalnız %1'lik bir oran ve tek bir model (rastgele orman) denenmiştir; daha büyük oranlarda ya da uç değerlere daha duyarlı modellerde (ör. lojistik regresyon) sonuç farklı olabilir. Test katlarına dokunulmadığı için fiyatı hatalı ilanlar testte de durmaktadır. Bu ilanlarda doğru tahmin bile yanlış sayıldığından, çıkarmanın gerçek bir yararı olsa bile bu ölçüm onu tam yansıtamaz. Testten bu ilanları çıkarmak ise karşılaştırmayı kurulumlar arasında eşitsiz kılacağı için yapılmamıştır. Son olarak, çıkarma ve işaretleme kararları elle doğrulanmış hata etiketlerine değil, aykırılık skorlarına dayanmaktadır.</p></div>
+</article>
+<details class="box"><summary>Varsayım defteri · Bölüm 2 satırları</summary><p><i>(Ortak defterdeki "Varsayım defteri" bölümüne taşınacak.)</i></p>
+<ul><li><b>Karar:</b> Aykırılık; fiyat, kapasite, yatak odası, yatak, banyo, olanak sayısı, en az konaklama süresi, enlem ve boylamdan oluşan dokuz sütunluk bir uzayda arandı. — <b>Gerekçe:</b> Bölümün odağı olağandışı fiyatlardır, ama bir fiyat ancak evin büyüklüğü, konaklama türü ve konumuyla birlikte olağandışı sayılabilir.</li><li><b>Karar:</b> Fiyata log, sayım sütunlarına log1p dönüşümü uygulandı; ardından medyanla doldurma ve standartlaştırma yapıldı. — <b>Gerekçe:</b> LOF mesafeye dayanır; dönüşümsüz uzayda birkaç milyon TL'lik ilanlar ölçeği belirlerdi. Bölüm 1'deki kümeleme dönüşümüyle de tutarlıdır.</li><li><b>Karar (Makale):</b> Isolation Forest'ta her ağaç 256 ilanlık alt örneklemle kuruldu. — <b>Gerekçe:</b> Liu, Ting ve Zhou (2008), küçük alt örneklemin yöntemi doğrusal zamanlı kıldığını ve aykırıların birbirini gizlemesini (masking) ve normal kayıtların aykırı sanılmasını (swamping) azalttığını göstermektedir.</li><li><b>Karar:</b> Isolation Forest beş tohumla çalıştırıldı ve skorların ortalaması kullanıldı. — <b>Gerekçe:</b> Yöntem rastgeledir; tohumlar arası uyum (Spearman 0,990 ± 0,001) sonucun tohuma bağlı olmadığını göstermektedir.</li><li><b>Karar:</b> LOF'ta komşu sayısı k = 50; k = 20 ve 100 duyarlılık için raporlandı. — <b>Gerekçe:</b> Uzayda aynı noktada duran en büyük ilan yığını 14 ilandır; k bundan küçük olursa yerel yoğunluk hesabı bozulur.</li><li><b>Karar:</b> Baseline olarak log fiyatın sağlam z skoru (medyan ve çeyrekler arası açıklıkla) kullanıldı. — <b>Gerekçe:</b> İki yöntemin "yalnızca pahalı ya da ucuz ilanı bulmak" ötesinde bir şey yapıp yapmadığını göstermek için. Medyan ve çeyrekler arası açıklık, uç değerlerden etkilenmez.</li><li><b>Karar:</b> "En aykırı" eşiği %1 (≈246 ilan) olarak alındı. — <b>Gerekçe:</b> 2.2'deki elle inceleme ve 2.3'teki çıkarma için tutarlı tek bir oran. Farklı oranlar denenmedi; sınırlılık olarak yazıldı.</li><li><b>Karar:</b> 2.2'de 20 ilan Isolation Forest'ın ilk 10'u, LOF'un ilk 5'i ve baseline'ın ilk 5'i olarak seçildi. — <b>Gerekçe:</b> 2.1'de iki yöntemin listelerinde ortak ilan çıkmadı ve en pahalı ilanları yalnız baseline yakaladı. Tek bir yöntemin listesi bu farkı göstermezdi.</li><li><b>Karar:</b> 2.1 ve 2.2'deki skorlar bütün veride hesaplandı. — <b>Gerekçe:</b> Bu skorlar betimseldir; model değerlendirmesinde kullanılmazlar.</li><li><b>Karar:</b> 2.3'te bütün aykırılık skorları ve eşikler her katta yalnız eğitim verisiyle öğrenildi; test katları her kurulumda aynı ve eksiksiz bırakıldı. — <b>Gerekçe:</b> Test bilgisinin eğitime karışmasını önlemek için (Kaufman vd., 2012) ve Proje 1 geri bildirimindeki "eşikler yalnızca eğitim verisinden belirlenmeli" notu doğrultusunda. Testten ilan çıkarmak karşılaştırmayı kurulumlar arasında eşitsiz kılardı.</li><li><b>Karar:</b> İşaretleme kurulumunda aykırılık uzayından fiyat çıkarıldı. — <b>Gerekçe:</b> Bayrak test ilanlarında da hesaplanır; fiyat hedefin kaynağı olduğu için uzayda kalsaydı hedef sızıntısı olurdu.</li><li><b>Karar:</b> 2.3'teki farklar Nadeau–Bengio düzeltilmiş t testiyle sınandı. — <b>Gerekçe:</b> 25 bölme birbirinden bağımsız değildir; Proje 1 E2.3'teki yöntemle tutarlıdır.</li></ul></details>
 </div></section>
+<section class="band bolum" id="b3"><div class="wrap">
+<div class="bbas"><p class="kim">Bölüm 3 · Elif Öztürk</p><h2>Alt grup analizi ve adillik</h2>
+<p class="st">Makale: Mehrabi vd. (2021). A survey on bias and fairness in machine learning. <i>ACM Computing Surveys</i>, 54(6).</p>
+<div class="links"><a href="https://github.com/efulii/datamining/blob/main/proje2/BIL545_Proje2.ipynb" target="_blank" rel="noopener">Defter · ortak defter ↗</a><a href="https://colab.research.google.com/github/efulii/datamining/blob/main/proje2/BIL545_Proje2.ipynb" target="_blank" rel="noopener">Colab'da aç ↗</a></div></div>
+<details class="okuma box"><summary>Okuma notu</summary><p>Mehrabi vd., makine öğrenmesindeki yanlılığı veri, algoritma ve kullanıcı arasındaki bir geri besleme döngüsü olarak ele alır ve yanlılık türlerini tek tek tanımlar: ölçüm (bir özelliğin nasıl seçildiği ve ölçüldüğü), temsil (örneklemin nüfusu nasıl yansıttığı), toplulaştırma (bütünden bakıp alt gruplar hakkında yanlış sonuç çıkarmak; Simpson paradoksu bunun bir türü), değerlendirme ve dışarıda kalmış değişken yanlılığı. Ardından adillik tanımlarını karşılaştırır: demografik eşitlik olumlu sonucun gruplarda eşit olasılıkla verilmesini, fırsat eşitliği gerçekten olumlu olanların gruplarda eşit oranda yakalanmasını (eşit TPR), eşitlenmiş olasılıklar ise TPR ile FPR'nin birlikte eşit olmasını ister. Yazarlar bu tanımların bazılarının çok kısıtlı özel durumlar dışında aynı anda sağlanamayacağını vurgular ve azaltma yöntemlerini veriye (ön işleme), öğrenme algoritmasına (işlem içi) ve eğitimden sonra tahminlere (son işleme) müdahale edenler olarak üçe ayırır. Bizim veride korunan bir kişi özelliği (cinsiyet, yaş, köken) yok; makaleyi ölçütleri seçmek (3.1), farkların nedenlerini adlandırmak (3.2) ve eğitim sonrası bir düzeltme denemek (3.3) için kullandık.</p></details>
+<nav class="alt" aria-label="Bölüm 3 adımları"><a href="#b3-1">3.0 Alt gruplar</a><a href="#b3-2">3.1 Alt gruplarda hata</a><a href="#b3-3">3.2 Nedenler</a><a href="#b3-4">3.3 Gruba göre eşik (isteğe bağlı)</a></nav>
+<article class="adim" id="b3-1"><h3 class="ab">3.0 Alt gruplar</h3>
+<div class="st alt"><p>Kişi bilgisi varsa adillik; yoksa mevsim, bölge, ürün grubu gibi alt gruplarla alt grup analizi. Seçiminizi yazın.</p>
+<p><b>Seçim: alt grup analizi; adillik ölçütleri ev sahibine ait boyutlarda ayrıca yorumlanıyor.</b> Veride korunan bir kişi özelliği (cinsiyet, yaş, köken) yok; birimimiz ilan, kişi değil. Ama her ilanın arkasında bir ev sahibi var ve model "daha önce görülmemiş bir ev sahibinin ilanı" senaryosuyla kuruldu (Proje 1, 1.5). Model, yeni bir ev sahibine fiyat dilimi önermek gibi bir işte kullanılsaydı hatası doğrudan o kişinin gelirine dokunurdu. Bu yüzden hata oranlarını bütün alt gruplarda, adillik ölçütlerini ise ayrıca ev sahibine ait üç boyutta yorumluyoruz.</p>
+<p>Gruplar modelin sonuçlarına bakmadan, aşağıdaki gerekçelerle tanımlandı (3.0 kodu yalnız gerçek etiketleri kullanır):</p>
+<div class="scroll"><table><tr><th>Boyut</th><th>Gruplar</th><th>Neden</th></tr><tr><td>yaka</td><td>Avrupa / Anadolu</td><td>Proje 1 veri küpü (3.1), konum hiyerarşisinin üst düzeyi; ilçe düzeyinde çoğu grup çok küçük</td></tr><tr><td>oda tipi</td><td>tüm ev/daire, özel oda, otel odası, ortak oda</td><td>Proje 1 veri küpü; fiyatı belirleyen ana eksenlerden biri</td></tr><tr><td>kapasite</td><td>1–2 / 3–4 / 5+ kişi</td><td>Proje 1 veri küpü, aynı kesme noktaları</td></tr><tr><td>süper ev sahibi ★</td><td>evet / hayır</td><td>Proje 1 veri küpü; ev sahibine ait bir statü</td></tr><tr><td>ev sahibi tipi ★</td><td>tek ilan / 2–9 / 10+ ilan</td><td>bireysel ev sahibi ile çok ilanlı işletmeci ayrımı (<code>calculated_host_listings_count</code>)</td></tr><tr><td>ev sahipliği ★</td><td>&lt; 1 yıl / 1–5 / 5+ yıl</td><td>yeni ev sahipleri böyle bir fiyat önerisini en çok kullanacak kişiler</td></tr><tr><td>en az konaklama</td><td>&lt; 100 / ≥ 100 gece</td><td>Proje 1 protokolünün uyarısı: ağacın kök ayrımı konaklama süresi, 100 gecelik teklifler ayrı incelenmeli</td></tr></table></div>
+<p>★ ev sahibine ait boyut. Kesme noktaları yuvarlak sayılar; sonuca bakılarak ayarlanmadı.</p>
+<p><b>Olumlu sonuç.</b> İkili ölçütlerde (seçim oranı, TPR, FPR) "pahalı" dilim olumlu sonuç sayıldı. Gerçekten pahalı bir ilanı daha ucuz bir dilime koymak, Proje 1'in (2.5) yazdığı gibi, her gece kaybedilen gelir demek. Asıl ölçüt bu yüzden <b>fırsat eşitliği</b> (gruplarda eşit TPR); demografik eşitlik ve eşitlenmiş olasılıklar da raporlanıyor (gerekçe 3.1 (b) yorumunda).</p>
+<p><b>Bilerek yapmadıklarımız.</b> Ev sahibinin adından cinsiyet tahmin etmedik: böyle türetilmiş bir özellik hatalı ölçülür (makalenin ölçüm yanlılığı) ve ev sahiplerinin vermediği bir bilgiyi üretmek olur. Bölüm 1'in kümelerini alt grup olarak kullanmadık; kümelere göre hata Ek paket 1'in (E1.1) konusu.</p></div>
+<figure class="gr"><img src="grafik/b3_01.png" width="2780" height="1080" loading="lazy" alt="3.0 Alt gruplar grafiği"><figcaption>Grafik: soldaki çubuklar her grubun gerçek pahalı oranını, sağdakiler grubun ilan sayısını gösterir; modelin tahmini bu hücrede kullanılmadı.</figcaption></figure>
+<details class="tb"><summary>Tablolar ve çıktılar (2)</summary><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>boyut</th>
+      <th>grup</th>
+      <th>ilan</th>
+      <th>ilan payı (%)</th>
+      <th>ev sahibi</th>
+      <th>en büyük ev sahibinin payı (%)</th>
+      <th>taban oranı: ucuz</th>
+      <th>taban oranı: orta</th>
+      <th>taban oranı: pahalı</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>yaka</td>
+      <td>Avrupa</td>
+      <td>20123</td>
+      <td>82</td>
+      <td>6422</td>
+      <td>1.7</td>
+      <td>0.324</td>
+      <td>0.331</td>
+      <td>0.345</td>
+    </tr>
+    <tr>
+      <td>yaka</td>
+      <td>Anadolu</td>
+      <td>4430</td>
+      <td>18</td>
+      <td>2266</td>
+      <td>1.2</td>
+      <td>0.405</td>
+      <td>0.317</td>
+      <td>0.278</td>
+    </tr>
+    <tr>
+      <td>oda tipi</td>
+      <td>tüm ev/daire</td>
+      <td>16753</td>
+      <td>68.2</td>
+      <td>5758</td>
+      <td>2</td>
+      <td>0.242</td>
+      <td>0.351</td>
+      <td>0.407</td>
+    </tr>
+    <tr>
+      <td>oda tipi</td>
+      <td>özel oda</td>
+      <td>7387</td>
+      <td>30.1</td>
+      <td>3222</td>
+      <td>1.1</td>
+      <td>0.559</td>
+      <td>0.28</td>
+      <td>0.161</td>
+    </tr>
+    <tr>
+      <td>oda tipi</td>
+      <td>otel odası</td>
+      <td>264</td>
+      <td>1.1</td>
+      <td>37</td>
+      <td>17</td>
+      <td>0.14</td>
+      <td>0.273</td>
+      <td>0.587</td>
+    </tr>
+    <tr>
+      <td>oda tipi</td>
+      <td>ortak oda</td>
+      <td>149</td>
+      <td>0.6</td>
+      <td>95</td>
+      <td>6</td>
+      <td>0.597</td>
+      <td>0.295</td>
+      <td>0.107</td>
+    </tr>
+    <tr>
+      <td>kapasite</td>
+      <td>1–2 kişi</td>
+      <td>9938</td>
+      <td>40.5</td>
+      <td>4290</td>
+      <td>0.9</td>
+      <td>0.549</td>
+      <td>0.301</td>
+      <td>0.15</td>
+    </tr>
+    <tr>
+      <td>kapasite</td>
+      <td>3–4 kişi</td>
+      <td>9162</td>
+      <td>37.3</td>
+      <td>4126</td>
+      <td>2.2</td>
+      <td>0.257</td>
+      <td>0.421</td>
+      <td>0.322</td>
+    </tr>
+    <tr>
+      <td>kapasite</td>
+      <td>5+ kişi</td>
+      <td>5453</td>
+      <td>22.2</td>
+      <td>2409</td>
+      <td>2.2</td>
+      <td>0.093</td>
+      <td>0.222</td>
+      <td>0.685</td>
+    </tr>
+    <tr>
+      <td>süper ev sahibi</td>
+      <td>hayır</td>
+      <td>18816</td>
+      <td>76.6</td>
+      <td>7347</td>
+      <td>1</td>
+      <td>0.403</td>
+      <td>0.327</td>
+      <td>0.27</td>
+    </tr>
+    <tr>
+      <td>süper ev sahibi</td>
+      <td>evet</td>
+      <td>5737</td>
+      <td>23.4</td>
+      <td>1203</td>
+      <td>5.8</td>
+      <td>0.127</td>
+      <td>0.332</td>
+      <td>0.541</td>
+    </tr>
+    <tr>
+      <td>ev sahibi tipi</td>
+      <td>tek ilan</td>
+      <td>5219</td>
+      <td>21.3</td>
+      <td>5219</td>
+      <td>0</td>
+      <td>0.567</td>
+      <td>0.227</td>
+      <td>0.206</td>
+    </tr>
+    <tr>
+      <td>ev sahibi tipi</td>
+      <td>2–9 ilan</td>
+      <td>10233</td>
+      <td>41.7</td>
+      <td>2869</td>
+      <td>0.1</td>
+      <td>0.331</td>
+      <td>0.35</td>
+      <td>0.318</td>
+    </tr>
+    <tr>
+      <td>ev sahibi tipi</td>
+      <td>10+ ilan</td>
+      <td>9101</td>
+      <td>37.1</td>
+      <td>462</td>
+      <td>3.7</td>
+      <td>0.215</td>
+      <td>0.362</td>
+      <td>0.423</td>
+    </tr>
+    <tr>
+      <td>ev sahipliği</td>
+      <td>&lt; 1 yıl</td>
+      <td>2526</td>
+      <td>10.3</td>
+      <td>605</td>
+      <td>2.9</td>
+      <td>0.24</td>
+      <td>0.36</td>
+      <td>0.4</td>
+    </tr>
+    <tr>
+      <td>ev sahipliği</td>
+      <td>1–5 yıl</td>
+      <td>13180</td>
+      <td>53.7</td>
+      <td>5562</td>
+      <td>0.7</td>
+      <td>0.411</td>
+      <td>0.316</td>
+      <td>0.273</td>
+    </tr>
+    <tr>
+      <td>ev sahipliği</td>
+      <td>5+ yıl</td>
+      <td>8847</td>
+      <td>36</td>
+      <td>2383</td>
+      <td>3.8</td>
+      <td>0.259</td>
+      <td>0.337</td>
+      <td>0.404</td>
+    </tr>
+    <tr>
+      <td>en az konaklama</td>
+      <td>&lt; 100 gece</td>
+      <td>16738</td>
+      <td>68.2</td>
+      <td>3458</td>
+      <td>2</td>
+      <td>0.199</td>
+      <td>0.385</td>
+      <td>0.416</td>
+    </tr>
+    <tr>
+      <td>en az konaklama</td>
+      <td>≥ 100 gece</td>
+      <td>7815</td>
+      <td>31.8</td>
+      <td>5285</td>
+      <td>1.1</td>
+      <td>0.638</td>
+      <td>0.207</td>
+      <td>0.155</td>
+    </tr>
+  </tbody>
+</table></div><pre>Bütün veri: 24,553 ilan · taban oranları ucuz 0.338 / orta 0.328 / pahalı 0.333</pre></details>
+<div class="box yorum"><h3>Yorum <small>Elif · defterden</small></h3><p>Gruplar hem büyüklükte hem taban oranında çok farklı ve bu farklar modelden önce, verinin kendisinde var. Pahalı dilimin payı özel odada 0,161, tüm ev/dairede 0,407; 1–2 kişilik ilanlarda 0,150, 5+ kişilik ilanlarda 0,685; en az 100 gecelik tekliflerde 0,155. Ev sahibine ait boyutlarda da fark büyük: süper ev sahiplerinin ilanlarının 0,541'i pahalı, diğerlerinin 0,270'i; 10+ ilanlı ev sahiplerinde 0,423, tek ilanlı ev sahiplerinde 0,206. Bu yüzden 3.1'de "model bazı gruplara daha sık pahalı diyor" bulgusunun bir kısmı beklenen bir şey. Asıl soru, modelin bu farkı olduğu gibi mi koruduğu, yoksa büyüttüğü.</p>
+<p>Temsil açısından iki grup zayıf: otel odası (264 ilan, 37 ev sahibi, en büyük ev sahibi ilanların %17'si) ve ortak oda (149 ilan, 95 ev sahibi). Bir test katına ortalama 53 ve 30 ilan düşüyor (3.1); bu gruplardaki oranlar birkaç ev sahibine bağlı. 10+ ilan grubu da 9.101 ilandan oluşmasına rağmen yalnız 462 ev sahibinden geliyor, yani taşıdığı bağımsız bilgi ilan sayısının düşündürdüğünden az.</p>
+<p><b>Neyi söyleyemeyiz:</b> Bu tablo modelin değil verinin özeti. Taban oranı farkı kendi başına bir haksızlık göstermez; büyük evlerin pahalı olması beklenir. Süper ev sahiplerinin ilanlarının neden daha pahalı olduğunu (evler mi daha iyi, ev sahipleri mi daha yüksek fiyat istiyor) bu veriyle ayıramayız.</p></div>
+</article>
+<article class="adim" id="b3-2"><h3 class="ab">3.1 Alt gruplarda hata</h3>
+<div class="st alt"><p>Proje 1 modelinin alt gruplardaki hata oranları; adillik analizinde en az iki ölçüt.</p>
+<p>(a) Kat dışı tahminler ve gruplardaki hata; (b) adillik ölçütleri, karmaşıklık matrisleri ve belirsizlik.</p></div>
+<details class="tb" open><summary>Tablolar ve çıktılar (2)</summary><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>boyut</th>
+      <th>grup</th>
+      <th>ilan</th>
+      <th>test katında ilan (ort.)</th>
+      <th>taban oranı: pahalı</th>
+      <th>makro F1</th>
+      <th>hata oranı</th>
+      <th>düşük tahmin</th>
+      <th>yüksek tahmin</th>
+      <th>seçim oranı</th>
+      <th>TPR</th>
+      <th>FPR</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>yaka</td>
+      <td>Avrupa</td>
+      <td>20123</td>
+      <td>4025</td>
+      <td>0.345</td>
+      <td>0.661 ± 0.014</td>
+      <td>0.339 ± 0.015</td>
+      <td>0.187 ± 0.009</td>
+      <td>0.151 ± 0.010</td>
+      <td>0.310 ± 0.024</td>
+      <td>0.677 ± 0.028</td>
+      <td>0.117 ± 0.014</td>
+    </tr>
+    <tr>
+      <td>yaka</td>
+      <td>Anadolu</td>
+      <td>4430</td>
+      <td>886</td>
+      <td>0.278</td>
+      <td>0.657 ± 0.030</td>
+      <td>0.328 ± 0.029</td>
+      <td>0.190 ± 0.027</td>
+      <td>0.138 ± 0.025</td>
+      <td>0.235 ± 0.023</td>
+      <td>0.582 ± 0.058</td>
+      <td>0.102 ± 0.019</td>
+    </tr>
+    <tr>
+      <td>oda tipi</td>
+      <td>tüm ev/daire</td>
+      <td>16753</td>
+      <td>3351</td>
+      <td>0.407</td>
+      <td>0.650 ± 0.016</td>
+      <td>0.345 ± 0.019</td>
+      <td>0.177 ± 0.011</td>
+      <td>0.168 ± 0.017</td>
+      <td>0.390 ± 0.025</td>
+      <td>0.722 ± 0.022</td>
+      <td>0.162 ± 0.018</td>
+    </tr>
+    <tr>
+      <td>oda tipi</td>
+      <td>özel oda</td>
+      <td>7387</td>
+      <td>1477</td>
+      <td>0.161</td>
+      <td>0.580 ± 0.019</td>
+      <td>0.319 ± 0.019</td>
+      <td>0.211 ± 0.024</td>
+      <td>0.107 ± 0.017</td>
+      <td>0.081 ± 0.012</td>
+      <td>0.302 ± 0.040</td>
+      <td>0.038 ± 0.011</td>
+    </tr>
+    <tr>
+      <td>oda tipi</td>
+      <td>otel odası</td>
+      <td>264</td>
+      <td>53</td>
+      <td>0.587</td>
+      <td>0.519 ± 0.146</td>
+      <td>0.313 ± 0.179</td>
+      <td>0.171 ± 0.149</td>
+      <td>0.142 ± 0.106</td>
+      <td>0.505 ± 0.336</td>
+      <td>0.658 ± 0.386</td>
+      <td>0.206 ± 0.220</td>
+    </tr>
+    <tr>
+      <td>oda tipi</td>
+      <td>ortak oda</td>
+      <td>149</td>
+      <td>30</td>
+      <td>0.107</td>
+      <td>0.456 ± 0.111</td>
+      <td>0.386 ± 0.093</td>
+      <td>0.228 ± 0.106</td>
+      <td>0.158 ± 0.091</td>
+      <td>0.035 ± 0.034</td>
+      <td>0.174 ± 0.247</td>
+      <td>0.020 ± 0.024</td>
+    </tr>
+    <tr>
+      <td>kapasite</td>
+      <td>1–2 kişi</td>
+      <td>9938</td>
+      <td>1988</td>
+      <td>0.15</td>
+      <td>0.577 ± 0.032</td>
+      <td>0.336 ± 0.020</td>
+      <td>0.210 ± 0.019</td>
+      <td>0.126 ± 0.016</td>
+      <td>0.073 ± 0.014</td>
+      <td>0.306 ± 0.068</td>
+      <td>0.032 ± 0.009</td>
+    </tr>
+    <tr>
+      <td>kapasite</td>
+      <td>3–4 kişi</td>
+      <td>9162</td>
+      <td>1832</td>
+      <td>0.322</td>
+      <td>0.615 ± 0.015</td>
+      <td>0.385 ± 0.014</td>
+      <td>0.225 ± 0.014</td>
+      <td>0.161 ± 0.016</td>
+      <td>0.256 ± 0.034</td>
+      <td>0.527 ± 0.044</td>
+      <td>0.128 ± 0.028</td>
+    </tr>
+    <tr>
+      <td>kapasite</td>
+      <td>5+ kişi</td>
+      <td>5453</td>
+      <td>1091</td>
+      <td>0.685</td>
+      <td>0.597 ± 0.017</td>
+      <td>0.256 ± 0.025</td>
+      <td>0.085 ± 0.013</td>
+      <td>0.171 ± 0.026</td>
+      <td>0.771 ± 0.018</td>
+      <td>0.911 ± 0.015</td>
+      <td>0.466 ± 0.038</td>
+    </tr>
+    <tr>
+      <td>süper ev sahibi</td>
+      <td>hayır</td>
+      <td>18816</td>
+      <td>3763</td>
+      <td>0.27</td>
+      <td>0.642 ± 0.017</td>
+      <td>0.346 ± 0.016</td>
+      <td>0.209 ± 0.011</td>
+      <td>0.137 ± 0.010</td>
+      <td>0.215 ± 0.016</td>
+      <td>0.562 ± 0.031</td>
+      <td>0.086 ± 0.009</td>
+    </tr>
+    <tr>
+      <td>süper ev sahibi</td>
+      <td>evet</td>
+      <td>5737</td>
+      <td>1147</td>
+      <td>0.541</td>
+      <td>0.622 ± 0.033</td>
+      <td>0.306 ± 0.025</td>
+      <td>0.118 ± 0.019</td>
+      <td>0.188 ± 0.026</td>
+      <td>0.563 ± 0.041</td>
+      <td>0.825 ± 0.027</td>
+      <td>0.258 ± 0.050</td>
+    </tr>
+    <tr>
+      <td>ev sahibi tipi</td>
+      <td>tek ilan</td>
+      <td>5219</td>
+      <td>1044</td>
+      <td>0.206</td>
+      <td>0.601 ± 0.015</td>
+      <td>0.294 ± 0.013</td>
+      <td>0.210 ± 0.014</td>
+      <td>0.084 ± 0.008</td>
+      <td>0.168 ± 0.012</td>
+      <td>0.554 ± 0.039</td>
+      <td>0.067 ± 0.008</td>
+    </tr>
+    <tr>
+      <td>ev sahibi tipi</td>
+      <td>2–9 ilan</td>
+      <td>10233</td>
+      <td>2047</td>
+      <td>0.318</td>
+      <td>0.640 ± 0.015</td>
+      <td>0.362 ± 0.015</td>
+      <td>0.210 ± 0.016</td>
+      <td>0.152 ± 0.013</td>
+      <td>0.262 ± 0.011</td>
+      <td>0.590 ± 0.024</td>
+      <td>0.110 ± 0.011</td>
+    </tr>
+    <tr>
+      <td>ev sahibi tipi</td>
+      <td>10+ ilan</td>
+      <td>9101</td>
+      <td>1820</td>
+      <td>0.423</td>
+      <td>0.649 ± 0.032</td>
+      <td>0.334 ± 0.032</td>
+      <td>0.151 ± 0.019</td>
+      <td>0.183 ± 0.028</td>
+      <td>0.407 ± 0.045</td>
+      <td>0.753 ± 0.043</td>
+      <td>0.156 ± 0.031</td>
+    </tr>
+    <tr>
+      <td>ev sahipliği</td>
+      <td>&lt; 1 yıl</td>
+      <td>2526</td>
+      <td>505</td>
+      <td>0.4</td>
+      <td>0.611 ± 0.032</td>
+      <td>0.380 ± 0.032</td>
+      <td>0.177 ± 0.028</td>
+      <td>0.202 ± 0.033</td>
+      <td>0.368 ± 0.056</td>
+      <td>0.684 ± 0.058</td>
+      <td>0.155 ± 0.038</td>
+    </tr>
+    <tr>
+      <td>ev sahipliği</td>
+      <td>1–5 yıl</td>
+      <td>13180</td>
+      <td>2636</td>
+      <td>0.273</td>
+      <td>0.664 ± 0.017</td>
+      <td>0.323 ± 0.017</td>
+      <td>0.190 ± 0.012</td>
+      <td>0.133 ± 0.013</td>
+      <td>0.233 ± 0.013</td>
+      <td>0.618 ± 0.029</td>
+      <td>0.089 ± 0.011</td>
+    </tr>
+    <tr>
+      <td>ev sahipliği</td>
+      <td>5+ yıl</td>
+      <td>8847</td>
+      <td>1769</td>
+      <td>0.404</td>
+      <td>0.652 ± 0.022</td>
+      <td>0.345 ± 0.023</td>
+      <td>0.188 ± 0.021</td>
+      <td>0.157 ± 0.020</td>
+      <td>0.369 ± 0.047</td>
+      <td>0.697 ± 0.047</td>
+      <td>0.148 ± 0.029</td>
+    </tr>
+    <tr>
+      <td>en az konaklama</td>
+      <td>&lt; 100 gece</td>
+      <td>16738</td>
+      <td>3348</td>
+      <td>0.416</td>
+      <td>0.639 ± 0.019</td>
+      <td>0.343 ± 0.020</td>
+      <td>0.153 ± 0.013</td>
+      <td>0.189 ± 0.017</td>
+      <td>0.397 ± 0.026</td>
+      <td>0.729 ± 0.028</td>
+      <td>0.161 ± 0.019</td>
+    </tr>
+    <tr>
+      <td>en az konaklama</td>
+      <td>≥ 100 gece</td>
+      <td>7815</td>
+      <td>1563</td>
+      <td>0.155</td>
+      <td>0.470 ± 0.024</td>
+      <td>0.324 ± 0.021</td>
+      <td>0.260 ± 0.025</td>
+      <td>0.063 ± 0.009</td>
+      <td>0.081 ± 0.011</td>
+      <td>0.283 ± 0.045</td>
+      <td>0.044 ± 0.006</td>
+    </tr>
+    <tr>
+      <td>bütün veri</td>
+      <td>hepsi</td>
+      <td>24553</td>
+      <td>4911</td>
+      <td>0.333</td>
+      <td>0.662 ± 0.014</td>
+      <td>0.337 ± 0.014</td>
+      <td>0.188 ± 0.009</td>
+      <td>0.149 ± 0.011</td>
+      <td>0.297 ± 0.021</td>
+      <td>0.662 ± 0.025</td>
+      <td>0.114 ± 0.012</td>
+    </tr>
+  </tbody>
+</table></div><pre>5 tekrar × 5 kat = 25 model · 44 sn
+Kontrol: 1. tekrar, Proje 1&#x27;den gelen p1_oof_tahmin ile aynı mı? 100.0% aynı
+Bütün veri, makro F1 (25 test katı): 0.662 ± 0.014 (Proje 1, 25 bölme: 0.662 ± 0.014)</pre></details>
+<div class="box yorum"><h3>Yorum <small>Elif · defterden</small></h3><p>Önce protokolün değişmediğini doğruladık: 25 model Proje 1'in bölmeleriyle yeniden eğitildi, ilk tekrarın tahminleri Proje 1'den gelen <code>p1_oof_tahmin</code> ile %100 aynı ve bütün verideki makro F1 0,662 ± 0,014, Proje 1'deki değerin aynısı.</p>
+<p>Hata oranı gruplar arasında çok değişmiyor: büyük gruplarda 0,254 (5+ kişi) ile 0,385 (3–4 kişi) arasında, bütün veride 0,337 ± 0,014. Ama hatanın <b>yönü</b> gruptan gruba tersine dönüyor. En az 100 gecelik tekliflerde model ilanların 0,260'ını gerçeğinden ucuz bir dilime, yalnız 0,063'ünü pahalı bir dilime koyuyor; 5+ kişilik evlerde tersi oluyor (0,085 düşük, 0,171 yüksek). Ev sahibine ait boyutlarda da aynı desen var: süper ev sahiplerinde yüksek tahmin (0,188) düşük tahminden (0,118) fazla, diğer ev sahiplerinde düşük tahmin (0,209) daha fazla.</p>
+<p>Gerçekten pahalı ilanları yakalama oranı (TPR) bu yüzden çok farklı: özel odada 0,302, 1–2 kişilik ilanlarda 0,306, en az 100 gecelik tekliflerde 0,283, ama 5+ kişilik evlerde 0,911. En az 100 gecelik teklifler iyi bir örnek: hata oranına bakınca model bu grupta ortalamadan iyi (0,324), makro F1'e bakınca bütün büyük grupların en kötüsü (0,470), çünkü bu gruptaki az sayıdaki pahalı ilanı çoğunlukla kaçırıyor. Tek bir genel ölçüt farkı gizliyor; Mehrabi vd.'nin toplulaştırma ve değerlendirme yanlılığı dediği durum bu.</p>
+<p><b>Neyi söyleyemeyiz:</b> ± değerleri 25 test katı arasındaki değişkenlik; küçük gruplarda çok büyük (otel odası hata 0,313 ± 0,179, ortak oda TPR 0,174 ± 0,247), bu iki grubun sayılarını yorumlamıyoruz. Bu tablo farkları gösteriyor, nedenini değil; nedenler 3.2'de.</p></div>
+<figure class="gr"><img src="grafik/b3_02.png" width="3979" height="911" loading="lazy" alt="3.1 Alt gruplarda hata grafiği"><figcaption>Grafik: gri çubuk mavi çubuktan yüksekse model o grupta &#x27;pahalı&#x27; dilimini gerçekte olduğundan az söylüyor.</figcaption></figure>
+<figure class="gr"><img src="grafik/b3_03.png" width="4140" height="638" loading="lazy" alt="3.1 Alt gruplarda hata grafiği"><figcaption>Grafik: her satır gerçek dilimi, her sütun tahmini gösterir; köşegen doğru tahmin oranıdır (satır toplamı 1).</figcaption></figure>
+<details class="tb"><summary>Tablolar ve çıktılar (2)</summary><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>boyut</th>
+      <th>ev sahibine ait</th>
+      <th>demografik eşitlik farkı</th>
+      <th>fırsat eşitliği farkı (TPR)</th>
+      <th>eşitlenmiş olasılık farkı</th>
+      <th>taban oranı farkı</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>yaka</td>
+      <td></td>
+      <td>0.075 ± 0.033</td>
+      <td>0.099 ± 0.061</td>
+      <td>0.101 ± 0.058</td>
+      <td>0.068 ± 0.032</td>
+    </tr>
+    <tr>
+      <td>oda tipi</td>
+      <td></td>
+      <td>0.586 ± 0.189</td>
+      <td>0.751 ± 0.135</td>
+      <td>0.753 ± 0.133</td>
+      <td>0.528 ± 0.186</td>
+    </tr>
+    <tr>
+      <td>kapasite</td>
+      <td></td>
+      <td>0.697 ± 0.025</td>
+      <td>0.605 ± 0.074</td>
+      <td>0.605 ± 0.074</td>
+      <td>0.533 ± 0.037</td>
+    </tr>
+    <tr>
+      <td>süper ev sahibi</td>
+      <td>evet</td>
+      <td>0.349 ± 0.045</td>
+      <td>0.263 ± 0.042</td>
+      <td>0.264 ± 0.042</td>
+      <td>0.269 ± 0.048</td>
+    </tr>
+    <tr>
+      <td>ev sahibi tipi</td>
+      <td>evet</td>
+      <td>0.240 ± 0.049</td>
+      <td>0.205 ± 0.068</td>
+      <td>0.205 ± 0.068</td>
+      <td>0.215 ± 0.044</td>
+    </tr>
+    <tr>
+      <td>ev sahipliği</td>
+      <td>evet</td>
+      <td>0.166 ± 0.044</td>
+      <td>0.112 ± 0.048</td>
+      <td>0.122 ± 0.042</td>
+      <td>0.152 ± 0.041</td>
+    </tr>
+    <tr>
+      <td>en az konaklama</td>
+      <td></td>
+      <td>0.317 ± 0.032</td>
+      <td>0.446 ± 0.064</td>
+      <td>0.446 ± 0.064</td>
+      <td>0.261 ± 0.031</td>
+    </tr>
+  </tbody>
+</table></div><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>boyut</th>
+      <th>grup</th>
+      <th>ev sahibi</th>
+      <th>hata oranı</th>
+      <th>hata %95 GA</th>
+      <th>TPR</th>
+      <th>TPR %95 GA</th>
+      <th>TPR farkı (max − min) %95 GA</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>yaka</td>
+      <td>Avrupa</td>
+      <td>6422</td>
+      <td>0.338</td>
+      <td>[0.326, 0.351]</td>
+      <td>0.678</td>
+      <td>[0.650, 0.704]</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>yaka</td>
+      <td>Anadolu</td>
+      <td>2266</td>
+      <td>0.328</td>
+      <td>[0.307, 0.350]</td>
+      <td>0.58</td>
+      <td>[0.532, 0.628]</td>
+      <td>[0.045, 0.151]</td>
+    </tr>
+    <tr>
+      <td>oda tipi</td>
+      <td>tüm ev/daire</td>
+      <td>5758</td>
+      <td>0.345</td>
+      <td>[0.331, 0.359]</td>
+      <td>0.723</td>
+      <td>[0.696, 0.747]</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>oda tipi</td>
+      <td>özel oda</td>
+      <td>3222</td>
+      <td>0.319</td>
+      <td>[0.301, 0.337]</td>
+      <td>0.3</td>
+      <td>[0.257, 0.341]</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>oda tipi</td>
+      <td>otel odası</td>
+      <td>37</td>
+      <td>0.265</td>
+      <td>[0.154, 0.428]</td>
+      <td>0.883</td>
+      <td>[0.634, 0.954]</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>oda tipi</td>
+      <td>ortak oda</td>
+      <td>95</td>
+      <td>0.383</td>
+      <td>[0.296, 0.467]</td>
+      <td>0.162</td>
+      <td>[0.013, 0.350]</td>
+      <td>[0.497, 0.877]</td>
+    </tr>
+    <tr>
+      <td>kapasite</td>
+      <td>1–2 kişi</td>
+      <td>4290</td>
+      <td>0.336</td>
+      <td>[0.321, 0.354]</td>
+      <td>0.307</td>
+      <td>[0.242, 0.369]</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>kapasite</td>
+      <td>3–4 kişi</td>
+      <td>4126</td>
+      <td>0.385</td>
+      <td>[0.370, 0.400]</td>
+      <td>0.53</td>
+      <td>[0.487, 0.569]</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>kapasite</td>
+      <td>5+ kişi</td>
+      <td>2409</td>
+      <td>0.254</td>
+      <td>[0.234, 0.276]</td>
+      <td>0.912</td>
+      <td>[0.897, 0.924]</td>
+      <td>[0.542, 0.669]</td>
+    </tr>
+    <tr>
+      <td>süper ev sahibi</td>
+      <td>hayır</td>
+      <td>7347</td>
+      <td>0.346</td>
+      <td>[0.334, 0.358]</td>
+      <td>0.564</td>
+      <td>[0.533, 0.595]</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>süper ev sahibi</td>
+      <td>evet</td>
+      <td>1203</td>
+      <td>0.305</td>
+      <td>[0.280, 0.331]</td>
+      <td>0.827</td>
+      <td>[0.800, 0.852]</td>
+      <td>[0.221, 0.303]</td>
+    </tr>
+    <tr>
+      <td>ev sahibi tipi</td>
+      <td>tek ilan</td>
+      <td>5219</td>
+      <td>0.294</td>
+      <td>[0.283, 0.306]</td>
+      <td>0.554</td>
+      <td>[0.526, 0.581]</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>ev sahibi tipi</td>
+      <td>2–9 ilan</td>
+      <td>2869</td>
+      <td>0.362</td>
+      <td>[0.349, 0.374]</td>
+      <td>0.59</td>
+      <td>[0.566, 0.614]</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>ev sahibi tipi</td>
+      <td>10+ ilan</td>
+      <td>462</td>
+      <td>0.332</td>
+      <td>[0.308, 0.360]</td>
+      <td>0.757</td>
+      <td>[0.710, 0.794]</td>
+      <td>[0.152, 0.247]</td>
+    </tr>
+    <tr>
+      <td>ev sahipliği</td>
+      <td>&lt; 1 yıl</td>
+      <td>605</td>
+      <td>0.379</td>
+      <td>[0.341, 0.417]</td>
+      <td>0.689</td>
+      <td>[0.617, 0.755]</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>ev sahipliği</td>
+      <td>1–5 yıl</td>
+      <td>5562</td>
+      <td>0.323</td>
+      <td>[0.310, 0.337]</td>
+      <td>0.618</td>
+      <td>[0.585, 0.653]</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>ev sahipliği</td>
+      <td>5+ yıl</td>
+      <td>2383</td>
+      <td>0.344</td>
+      <td>[0.325, 0.364]</td>
+      <td>0.702</td>
+      <td>[0.655, 0.742]</td>
+      <td>[0.043, 0.150]</td>
+    </tr>
+    <tr>
+      <td>en az konaklama</td>
+      <td>&lt; 100 gece</td>
+      <td>3458</td>
+      <td>0.342</td>
+      <td>[0.328, 0.356]</td>
+      <td>0.73</td>
+      <td>[0.704, 0.752]</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>en az konaklama</td>
+      <td>≥ 100 gece</td>
+      <td>5285</td>
+      <td>0.324</td>
+      <td>[0.307, 0.342]</td>
+      <td>0.281</td>
+      <td>[0.248, 0.317]</td>
+      <td>[0.406, 0.492]</td>
+    </tr>
+  </tbody>
+</table></div></details>
+<div class="box yorum"><h3>Yorum <small>Elif · defterden</small></h3><p><b>Hangi ölçüt bizim için önemli?</b> Fırsat eşitliği. Bu problemde zarar, gerçekten pahalı bir ilanın daha ucuz bir dilimde gösterilmesi: ev sahibi fiyatını düşük tutar ve her gece gelir kaybeder. Fırsat eşitliği tam olarak bunu sorar: gerçekten pahalı ilanlar her grupta aynı oranda pahalı bulunuyor mu? Demografik eşitliği (eşit seçim oranı) asıl ölçüt yapmadık, çünkü grupların taban oranı gerçekten farklı (süper ev sahiplerinde 0,541, diğerlerinde 0,270); seçim oranlarını eşitlemek, birçok ilanı bilerek yanlış dilime koymak demek. Mehrabi vd. de bu tanımların bazılarının özel durumlar dışında birlikte sağlanamayacağını belirtiyor.</p>
+<p><b>Bulgular.</b> Ev sahibine ait boyutlarda en büyük fark süper ev sahibinde: TPR diğer ev sahiplerinde 0,564, süper ev sahiplerinde 0,827; fırsat eşitliği farkı 25 katta 0,263 ± 0,042, ev sahibine göre bootstrap ile %95 güven aralığı [0,221, 0,303]. Tek ilanlı ev sahipleri ile 10+ ilanlılar arasında TPR 0,554'e 0,757 (fark 0,205 ± 0,068, aralık [0,152, 0,247]). Ev sahipliği süresinde fark daha küçük (0,112 ± 0,048) ve en düşük TPR yeni ev sahiplerinde değil, 1–5 yıllıklarda (0,618).</p>
+<p>Karmaşıklık matrisleri farkın iki yönlü olduğunu gösteriyor. Model süper ev sahiplerinin ilanlarını bütün dilimlerde yukarı itiyor: ucuz ilanlarının yalnız 0,40'ını ucuz buluyor, 0,54'ünü orta diyor. Tek ilanlı ev sahiplerinde ise pahalı ilanların 0,29'u <b>ucuz</b> dilime düşüyor; iki dilim birden atlayan bu hata Proje 1'de (2.5) en pahalı hata saydığımız tür ve süper ev sahiplerinde yalnız 0,01.</p>
+<p>En önemli bulgu demografik eşitlik farkının taban oranı farkından büyük olması: süper ev sahibinde 0,349'a 0,269, kapasitede 0,697'ye 0,533, konaklama süresinde 0,317'ye 0,261. Model gruplar arasındaki mevcut farkı yalnız korumuyor, <b>büyütüyor</b>: pahalı ilanın zaten çok olduğu gruplara gerçekte olduğundan sık, az olduğu gruplara daha seyrek "pahalı" diyor (özel oda: taban oranı 0,161, seçim oranı 0,081).</p>
+<p><b>Neyi söyleyemeyiz:</b> Süper ev sahibi korunan bir özellik değil, kısmen ev sahibinin kendi performansıyla kazanılıyor ve modelin girdilerinden biri; buradaki fark hukuki anlamda bir ayrımcılık kanıtı değil. Cinsiyet, yaş ya da köken üzerine hiçbir şey söyleyemeyiz, çünkü veride yoklar. "max − min" farkı gürültüyle büyüdüğü için güven aralıkları sıfırın üstünde başlama eğiliminde; küçük farklarda (yaka, ev sahipliği) bu aralıkları kanıt saymıyoruz. 7 boyut ve 19 grupla çok sayıda karşılaştırma yaptık, tek tek "anlamlı" demek iyimser olur.</p></div>
+</article>
+<article class="adim" id="b3-3"><h3 class="ab">3.2 Nedenler</h3>
+<div class="st alt"><p>Temsil, ölçüm, vekil hedef; ya da modelin zayıfladığı koşullar.</p></div>
+<figure class="gr"><img src="grafik/b3_04.png" width="3574" height="980" loading="lazy" alt="3.2 Nedenler grafiği"><figcaption>Grafik: kırmızı noktalar/çubuklar ev sahibine ait boyutlar, mavi diğer boyutlar. (a)&#x27;da kesikli çizgi &#x27;model = gerçek&#x27;; (b)&#x27;de sıfırdan sapma, grubun karmasıyla açıklanamayan TPR farkı.</figcaption></figure>
+<details class="tb"><summary>Tablolar ve çıktılar (2)</summary><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>boyut</th>
+      <th>grup</th>
+      <th>taban oranı</th>
+      <th>ort. pahalı olasılığı</th>
+      <th>seçim oranı</th>
+      <th>TPR</th>
+      <th>beklenen TPR (karma)</th>
+      <th>TPR − beklenen</th>
+      <th>hata</th>
+      <th>beklenen hata (karma)</th>
+      <th>hata − beklenen</th>
+      <th>sınıra yakın (%)</th>
+      <th>hata: sınıra yakın</th>
+      <th>hata: sınırdan uzak</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>yaka</td>
+      <td>Avrupa</td>
+      <td>0.345</td>
+      <td>0.343</td>
+      <td>0.311</td>
+      <td>0.678</td>
+      <td>0.681</td>
+      <td>-0.002</td>
+      <td>0.338</td>
+      <td>0.337</td>
+      <td>0.001</td>
+      <td>21.3</td>
+      <td>0.519</td>
+      <td>0.289</td>
+    </tr>
+    <tr>
+      <td>yaka</td>
+      <td>Anadolu</td>
+      <td>0.278</td>
+      <td>0.279</td>
+      <td>0.235</td>
+      <td>0.58</td>
+      <td>0.569</td>
+      <td>0.011</td>
+      <td>0.328</td>
+      <td>0.334</td>
+      <td>-0.006</td>
+      <td>19.5</td>
+      <td>0.509</td>
+      <td>0.284</td>
+    </tr>
+    <tr>
+      <td>oda tipi</td>
+      <td>tüm ev/daire</td>
+      <td>0.407</td>
+      <td>0.404</td>
+      <td>0.391</td>
+      <td>0.723</td>
+      <td></td>
+      <td></td>
+      <td>0.345</td>
+      <td></td>
+      <td></td>
+      <td>21.75</td>
+      <td>0.521</td>
+      <td>0.296</td>
+    </tr>
+    <tr>
+      <td>oda tipi</td>
+      <td>özel oda</td>
+      <td>0.161</td>
+      <td>0.163</td>
+      <td>0.081</td>
+      <td>0.3</td>
+      <td></td>
+      <td></td>
+      <td>0.319</td>
+      <td></td>
+      <td></td>
+      <td>19.33</td>
+      <td>0.514</td>
+      <td>0.272</td>
+    </tr>
+    <tr>
+      <td>oda tipi</td>
+      <td>otel odası</td>
+      <td>0.587</td>
+      <td>0.49</td>
+      <td>0.58</td>
+      <td>0.883</td>
+      <td></td>
+      <td></td>
+      <td>0.265</td>
+      <td></td>
+      <td></td>
+      <td>17.8</td>
+      <td>0.34</td>
+      <td>0.249</td>
+    </tr>
+    <tr>
+      <td>oda tipi</td>
+      <td>ortak oda</td>
+      <td>0.107</td>
+      <td>0.19</td>
+      <td>0.038</td>
+      <td>0.162</td>
+      <td></td>
+      <td></td>
+      <td>0.383</td>
+      <td></td>
+      <td></td>
+      <td>20.8</td>
+      <td>0.471</td>
+      <td>0.359</td>
+    </tr>
+    <tr>
+      <td>kapasite</td>
+      <td>1–2 kişi</td>
+      <td>0.15</td>
+      <td>0.169</td>
+      <td>0.073</td>
+      <td>0.307</td>
+      <td></td>
+      <td></td>
+      <td>0.336</td>
+      <td></td>
+      <td></td>
+      <td>20.54</td>
+      <td>0.512</td>
+      <td>0.291</td>
+    </tr>
+    <tr>
+      <td>kapasite</td>
+      <td>3–4 kişi</td>
+      <td>0.322</td>
+      <td>0.32</td>
+      <td>0.258</td>
+      <td>0.53</td>
+      <td></td>
+      <td></td>
+      <td>0.385</td>
+      <td></td>
+      <td></td>
+      <td>25.07</td>
+      <td>0.516</td>
+      <td>0.342</td>
+    </tr>
+    <tr>
+      <td>kapasite</td>
+      <td>5+ kişi</td>
+      <td>0.685</td>
+      <td>0.645</td>
+      <td>0.772</td>
+      <td>0.912</td>
+      <td></td>
+      <td></td>
+      <td>0.254</td>
+      <td></td>
+      <td></td>
+      <td>14.89</td>
+      <td>0.533</td>
+      <td>0.206</td>
+    </tr>
+    <tr>
+      <td>süper ev sahibi</td>
+      <td>hayır</td>
+      <td>0.27</td>
+      <td>0.271</td>
+      <td>0.215</td>
+      <td>0.564</td>
+      <td>0.613</td>
+      <td>-0.049</td>
+      <td>0.346</td>
+      <td>0.34</td>
+      <td>0.006</td>
+      <td>20.56</td>
+      <td>0.519</td>
+      <td>0.301</td>
+    </tr>
+    <tr>
+      <td>süper ev sahibi</td>
+      <td>evet</td>
+      <td>0.541</td>
+      <td>0.528</td>
+      <td>0.567</td>
+      <td>0.827</td>
+      <td>0.747</td>
+      <td>0.08</td>
+      <td>0.305</td>
+      <td>0.326</td>
+      <td>-0.021</td>
+      <td>22.35</td>
+      <td>0.51</td>
+      <td>0.246</td>
+    </tr>
+    <tr>
+      <td>ev sahibi tipi</td>
+      <td>tek ilan</td>
+      <td>0.206</td>
+      <td>0.216</td>
+      <td>0.168</td>
+      <td>0.554</td>
+      <td>0.563</td>
+      <td>-0.009</td>
+      <td>0.294</td>
+      <td>0.318</td>
+      <td>-0.024</td>
+      <td>14.77</td>
+      <td>0.575</td>
+      <td>0.246</td>
+    </tr>
+    <tr>
+      <td>ev sahibi tipi</td>
+      <td>2–9 ilan</td>
+      <td>0.318</td>
+      <td>0.313</td>
+      <td>0.263</td>
+      <td>0.59</td>
+      <td>0.62</td>
+      <td>-0.031</td>
+      <td>0.362</td>
+      <td>0.348</td>
+      <td>0.014</td>
+      <td>21.83</td>
+      <td>0.518</td>
+      <td>0.318</td>
+    </tr>
+    <tr>
+      <td>ev sahibi tipi</td>
+      <td>10+ ilan</td>
+      <td>0.423</td>
+      <td>0.417</td>
+      <td>0.411</td>
+      <td>0.757</td>
+      <td>0.729</td>
+      <td>0.028</td>
+      <td>0.332</td>
+      <td>0.334</td>
+      <td>-0.002</td>
+      <td>23.57</td>
+      <td>0.495</td>
+      <td>0.282</td>
+    </tr>
+    <tr>
+      <td>ev sahipliği</td>
+      <td>&lt; 1 yıl</td>
+      <td>0.4</td>
+      <td>0.381</td>
+      <td>0.368</td>
+      <td>0.689</td>
+      <td>0.69</td>
+      <td>-0.001</td>
+      <td>0.379</td>
+      <td>0.356</td>
+      <td>0.023</td>
+      <td>24.62</td>
+      <td>0.515</td>
+      <td>0.334</td>
+    </tr>
+    <tr>
+      <td>ev sahipliği</td>
+      <td>1–5 yıl</td>
+      <td>0.273</td>
+      <td>0.285</td>
+      <td>0.233</td>
+      <td>0.618</td>
+      <td>0.641</td>
+      <td>-0.023</td>
+      <td>0.323</td>
+      <td>0.337</td>
+      <td>-0.014</td>
+      <td>19.78</td>
+      <td>0.516</td>
+      <td>0.276</td>
+    </tr>
+    <tr>
+      <td>ev sahipliği</td>
+      <td>5+ yıl</td>
+      <td>0.404</td>
+      <td>0.385</td>
+      <td>0.373</td>
+      <td>0.702</td>
+      <td>0.679</td>
+      <td>0.023</td>
+      <td>0.344</td>
+      <td>0.33</td>
+      <td>0.015</td>
+      <td>21.71</td>
+      <td>0.519</td>
+      <td>0.296</td>
+    </tr>
+    <tr>
+      <td>en az konaklama</td>
+      <td>&lt; 100 gece</td>
+      <td>0.416</td>
+      <td>0.411</td>
+      <td>0.399</td>
+      <td>0.73</td>
+      <td></td>
+      <td></td>
+      <td>0.342</td>
+      <td></td>
+      <td></td>
+      <td>24.24</td>
+      <td>0.491</td>
+      <td>0.295</td>
+    </tr>
+    <tr>
+      <td>en az konaklama</td>
+      <td>≥ 100 gece</td>
+      <td>0.155</td>
+      <td>0.16</td>
+      <td>0.081</td>
+      <td>0.281</td>
+      <td></td>
+      <td></td>
+      <td>0.324</td>
+      <td></td>
+      <td></td>
+      <td>13.97</td>
+      <td>0.613</td>
+      <td>0.277</td>
+    </tr>
+  </tbody>
+</table></div><pre>Katman sayısı: 24 (oda tipi × kapasite × konaklama süresi) · sınıra ±%10 yakın ilan: 21.0% · hata yakında 0.517, uzakta 0.289</pre></details>
+<div class="box yorum"><h3>Yorum <small>Elif · defterden</small></h3><p><b>(a) Taban oranı ve karar kuralı.</b> Modelin ortalama pahalı olasılığı her grubun gerçek pahalı oranına çok yakın: özel odada 0,163'e 0,161, en az 100 gecelik tekliflerde 0,160'a 0,155, süper ev sahibi olmayanlarda 0,271'e 0,270. Yani model grupların taban oranını "biliyor". Fark, en olası dilimi seçme (argmax) adımında büyüyor: özel odada ve 100 gecelik tekliflerde seçim oranı 0,081'e, yani taban oranının yaklaşık yarısına iniyor. Pahalı ilanın az olduğu bir grupta, pahalı bir ilanın bile en yüksek olasılığı genellikle "pahalı" olmuyor. Bu, 3.1'deki büyütmenin büyük kısmının olasılıkların değil karar kuralının sonucu olduğunu gösteriyor ve 3.3'teki eşik denemesinin gerekçesi.</p>
+<p><b>(b) Bileşim (temsil).</b> Oda tipi × kapasite × konaklama süresinden oluşan 24 katmanla dolaylı standartlaştırma yaptık. Süper ev sahiplerinin ilan karmasından beklenen TPR 0,747, diğerlerininki 0,613; yani 0,263'lük farkın yaklaşık yarısı (0,134) yalnız ilan karmasından geliyor (süper ev sahiplerinin evleri daha büyük, daha çok tüm ev, daha az uzun dönem). Kalan yaklaşık 0,13'lük fark modelin süper ev sahibi bilgisini ve onunla ilişkili özellikleri (puanlar, yorum sayısı) kullanmasından geliyor olabilir. Ev sahibi tipinde farkın çoğu karmadan geliyor (beklenen 0,563'e 0,729, gözlenen 0,554'e 0,757). Yakada karma eşitlenince Anadolu'nun TPR'si beklenenin biraz üstünde (+0,011); 3.1'deki yaka farkı neredeyse tamamen ilan karmasından. Bu, makalenin "koşullu istatistiksel eşitlik" fikrine yakın: meşru sayılabilecek etkenler eşitlenince farkın ne kadarı kalıyor?</p>
+<p><b>(c) Ölçüm ve hedef tanımı.</b> İlanların %21,0'inin fiyatı bir dilim sınırına ±%10 yakın; bu ilanlarda hata 0,517, sınırdan uzak olanlarda 0,289. Grupların hata oranı farkı büyük ölçüde sınıra yakın ilanların payını izliyor: en düşük paya sahip 5+ kişilik evler (%14,9) en düşük hatayı (0,254), en yüksek paya sahip 3–4 kişilik ilanlar (%25,1) en yüksek hatayı (0,385) veriyor; tek ilanlı ev sahipleri de (%14,8) ev sahibi boyutlarındaki en düşük hataya sahip (0,294). Yani hata farkının bir kısmı grubun kendisinden değil, sürekli fiyatı keskin sınırlarla üçe bölmemizden geliyor. İstisna en az 100 gecelik teklifler: sınıra yakın ilan payı düşük (%14,0) ama sınıra yakın olanlarda hata en yüksek (0,613). Bu ilanların gecelik fiyatı muhtemelen uzun dönem kiranın geceye bölünmüş hâli; yani hedef bu grupta diğerlerinden farklı bir şeyi ölçüyor olabilir (ölçüm yanlılığı). Hedefin kendisi de bir vekil: elimizde ev sahibinin istediği fiyat var, gerçekleşen fiyat değil.</p>
+<p><b>Model hangi koşullarda zayıflıyor?</b> (1) Pahalı ilanın nadir olduğu gruplarda (özel oda, 1–2 kişi, en az 100 gece) pahalı ilanları çoğunlukla kaçırıyor (TPR ≈ 0,3). (2) Orta büyüklükteki 3–4 kişilik ilanlarda, fiyatlar dilim sınırlarına yığıldığı için en çok hatayı yapıyor. (3) Otel ve ortak odada yeterli veri yok.</p>
+<p><b>Neyi söyleyemeyiz:</b> Bunlar neden değil olası açıklamalar; standartlaştırma yalnız üç meşru etkeni eşitliyor ve veride olmayan etkenler (evin gerçek kalitesi, fotoğraflar, talep) farkın bir kısmını açıklıyor olabilir (makalenin dışarıda kalmış değişken yanlılığı). Uzun dönem fiyatı hakkındaki açıklamayı ilan metinleriyle doğrulamadık.</p></div>
+</article>
+<article class="adim" id="b3-4"><h3 class="ab">3.3 Gruba göre eşik <i>(isteğe bağlı)</i></h3>
+<div class="st alt"><p>Süper ev sahibi boyutundaki fırsat eşitliği farkı için basit bir son işleme denemesi ve başarıma maliyeti. Proje 1'de maliyete göre seçilmiş bir eşik olmadığı için başlangıç noktası Proje 1 modelinin kendi kararı (en olası dilim). Bu boyutu 3.1'in sonucuna bakarak seçtik: ev sahibine ait boyutlarda en büyük fark buradaydı ve 3.2'ye göre farkın yarısı ilan karmasıyla açıklanamıyor.</p></div>
+<figure class="gr"><img src="grafik/b3_05.png" width="2579" height="879" loading="lazy" alt="3.3 Gruba göre eşik *(isteğe bağlı)* grafiği"><figcaption>Grafik: solda iki grubun TPR&#x27;si önce (gri) ve sonra (yeşil); sağda her test katında adillik farkı ile makro F1.</figcaption></figure>
+<details class="tb"><summary>Tablolar ve çıktılar (3)</summary><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>kurulum</th>
+      <th>önce: argmax (Proje 1)</th>
+      <th>sonra: gruba göre kaydırma</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>makro F1 (bütün)</td>
+      <td>0.662 ± 0.014</td>
+      <td>0.651 ± 0.014</td>
+    </tr>
+    <tr>
+      <td>TPR (hayır)</td>
+      <td>0.562 ± 0.031</td>
+      <td>0.660 ± 0.036</td>
+    </tr>
+    <tr>
+      <td>TPR (evet)</td>
+      <td>0.825 ± 0.027</td>
+      <td>0.662 ± 0.036</td>
+    </tr>
+    <tr>
+      <td>FPR (hayır)</td>
+      <td>0.086 ± 0.009</td>
+      <td>0.151 ± 0.017</td>
+    </tr>
+    <tr>
+      <td>FPR (evet)</td>
+      <td>0.258 ± 0.050</td>
+      <td>0.098 ± 0.026</td>
+    </tr>
+    <tr>
+      <td>seçim (hayır)</td>
+      <td>0.215 ± 0.016</td>
+      <td>0.288 ± 0.022</td>
+    </tr>
+    <tr>
+      <td>seçim (evet)</td>
+      <td>0.563 ± 0.041</td>
+      <td>0.401 ± 0.034</td>
+    </tr>
+    <tr>
+      <td>fırsat eşitliği farkı</td>
+      <td>0.263 ± 0.042</td>
+      <td>0.043 ± 0.033</td>
+    </tr>
+    <tr>
+      <td>eşitlenmiş olasılık farkı</td>
+      <td>0.264 ± 0.042</td>
+      <td>0.070 ± 0.027</td>
+    </tr>
+    <tr>
+      <td>demografik eşitlik farkı</td>
+      <td>0.349 ± 0.045</td>
+      <td>0.112 ± 0.048</td>
+    </tr>
+    <tr>
+      <td>makro F1 (hayır)</td>
+      <td>0.642 ± 0.017</td>
+      <td>0.632 ± 0.018</td>
+    </tr>
+    <tr>
+      <td>makro F1 (evet)</td>
+      <td>0.622 ± 0.033</td>
+      <td>0.621 ± 0.031</td>
+    </tr>
+  </tbody>
+</table></div><pre>25 dış kat × 3 iç kat = 75 ek model · 67 sn
+Eğitim katlarında seçilen kaydırmalar (25 katta ort. ± std): {&#x27;δ (hayır)&#x27;: &#x27;+0.116 ± 0.011&#x27;, &#x27;δ (evet)&#x27;: &#x27;-0.263 ± 0.019&#x27;}</pre><pre>Eşleştirilmiş fark (sonra − önce, aynı 25 kat): makro F1 -0.0114 ± 0.0076 (azalan kat 22/25) · fırsat eşitliği farkı -0.220 ± 0.042</pre></details>
+<div class="box yorum"><h3>Yorum <small>Elif · defterden</small></h3><p>Kaydırmalar yalnız eğitim katlarında, iç çapraz doğrulamanın kat dışı olasılıklarıyla seçildi ve katlar arasında kararlı: süper ev sahibi olmayanlarda pahalı olasılığına +0,116 ± 0,011 ekleniyor, süper ev sahiplerinde −0,263 ± 0,019. Dış test katlarında fırsat eşitliği farkı 0,263 ± 0,042'den 0,043 ± 0,033'e, eşitlenmiş olasılık farkı 0,264'ten 0,070'e, demografik eşitlik farkı 0,349'dan 0,112'ye iniyor. İki grubun TPR'si 0,660 ve 0,662'de buluşuyor.</p>
+<p><b>Bedeli.</b> Makro F1 0,662 ± 0,014'ten 0,651 ± 0,014'e düşüyor; aynı 25 katta eşleştirilmiş fark −0,011 ± 0,008 ve 25 katın 22'sinde düşüş var. Bedel yalnız bir skor kaybı değil: süper ev sahibi olmayanlarda FPR 0,086'dan 0,151'e çıkıyor (ucuz ve orta ilanlarının daha çoğu pahalı görünüyor), süper ev sahiplerinin pahalı ilanlarının yakalanma oranı ise 0,825'ten 0,662'ye iniyor. Eşitlik kısmen bir grubu yukarı, kısmen diğerini aşağı çekerek sağlanıyor.</p>
+<p><b>Ne anlama geliyor?</b> 3.2'de farkın büyük kısmının karar kuralında oluştuğunu görmüştük; bu deney farkın yaklaşık bir puanlık makro F1 karşılığında büyük ölçüde kapatılabildiğini gösteriyor. Ama bu düzeltme kararı verirken grubu açıkça kullanıyor; makalenin "farkında olmayarak adillik" tanımının (korunan özelliği karar sürecinde kullanmamak) tersi. Süper ev sahibi korunan bir özellik olmadığı ve kısmen gerçek kaliteyi yansıttığı için düzeltmenin uygulanıp uygulanmaması teknik değil bir ilke kararı; biz varsayılan olarak uygulanmasını önermiyoruz, yalnız farkın neyin bedeliyle kapanabildiğini ölçtük.</p>
+<p><b>Neyi söyleyemeyiz:</b> Deneyi hangi boyutta yapacağımızı 3.1'e bakarak seçtik; kaydırmalar eğitim katlarında seçildiği için sonuç sızıntılı değil, ama "en büyük farkı" seçmek başlangıç farkını iyimser gösterebilir. Hedef TPR olarak eğitim katının genel TPR'sini seçtik; başka bir hedef (ör. bir grubun TPR'sine eşitlemek) başka bir bedel verirdi. Kaydırma ızgarası 0,01 adımlı.</p></div>
+</article>
+</div></section>
+<section class="band bolum" id="ek1"><div class="wrap">
+<div class="bbas"><p class="kim">Ek paket 1 · Nurseda Akgül</p><h2>Kümeler ve sınıflandırma</h2>
+<div class="links"><a href="https://github.com/efulii/datamining/blob/main/proje2/BIL545_Proje2_EkPaket1_Nurseda (1).ipynb" target="_blank" rel="noopener">Defter · kendi defteri ↗</a><a href="https://colab.research.google.com/github/efulii/datamining/blob/main/proje2/BIL545_Proje2_EkPaket1_Nurseda (1).ipynb" target="_blank" rel="noopener">Colab'da aç ↗</a></div></div>
+<nav class="alt" aria-label="Ek paket 1 adımları"><a href="#ek1-1">E1.1 Kümelere göre hata</a><a href="#ek1-2">E1.2 Küme bilgisi öznitelik olarak</a><a href="#ek1-3">E1.3 Küme başına model</a></nav>
+<article class="adim" id="ek1-1"><h3 class="ab">E1.1 Kümelere göre hata</h3>
+<div class="st alt"><p>Proje 1 modeli hangi kümelerde zayıf?</p></div>
+<figure class="gr"><img src="grafik/ek1_01.png" width="1389" height="449" loading="lazy" alt="E1.1 Kümelere göre hata grafiği"><figcaption>Grafik: sol, her kümede modelin makro F1&#x27;i (kesikli çizgi bütün veri); sağ, hatanın düşük ve yüksek tahmine ayrımı, siyah çizgi yalnız kümenin en sık dilimini tahmin eden baseline&#x27;ın hatası.</figcaption></figure>
+<details class="tb"><summary>Tablolar ve çıktılar (2)</summary><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>küme</th>
+      <th>test katında ilan (ort.)</th>
+      <th>ucuz (%)</th>
+      <th>orta (%)</th>
+      <th>pahalı (%)</th>
+      <th>makro F1</th>
+      <th>hata oranı</th>
+      <th>düşük tahmin</th>
+      <th>yüksek tahmin</th>
+      <th>baseline hata</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>K1 Az donanımlı küçük</td>
+      <td>1178</td>
+      <td>59.4</td>
+      <td>26.4</td>
+      <td>14.2</td>
+      <td>0.527 ± 0.024</td>
+      <td>0.327 ± 0.021</td>
+      <td>0.235 ± 0.018</td>
+      <td>0.092 ± 0.014</td>
+      <td>0.407 ± 0.024</td>
+    </tr>
+    <tr>
+      <td>K2 Donanımlı küçük</td>
+      <td>2138</td>
+      <td>35.3</td>
+      <td>40.7</td>
+      <td>24</td>
+      <td>0.605 ± 0.024</td>
+      <td>0.377 ± 0.021</td>
+      <td>0.215 ± 0.015</td>
+      <td>0.162 ± 0.017</td>
+      <td>0.594 ± 0.019</td>
+    </tr>
+    <tr>
+      <td>K3 Aile tipi daire</td>
+      <td>1198</td>
+      <td>15.2</td>
+      <td>31.8</td>
+      <td>52.9</td>
+      <td>0.618 ± 0.016</td>
+      <td>0.330 ± 0.022</td>
+      <td>0.138 ± 0.014</td>
+      <td>0.192 ± 0.020</td>
+      <td>0.472 ± 0.032</td>
+    </tr>
+    <tr>
+      <td>K4 Büyük grup evi</td>
+      <td>396</td>
+      <td>6.2</td>
+      <td>12.1</td>
+      <td>81.7</td>
+      <td>0.575 ± 0.039</td>
+      <td>0.164 ± 0.025</td>
+      <td>0.046 ± 0.014</td>
+      <td>0.118 ± 0.023</td>
+      <td>0.187 ± 0.024</td>
+    </tr>
+    <tr>
+      <td>bütün veri</td>
+      <td>4911</td>
+      <td>33.8</td>
+      <td>32.8</td>
+      <td>33.3</td>
+      <td>0.662 ± 0.014</td>
+      <td>0.337 ± 0.014</td>
+      <td>0.188 ± 0.009</td>
+      <td>0.149 ± 0.011</td>
+      <td>0.486 ± 0.014</td>
+    </tr>
+  </tbody>
+</table></div><pre>Kat içi kümeler ile Bölüm 1 kümelerinin uyumu (test ilanları, 25 kat): %99.4 ± 0.6 aynı küme</pre></details>
+<div class="box yorum"><h3>Yorum <small>Nurseda · defterden</small></h3><p>Kümeler her katta yalnızca eğitim ilanlarıyla yeniden kuruldu ve test ilanları bu kümelere atandı. Bu atama, Bölüm 1'in bütün veriyle kurduğu kümelerle test ilanlarının %99,4'ünde aynı sonucu verdi. Dolayısıyla burada incelenen kümeler Bölüm 1'deki K1–K4 kümeleridir ve hiçbir test ilanı kendi kümesinin kurulmasına katılmamıştır.</p>
+<p>Modelin hangi kümede zayıf olduğu, hangi ölçüte bakıldığına göre değişiyor. Hata oranı en yüksek olan küme K2'dir (0,377 ± 0,021). K2'de üç fiyat dilimi birbirine yakın oranlarda bulunduğu için model bu kümede en çok yanılıyor. Makro F1 ise en düşük K1'de (0,527 ± 0,024). K1'deki ilanların %59'u ucuz dilimde olduğundan, model az sayıdaki pahalı ilanı çoğunlukla kaçırıyor ve makro F1 bu hatayı ağır cezalandırıyor. Kümelerin hepsinde makro F1 bütün verideki değerin (0,662) altında kalıyor. Bunun nedeni her kümenin içinde dilimlerin dengesiz olmasıdır; bu nedenle kümeleri makro F1 ile doğrudan sıralamak yanıltıcı olabilir.</p>
+<p>Bu yüzden her kümede modeli, yalnızca "kümenin en sık dilimini" tahmin eden bir baseline ile de karşılaştırdık. Model en büyük katkıyı K2'de sağlıyor: baseline'ın hata oranı 0,594, modelinki 0,377. En küçük katkı ise K4'te: baseline'ın hatası 0,187, modelinki 0,164. Başka bir deyişle büyük grup evlerinde model, her ilana "pahalı" demekten yalnızca biraz daha iyi sonuç veriyor.</p>
+<p>Hatanın yönü de kümelere göre tersine dönüyor. K1'de hataların çoğu düşük tahmin (0,235'e karşı 0,092 yüksek tahmin), yani model küçük evleri gerçeğinden ucuz bir dilimde gösteriyor. K3 ve K4'te ise yüksek tahmin ağır basıyor. Model her ilanı kümesinin tipik fiyatına doğru çekiyor: küçük evlerdeki pahalı ilanları ve büyük evlerdeki ucuz ilanları kaçırıyor. Bu bulgu Bölüm 3'te kapasite gruplarında görülen desenle tutarlıdır.</p>
+<p><b>Neyi söyleyemeyiz:</b> Bu tablo modelin nerede zayıfladığını gösteriyor, nedenini kanıtlamıyor. Kümeler yalnızca beş yapı sütunuyla kuruldu; konum ve oda tipi gibi fiyatı etkileyen bilgiler kümelerde yok, dolayısıyla hataların bu bilgilerle ilişkisi burada ayrıştırılamıyor. K4 küçük bir küme (test katında ortalama 396 ilan) ve ölçütlerinin standart sapması daha büyük; bu kümedeki farkları daha temkinli yorumluyoruz.</p></div>
+</article>
+<article class="adim" id="ek1-2"><h3 class="ab">E1.2 Küme bilgisi öznitelik olarak</h3>
+<div class="st alt"><p>Kümelemeyi hattın içine koyarak (sızıntısız) küme etiketinin katkısı.</p></div>
+<details class="tb" open><summary>Tablolar ve çıktılar (3)</summary><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>makro F1 (25 bölme)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Proje 1 modeli (tek model)</td>
+      <td>0.662 ± 0.014</td>
+    </tr>
+    <tr>
+      <td>Proje 1 modeli + küme sütunu</td>
+      <td>0.662 ± 0.015</td>
+    </tr>
+  </tbody>
+</table></div><pre>Küme sütunlu hat: 25 model · 318 sn</pre><pre>Fark (küme sütunlu − tek model): -0.0004 ± 0.0050 · küme sütunlu model 12/25 bölmede önde · Nadeau–Bengio t = -0.14, p = 0.888
+Baseline (Proje 1, sınıf oranlarıyla rastgele tahmin): 0.334
+Küme sütunlarının toplam Gini önemi: %4.7 (5 yapı sütunu: %21.4); Gini eğitim verisinde ölçülür ve iyimserdir (Proje 1 E1.3), yalnız fikir vermek için.</pre></details>
+<div class="box yorum"><h3>Yorum <small>Nurseda · defterden</small></h3><p>Küme etiketini modele yeni bir sütun olarak eklemek başarımı değiştirmedi. Aynı 25 bölmede fark −0,0004 ± 0,0050'dir; küme sütunlu model bölmelerin 12'sinde önde, 13'ünde geride kaldı ve fark anlamlı değil (Nadeau–Bengio, p = 0,89). İki model de sınıf oranlarıyla rastgele tahmin yapan baseline'ın (0,334) çok üzerindedir. Kümeleme hattın ilk adımı olarak her katta yalnızca eğitim ilanlarıyla kurulduğu için bu karşılaştırmada sızıntı yoktur.</p>
+<p>Bu sonuç beklenen bir sonuçtur. Kümeler, modelde zaten bulunan beş yapı sütunundan (kapasite, yatak odası, yatak, banyo ve olanak sayısı) türetildi. Rastgele orman bu sütunlardaki eşikleri kendisi öğrenebildiği için küme etiketi ona yeni bir bilgi vermiyor, yalnızca mevcut bilginin kaba bir özetini sunuyor. Nitekim bütün veriyle eğitilen modelde küme sütunlarının Gini önemindeki payı %4,7, beş yapı sütununun payı ise %21,4'tür. Gini önemi eğitim verisinde ölçüldüğü ve iyimser olduğu için (Proje 1, E1.3) bu oranı yalnızca bir fikir vermesi amacıyla aktarıyoruz.</p>
+<p><b>Neyi söyleyemeyiz:</b> Anlamlı bir fark bulunmaması, iki modelin eşit olduğunu kanıtlamaz; yalnızca bu deneyde bir fark saptanamadığını gösterir. Ayrıca yalnızca tek bir kümeleme (beş yapı sütunu, k = 4) denendi. Modelin farklı biçimde kullandığı bir bilgiyle, örneğin konumla kurulan kümeler başka bir sonuç verebilirdi; bu deneme yapılmadı.</p></div>
+</article>
+<article class="adim" id="ek1-3"><h3 class="ab">E1.3 Küme başına model</h3>
+<div class="st alt"><p>Kümelere göre ayrı modeller ile tek model.</p></div>
+<figure class="gr"><img src="grafik/ek1_02.png" width="1489" height="449" loading="lazy" alt="E1.3 Küme başına model grafiği"><figcaption>Grafik: sol, her nokta bir bölmedeki fark (siyah elmas ort ± std, kırmızı çizgi &#x27;fark yok&#x27;); sağ, aynı test ilanlarında her kümede üç kurulumun makro F1&#x27;i.</figcaption></figure>
+<details class="tb"><summary>Tablolar ve çıktılar (3)</summary><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>fark ort ± std</th>
+      <th>önde olduğu bölme</th>
+      <th>p (Nadeau–Bengio)</th>
+      <th>p (Holm, 3 karşılaştırma)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>küme sütunlu − tek model (E1.2)</td>
+      <td>-0.0004 ± 0.0050</td>
+      <td>12 / 25</td>
+      <td>0.8878</td>
+      <td>0.8878</td>
+    </tr>
+    <tr>
+      <td>küme başına − tek model</td>
+      <td>-0.0031 ± 0.0052</td>
+      <td>7 / 25</td>
+      <td>0.2895</td>
+      <td>0.8684</td>
+    </tr>
+    <tr>
+      <td>küme başına − küme sütunlu</td>
+      <td>-0.0027 ± 0.0047</td>
+      <td>8 / 25</td>
+      <td>0.3083</td>
+      <td>0.8684</td>
+    </tr>
+  </tbody>
+</table></div><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>küme</th>
+      <th>tek model</th>
+      <th>küme sütunlu</th>
+      <th>küme başına</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>K1 Az donanımlı küçük</td>
+      <td>0.527 ± 0.025</td>
+      <td>0.508 ± 0.023</td>
+      <td>0.491 ± 0.028</td>
+    </tr>
+    <tr>
+      <td>K2 Donanımlı küçük</td>
+      <td>0.605 ± 0.025</td>
+      <td>0.603 ± 0.027</td>
+      <td>0.602 ± 0.025</td>
+    </tr>
+    <tr>
+      <td>K3 Aile tipi daire</td>
+      <td>0.618 ± 0.016</td>
+      <td>0.618 ± 0.016</td>
+      <td>0.611 ± 0.018</td>
+    </tr>
+    <tr>
+      <td>K4 Büyük grup evi</td>
+      <td>0.575 ± 0.040</td>
+      <td>0.555 ± 0.045</td>
+      <td>0.551 ± 0.043</td>
+    </tr>
+  </tbody>
+</table></div><pre>Küme başına modeller: 25 bölme × 4 küme = 100 model · 156 sn</pre></details>
+<div class="box yorum"><h3>Yorum <small>Nurseda · defterden</small></h3><p>Her küme için ayrı bir model kurmak da başarımı artırmadı. Küme başına modeller tek modelin 0,0031 ± 0,0052 gerisinde kaldı ve 25 bölmenin yalnızca 7'sinde önde oldu. Fark anlamlı değildir (Nadeau–Bengio, p = 0,29; üç karşılaştırma için Holm düzeltmesinden sonra p = 0,87). Küme başına modeller, küme sütunlu tek modelle karşılaştırıldığında da benzer bir sonuç verdi (−0,0027 ± 0,0047, p = 0,31).</p>
+<p>Kümelere ayrı ayrı bakıldığında kaybın küçük kümelerde toplandığı görülüyor. K1'de makro F1 0,527'den 0,491'e, K4'te 0,575'ten 0,551'e düştü; K2 ve K3'te ise üç kurulum neredeyse aynı sonucu verdi. Bunun iki olası nedeni var. Birincisi, ayrı modeller daha az veriyle eğitiliyor; K4'ün modeli her katta yalnızca yaklaşık 1.560 ilanla eğitiliyor. İkincisi, ayrı modeller kümeler arasında ortak olan örüntüleri, örneğin konumun ve ilçenin fiyata etkisini, birbirleriyle paylaşamıyor. Tek bir rastgele orman zaten yapı sütunlarına göre bölünebildiği için veriyi önceden kümelere ayırmak ona bir avantaj sağlamıyor.</p>
+<p>Bu nedenle Proje 1'in modelinde bir değişiklik yapmadık. E1.2 ve E1.3 birlikte, bu veride küme bilgisinin modelin göremediği yeni bir bilgi taşımadığını gösteriyor. Kümelerin değeri modeli iyileştirmekte değil, E1.1'de görüldüğü gibi modelin hangi ilan tiplerinde zayıf kaldığını açıklamaktadır.</p>
+<p><b>Neyi söyleyemeyiz:</b> Bütün farklar katlar arasındaki değişkenlikten küçüktür; kümelere göre görülen düşüşleri de kesin bir bulgu olarak değil, bir eğilim olarak yorumluyoruz. Ayrı modellerin hiperparametreleri ayarlanmadı ve hepsi Proje 1'in ayarlarıyla eğitildi; küçük kümeler için farklı bir ayar daha iyi sonuç verebilirdi. Yalnızca k = 4 denendi.</p></div>
+</article>
+<details class="box"><summary>Varsayım defteri · Ek paket 1 satırları</summary><p><i>(Ortak defterdeki "Varsayım defteri" bölümüne taşınacak.)</i></p>
+<ul><li><b>Karar:</b> Kümeler Bölüm 1'in ayarlarıyla (<code>KUME_AYAR</code>: beş yapı sütunu, medyan doldurma, log1p + StandardScaler, k-ortalamalar, k = 4) kuruldu. — <b>Gerekçe (makaleye dayalı):</b> k = 4, Bölüm 1'de Ben-Hur vd.'nin (2002) kararlılık analiziyle seçildi; Ek paket 1'de aynı kümeleri kullanmak iki bölümün bulgularını birbiriyle karşılaştırılabilir kılıyor.</li><li><b>Karar:</b> Kümeleme her katta yalnızca eğitim ilanlarıyla kuruldu, test ilanları en yakın küme merkezine atandı (E1.1, E1.2 ve E1.3'te aynı <code>KumeAta</code> adımı). — <b>Gerekçe:</b> Yönerge 4.5: kümeleme hattın içinde olmalı. Kümelemede fiyat kullanılmadığı için bütün veriyle kurmak doğrudan bir hedef sızıntısı yaratmazdı, ama test ilanlarının ölçekleme ve küme merkezlerine katkısı da önlenmiş oldu. Kat içi atama Bölüm 1'in etiketleriyle %99,4 örtüşüyor.</li><li><b>Karar:</b> Hata analizi Bölüm 3'teki kat dışı tahminlerle (Proje 1'in 25 bölmesi) yapıldı; ölçütler her test katında ayrı hesaplanıp ortalama ± std verildi. — <b>Gerekçe:</b> Yönerge 3.4 ve 4.5; modelin kendi eğitim verisindeki tahminleri ezber içerir.</li><li><b>Karar:</b> Her kümede "kümenin eğitim katındaki en sık dilimi" baseline olarak kullanıldı. — <b>Gerekçe:</b> Kümelerin içinde dilimler dengesiz olduğundan makro F1 kümeler arasında doğrudan karşılaştırılamıyor; baseline'a göre kazanç, modelin küme bilgisinin ötesinde ne kattığını gösteriyor.</li><li><b>Karar:</b> Küme etiketi E1.2'de bire-bir kodlanmış bir sütun olarak eklendi; diğer bütün adımlar ve orman Proje 1'deki gibi kaldı. — <b>Gerekçe:</b> Karşılaştırmada değişen tek şeyin küme bilgisi olması için.</li><li><b>Karar:</b> E1.3'te küme başına modeller Proje 1'in hattının ayarsız kopyaları. — <b>Gerekçe:</b> Yönerge 5: yeni model karşılaştırması istenmiyor; ayar yapılsaydı fark ayardan mı kümeden mi geliyor ayrılamazdı. Bu bir sınırlılık olarak yorumda belirtildi.</li><li><b>Karar:</b> Karşılaştırmalar aynı 25 bölmede eşleştirilmiş farklarla ve Nadeau–Bengio düzeltmeli t testiyle; üç karşılaştırma için Holm düzeltmesi. — <b>Gerekçe:</b> Bölmeler örtüştüğü için sıradan t testi aşırı iyimser olur (Proje 1, 2.4).</li></ul></details>
+</div></section>
+<section class="band bolum" id="ek2"><div class="wrap">
+<div class="bbas"><p class="kim">Ek paket 2 · Alicem Elverdi</p><h2>Popüler konular</h2>
+<p class="st">Henüz yüklenmedi. Plan (ortak defterdeki şablon):</p></div><div class="box"><ol class="plan"><li><b>E2.0 Seçenek</b> <b>A:</b> metin, web ya da zaman (kayma) bilgisi varsa. <b>B:</b> açıklanabilirlik (her veriye uygun). Seçiminizi ve gerekçesini yazın.
+
+<b>Seçenek:</b> …</li><li><b>E2.1 Analiz</b> <b>A:</b> metin/oturum bilgisinin modele katkısı ya da zamana göre bölmede başarımın değişimi. <b>B:</b> permütasyon önemi ve kısmi bağımlılık grafikleri; açıklamaların alt gruplar arasında tutarlılığı; model kartına ekleme.</li></ol></div></div></section>
 
 <style>
 nav.steps a.dur{margin-left:auto;border:1.5px solid var(--t2)}nav.steps a.dur[aria-current=page]{background:var(--t2);color:#fff;border-color:var(--t2)}
@@ -239,10 +2693,10 @@ table.durum{min-width:760px}table.durum td{white-space:normal;vertical-align:top
 table.durum td small{color:var(--mut)}
 ul.kural{list-style:none;padding:0;margin:0;display:grid;gap:8px}ul.kural li{display:flex;gap:10px;align-items:baseline;max-width:100ch}ul.kural .rz{flex:none}
 </style>
-<section class="band step" id="durum" hidden><div class="wrap">
+<section class="band" id="durum"><div class="wrap">
  <h2>Teslim durumu · Proje 2</h2>
  <p class="st" style="margin:-4px 0 14px">Depodaki defterlere bakılarak yönergenin zorunlu parçaları (3.2–3.3) kontrol edildi. Sorumlular ekipte kabul edilen görev dağılımına göre.</p>
- <div class="box"><div class="figs"><div class="f1 k"><small>Tamamlanan parça</small><b>2 / 10</b><i>ortak defterde</i></div><div class="f1"><small>Ortak defter baştan sona</small><b>çalışmadı</b><i>Tümünü çalıştır kuralı</i></div><div class="f1"><small>Son yükleme (proje2)</small><b style="font-size:18px">19.12.2026 16:14</b><i>Barış Aykent · ff92e27</i></div></div>
+ <div class="box"><div class="figs"><div class="f1 k"><small>Tamamlanan parça</small><b>2 / 10</b><i>ortak defterde</i></div><div class="f1"><small>Ortak defter baştan sona</small><b>çalışmadı</b><i>Tümünü çalıştır kuralı</i></div><div class="f1"><small>Son yükleme (proje2)</small><b style="font-size:18px">19.12.2026 19:09</b><i>Barış Aykent · 32a2d50</i></div></div>
 <h3 style="margin-top:18px">Bölümler</h3><div class="scroll"><table class="durum"><thead><tr><th>Parça</th><th>Sorumlu</th><th>Durum</th><th>Kendi defteri</th><th>Ortak defter</th><th>Okuma</th><th>Varsayım</th><th>Katkı</th><th>YZ</th><th>Kaynak</th></tr></thead><tbody>
 <tr><td><b>Bölüm 1 · Kümeleme</b></td><td>Barış</td><td><span class="rz ok">Ortak defterde</span></td><td>Bolum1_Baris<br><small>4/4 yorum · varsayım · 13.12.2026 07:33</small></td><td>4/4 yorum · 5/5 kod</td><td><span class="rz ok">var</span></td><td><span class="rz ok">var</span></td><td><span class="rz ok">var</span></td><td><span class="rz ok">var</span></td><td><span class="rz yok">eksik</span></td></tr>
 <tr><td><b>Bölüm 2 · Aykırı gözlem</b></td><td>Kübra</td><td><span class="rz yarim">Kendi defterinde hazır, ortak deftere taşınmadı</span></td><td>Bolum2_Kubra<br><small>3/3 yorum · varsayım · 13.12.2026 22:25</small></td><td>0/3 yorum · 0/3 kod</td><td><span class="rz yok">eksik</span></td><td><span class="rz yok">eksik</span></td><td><span class="rz ok">var</span></td><td><span class="rz yok">eksik</span></td><td><span class="rz yok">eksik</span></td></tr>
@@ -262,10 +2716,10 @@ ul.kural{list-style:none;padding:0;margin:0;display:grid;gap:8px}ul.kural li{dis
 <li><span class="rz yok">eksik</span> Eksik: Bölüm 2.</li>
 <li><span class="rz yok">eksik</span> Eksik makale: Bölüm 1, Bölüm 2.</li>
 <li><span class="rz yok">eksik</span> proje2/veri/ içinde CSV var. Taslak depoda sorun değil; resmi depoya (Uskudar-Universitesi) veri dosyaları konmamalı, yalnız indirme adımı kalmalı.</li>
-</ul><p class="st" style="margin-top:12px">Anlık görüntü: 19.12.2026 19:09 · efulii/datamining, proje2/ · Sayfa GitHub'a kendi bağlanamıyor (tarayıcı güvenliği); durum <code>proje2/atolye/durum.py</code> ile depodan okunup sayfaya yazılıyor. Güncellemek için Claude'a “durumu güncelle” demen yeterli.</p></div>
+</ul><p class="st" style="margin-top:12px">Anlık görüntü: 19.12.2026 19:15 · efulii/datamining, proje2/ · Sayfa GitHub'a kendi bağlanamıyor (tarayıcı güvenliği); durum <code>proje2/atolye/durum.py</code> ile depodan okunup sayfaya yazılıyor. Güncellemek için Claude'a “durumu güncelle” demen yeterli.</p></div>
 </div></section>
 </main>
-<footer class="band"><div class="wrap st">BIL545 Grup04 · Proje 2 · Bölüm 1 Kümeleme (Barış Aykent). Hesaplar scikit-learn'ün k-ortalamalar (k-means++), Hopkins ve Ben-Hur adımlarını izleyen tarayıcı koduyla yapılır. Projedeki ayarda 1.4 defterin küme etiketlerini birebir kullanır; başka ayarlarda kümeler tarayıcıda kurulur.</div></footer>
+<footer class="band"><div class="wrap st">BIL545 Grup04 · Proje 2. Her bölüm sahibinin defterinden (ortak defterde tamamlandıysa oradan) üretilir; yorumlar değiştirilmeden aktarılır. Bölüm 1'deki hesaplar scikit-learn'ün k-ortalamalar (k-means++), Hopkins ve Ben-Hur adımlarını izleyen tarayıcı koduyla yapılır. Projedeki ayarda 1.4 defterin küme etiketlerini birebir kullanır; başka ayarlarda kümeler tarayıcıda kurulur.</div></footer>
 
 <script src="motor.js"></script>
 <script>
@@ -430,13 +2884,15 @@ function p14() {
     c.fillStyle = RENK[cc]; for (const i of grup[cc]) c.fillRect(px(lon[i]) - .7, py(lat[i]) - .7, 1.6, 1.6); });
 }
 
-// ---------- adımlar ----------
-const ADIM = ['e11', 'e12', 'e13', 'e14', 'varsayim', 'durum'];
-function goster() { const h = location.hash.slice(1), a = ADIM.includes(h) ? h : 'e11';
-  ADIM.forEach(s => $('#' + s).hidden = s !== a); document.querySelectorAll('nav.steps a').forEach(x => x.setAttribute('aria-current', x.getAttribute('href') === '#' + a ? 'page' : 'false'));
-  if (V) { if (a === 'e13') d13(); if (a === 'e14') requestAnimationFrame(p14); } }
-addEventListener('hashchange', () => { goster(); scrollTo({ top: $('nav.steps').offsetTop }); });
-goster();
+// ---------- gezinme: aşağı doğru akış, şeritte bulunulan bölüm işaretlenir ----------
+const BOL = ['b1', 'b2', 'b3', 'ek1', 'ek2', 'durum'];
+const isaretle = id => document.querySelectorAll('nav.steps a').forEach(x => x.setAttribute('aria-current', x.getAttribute('href') === '#' + id ? 'page' : 'false'));
+const gozcu = new IntersectionObserver(es => { for (const en of es) if (en.isIntersecting) isaretle(en.target.dataset.bol); }, { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('main > section').forEach(sec => { const b = /^(e1|b1)/.test(sec.id) ? 'b1' : (BOL.find(x => sec.id.startsWith(x)) || sec.id); sec.dataset.bol = b; gozcu.observe(sec); });
+// grafik büyütme
+const kutu = document.createElement('dialog'); kutu.className = 'lb'; kutu.innerHTML = '<button class="btn">Kapat ✕</button><img alt=""><p class="st"></p>'; document.body.appendChild(kutu);
+kutu.querySelector('button').onclick = () => kutu.close(); kutu.onclick = ev => { if (ev.target === kutu) kutu.close(); };
+document.addEventListener('click', ev => { const im = ev.target.closest('figure.gr img'); if (!im) return; kutu.querySelector('img').src = im.src; kutu.querySelector('p').textContent = im.closest('figure').querySelector('figcaption')?.textContent || ''; kutu.showModal(); });
 
 fetch('veri.json').then(r => r.json()).then(d => {
   V = d; V.n = d.X[0].length; V.lat = d.lat.map(v => v / 1e4); V.lon = d.lon.map(v => v / 1e4);
@@ -456,7 +2912,7 @@ fetch('veri.json').then(r => r.json()).then(d => {
   let zam; const p14g = () => { clearTimeout(zam); zam = setTimeout(p14, 60); };
   $('#p_k').oninput = p14g; $('#p_cols').addEventListener('degisti', p14g); document.querySelector('[data-g=p_olc]').addEventListener('degisti', p14g);
   $('#p_proje').onclick = () => { $('#p_k').value = 4; segAyarla('p_olc', 'log'); document.querySelectorAll('#p_cols .chip').forEach(b => b.setAttribute('aria-pressed', +b.dataset.j <= 4)); p14(); };
-  goster();
+  d13(); requestAnimationFrame(p14);
 }).catch(e => { $('#nInfo').textContent = 'Veri yüklenemedi: ' + e.message; });
 }
 </script>

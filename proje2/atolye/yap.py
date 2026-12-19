@@ -1,5 +1,5 @@
 import nbformat as nbf, re, subprocess, html
-import pathlib, durum
+import pathlib, durum, bolumler
 BURA=pathlib.Path(__file__).resolve().parent
 nb=nbf.read(BURA.parent/'BIL545_Proje2_Bolum1_Baris.ipynb',4)
 def md(s):
@@ -18,6 +18,6 @@ okuma=[c.source for c in nb.cells if 'Okuma notu' in c.source][0].split('**Okuma
 vars_=[c.source for c in nb.cells if c.source.startswith('## Varsayım defteri')][0].split('\n',1)[1].strip()
 commit=subprocess.check_output(['git','-C',str(BURA.parents[1]),'log','-1','--format=%h','--','proje2/BIL545_Proje2_Bolum1_Baris.ipynb']).decode().strip()
 s=open(BURA/'sablon.html').read()
-for k,v in {'OKUMA':md(okuma),'Y11':md(temiz(yorum[0])),'Y12':md(temiz(yorum[1])),'Y13':md(temiz(yorum[2])),'Y14':md(temiz(yorum[3])),'VARSAYIM':md(vars_),'COMMIT':commit,'DURUM':durum.uret()}.items():
+for k,v in {'OKUMA':md(okuma),'Y11':md(temiz(yorum[0])),'Y12':md(temiz(yorum[1])),'Y13':md(temiz(yorum[2])),'Y14':md(temiz(yorum[3])),'VARSAYIM':md(vars_),'COMMIT':commit,'DURUM':durum.uret(),'BOLUMLER':bolumler.uret()}.items():
     assert '{{'+k+'}}' in s; s=s.replace('{{'+k+'}}',v)
 open(BURA/'index.html','w').write(s); print('ok',commit,len(s)//1024,'KB')
