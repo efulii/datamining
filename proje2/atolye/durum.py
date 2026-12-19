@@ -98,7 +98,7 @@ def uret():
     h.append('<h3 style="margin-top:18px">Bölümler</h3><div class="scroll"><table class="durum"><thead><tr><th>Parça</th><th>Sorumlu</th><th>Durum</th><th>Kendi defteri</th><th>Ortak defter</th><th>Okuma</th><th>Varsayım</th><th>Katkı</th><th>YZ</th><th>Kaynak</th></tr></thead><tbody>')
     for r in satirlar:
         k, o = r["k"], r["o"]
-        kd = f'{e(k["ad"].replace("BIL545_Proje2_", "").replace(".ipynb", ""))}<br><small>{k["yorum"]}/{k["yorum_n"]} yorum · {e(k["tarih"])}{" · HATA" if k["hata"] else ""}</small>' if k else '<small>yok</small>'
+        kd = f'{e(k["ad"].replace("BIL545_Proje2_", "").replace(".ipynb", ""))}<br><small>{k["yorum"]}/{k["yorum_n"]} yorum{" · varsayım" if k["varsayim"] else ""} · {e(k["tarih"])}{" · HATA" if k["hata"] else ""}{" · dosya adında “(1)”" if "(1)" in k["ad"] else ""}</small>' if k else '<small>yok</small>'
         od = f'{o["yorum"][0]}/{o["yorum"][1]} yorum · {o["kod"][0]}/{o["kod"][2]} kod{" · " + str(o["hata"]) + " hata" if o["hata"] else ""}'
         h.append(f'<tr><td><b>{e(r["ad"])}</b></td><td>{e(r["kim"])}</td><td><span class="rz {r["sinif"]}">{e(r["durum"])}</span></td><td>{kd}</td><td>{od}</td>'
                  f'<td>{rozet(o["okuma"]) if o["okuma"] is not None else rozet(None)}</td><td>{rozet(r["varsayim"])}</td><td>{rozet(r["katki"])}</td><td>{rozet(r["ai"])}</td><td>{rozet(r["kaynak"])}</td></tr>')
