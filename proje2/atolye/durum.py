@@ -54,8 +54,8 @@ PARCALAR = [
     ("Bölüm 1 · Kümeleme", "Barış", ("# Bölüm 1", "# Bölüm 2"), "*Bolum1*", "Ben-Hur"),
     ("Bölüm 2 · Aykırı gözlem", "Kübra", ("# Bölüm 2", "# Bölüm 3"), "*Bolum2*", "Liu"),
     ("Bölüm 3 · Alt grup ve adillik", "Elif", ("# Bölüm 3", "# Ek paket 1"), "*Bolum3*", "Mehrabi"),
-    ("Ek paket 1 · Kümeler ve sınıflandırma", "Nurseda", ("# Ek paket 1", "# Ek paket 2"), "*Ek1*", None),
-    ("Ek paket 2 · Popüler konular", "Alicem", ("# Ek paket 2", "## Sonuç"), "*Ek2*", None),
+    ("Ek paket 1 · Kümeler ve sınıflandırma", "Nurseda", ("# Ek paket 1", "# Ek paket 2"), "*Ek*1_*", None),
+    ("Ek paket 2 · Popüler konular", "Alicem", ("# Ek paket 2", "## Sonuç"), "*Ek*2_*", None),
 ]
 satirlar = []
 for ad, kim, (b, s), desen, yazar in PARCALAR:

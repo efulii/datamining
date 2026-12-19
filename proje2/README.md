@@ -11,7 +11,7 @@ Güncel kontrol: [Kümeleme atölyesi → Teslim durumu](https://claude.ai/artif
 | Bölüm 1 · Kümeleme | Barış | [`BIL545_Proje2_Bolum1_Baris.ipynb`](BIL545_Proje2_Bolum1_Baris.ipynb) | Ortak deftere taşındı |
 | Bölüm 2 · Aykırı gözlem | Kübra | [`BIL545_Proje2_Bolum2_Kubra.ipynb`](BIL545_Proje2_Bolum2_Kubra.ipynb) | Kendi defterinde hazır (13.12), ortak deftere taşınacak |
 | Bölüm 3 · Alt grup analizi ve adillik | Elif | [`BIL545_Proje2_Bolum3_Elif.ipynb`](BIL545_Proje2_Bolum3_Elif.ipynb) | Ortak deftere taşındı (18.12) |
-| Ek paket 1 · Kümeler ve sınıflandırma | Nurseda | – | Başlanmadı |
+| Ek paket 1 · Kümeler ve sınıflandırma | Nurseda | [`BIL545_Proje2_EkPaket1_Nurseda (1).ipynb`](<BIL545_Proje2_EkPaket1_Nurseda (1).ipynb>) | Kendi defterinde hazır (19.12), ortak deftere taşınacak |
 | Ek paket 2 · Popüler konular | Alicem | – | Başlanmadı |
 | Proje 1'den devralınanlar ve düzeltmeler | Kübra | ortak defter | Boş |
 | Tez ve araştırma yönleri | Elif | ortak defter | Boş |
@@ -27,7 +27,8 @@ Teslimden önce: katkı ve yapay zekâ beyanında herkesin satırı, Kaynaklar'd
 | **1 · Kümeleme** | Fiyat görmeden, yalnız evin yapısıyla 4 kararlı küme (Ben-Hur kararlılığı, k=4 medyan Jaccard 0,976): az donanımlı küçük, donanımlı küçük, aile tipi daire, büyük grup evi. Fiyat K1'den K4'e düzenli artıyor (K1'in %59'u ucuz, K4'ün %82'si pahalı). En ilginç ayrım aynı büyüklükteki K1/K2 arasında: tek fark donanım (9'a karşı 35 olanak). Ama kümeler fiyatı tek başına kapasiteden daha iyi açıklamıyor (Cramér's V 0,341'e karşı 0,353); değerleri segment tanımında. HDBSCAN bu veride ev tipi yığınlarını küme sanıyor. |
 | **2 · Aykırı gözlem** | Isolation Forest kendi içinde kararlı (Spearman 0,990), ama LOF ile uyumu düşük (0,357) ve en aykırı 20 ilanda ortak yok: IF büyük evleri, LOF sıradan küçük evleri, fiyat kuralı fiyatın iki ucunu seçiyor. İncelenen 20 ilandan 12'si veri hatası (5 fiyat, 7 yapı), 3'ü gerçek ama olağandışı. Aykırıları çıkarmak ya da işaretlemek modeli anlamlı biçimde değiştirmiyor (bütün farklar ±0,004 içinde). |
 | **3 · Alt grup ve adillik** | Hata oranı gruplar arasında benzer, ama yönü tersine dönüyor (100+ gecelik tekliflerde düşük, 5+ kişilik evlerde yüksek tahmin). En büyük adillik farkı süper ev sahibinde: fırsat eşitliği farkı 0,263 ± 0,042. Model grupların taban oranını biliyor; fark argmax karar kuralında büyüyor. Gruba göre eşikle fark 0,043'e iniyor, bedeli makro F1'de −0,011. |
-| **Ek paketler** | Henüz yok. |
+| **Ek paket 1 · Kümeler ve sınıflandırma** | Model en zayıf küçük evlerde: hata oranı en yüksek K2'de (0,377; kümenin en sık dilimini tahmin eden baseline 0,594), makro F1 en düşük K1'de (0,527). K4'te model, her ilana "pahalı" demekten yalnız biraz iyi (hata 0,164'e karşı 0,187). Küme etiketini hattın içinde (sızıntısız) öznitelik yapmak başarımı değiştirmiyor (−0,0004 ± 0,0050, p = 0,89). Küme başına ayrı model biraz geride kalıyor (−0,0031 ± 0,0052, Holm p = 0,87); kayıp küçük K1 ve K4'te. Sonuç: kümeler modeli iyileştirmiyor, modelin nerede zayıf olduğunu açıklıyor. |
+| **Ek paket 2** | Henüz yok. |
 
 ## Proje 1'den gelenler (`veri/`)
 
