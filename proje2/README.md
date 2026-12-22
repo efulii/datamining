@@ -20,11 +20,11 @@ Grup, veri ve lisans bilgisi: [ana README](../README.md) · Proje 1: [`../proje1
 | `BIL545_Proje2_Bolum2_Kubra.ipynb` | Bölüm 2 çalışma defteri · Kübra Girit Kopuz |
 | `BIL545_Proje2_Bolum3_Elif.ipynb` | Bölüm 3 çalışma defteri · Elif Öztürk |
 | `BIL545_Proje2_EkPaket1_Nurseda (1).ipynb` | Ek paket 1 çalışma defteri · Nurseda Akgül |
-| `BIL545_Proje2_EkPaket2_Alicem.ipynb` | Ek paket 2 çalışma defteri · Alicem Elverdi |
+| `BIL545_Proje2_EkPaket2_Alicem.ipynb` | Ek paket 2 çalışma defteri (model kartı taslağı sondaki hücrede; tek başına ≈ 10 dk) · Alicem Elverdi |
 | `p1_protokol.json` | Proje 1'in ayar dosyası (veri içermez) |
 | `atolye/` | Proje 2 sayfasının kaynağı (aşağıda) |
 
-## Durum (22.12.2026)
+## Durum (23.12.2026)
 
 Güncel kontrol: [Proje 2 sayfası → Teslim durumu](https://claude.ai/artifact/4qdqCEroPyxHrkpgCbJfkP#durum) (depodan `atolye/durum.py` ile okunur). Bütün bölümler ortak defterde; ortak defter Colab'da **Tümünü çalıştır** ile baştan sona hatasız çalışıyor.
 
@@ -39,7 +39,9 @@ Güncel kontrol: [Proje 2 sayfası → Teslim durumu](https://claude.ai/artifact
 | Grup bilgisi, Sonuç ve sınırlılıklar | Barış | Tamam |
 | Proje 1'den devralınanlar ve düzeltmeler | Kübra | Taslak, onay bekliyor |
 | Tez ve araştırma yönleri | Elif | Taslak, onay bekliyor |
-| Yapay zekâ beyanı | Kübra, Nurseda | Taslak, onay bekliyor |
+| Yapay zekâ beyanı | Kübra | Taslak, onay bekliyor (Nurseda onayladı) |
+
+Teslimden önce: katkı ve yapay zekâ beyanında herkesin satırı, Kaynaklar'da her bölümün makalesi (Ben-Hur 2002, Liu 2008, Mehrabi 2021) ve ortak defterin Colab'da **Tümünü çalıştır** ile baştan sona hatasız çalışması (son kontrol 22.12: 26 dakikada hatasız, veri ham kaynaktan üretilerek).
 
 ## Bulgular
 
@@ -49,7 +51,7 @@ Güncel kontrol: [Proje 2 sayfası → Teslim durumu](https://claude.ai/artifact
 | **2 · Aykırı gözlem** | Isolation Forest kendi içinde kararlı (Spearman 0,990), ama LOF ile uyumu düşük (0,357) ve en aykırı 20 ilanda ortak yok: IF büyük evleri, LOF sıradan küçük evleri, fiyat kuralı fiyatın iki ucunu seçiyor. İncelenen 20 ilandan 12'si veri hatası (5 fiyat, 7 yapı), 3'ü gerçek ama olağandışı. Aykırıları çıkarmak ya da işaretlemek modeli anlamlı biçimde değiştirmiyor (bütün farklar ±0,004 içinde). |
 | **3 · Alt grup ve adillik** | Hata oranı gruplar arasında benzer, ama yönü tersine dönüyor (100+ gecelik tekliflerde düşük, 5+ kişilik evlerde yüksek tahmin). En büyük adillik farkı süper ev sahibinde: fırsat eşitliği farkı 0,263 ± 0,042. Model grupların taban oranını biliyor; fark argmax karar kuralında büyüyor. Gruba göre eşikle fark 0,043'e iniyor, bedeli makro F1'de −0,011. |
 | **Ek paket 1 · Kümeler ve sınıflandırma** | Model en zayıf küçük evlerde: hata oranı en yüksek K2'de (0,377; kümenin en sık dilimini tahmin eden baseline 0,594), makro F1 en düşük K1'de (0,527). K4'te model, her ilana "pahalı" demekten yalnız biraz iyi (hata 0,164'e karşı 0,187). Küme etiketini hattın içinde (sızıntısız) öznitelik yapmak başarımı değiştirmiyor (−0,0004 ± 0,0050, p = 0,89). Küme başına ayrı model biraz geride kalıyor (−0,0031 ± 0,0052, Holm p = 0,87); kayıp küçük K1 ve K4'te. Sonuç: kümeler modeli iyileştirmiyor, modelin nerede zayıf olduğunu açıklıyor. |
-| **Ek paket 2 · Açıklanabilirlik** | Model fiyat dilimine önce en az konaklama süresine (permütasyon önemi 0,042), sonra kapasite, yatak odası ve lisans durumuna bakıyor; ev sahibine ait girdilerin kendi önemi gürültü düzeyinde. 150 ağaca inmek açıklamayı değiştirmedi (Spearman 0,906). Ama en az konaklama süresi süper ev sahibini 0,748 AUC ile ele veriyor: grup bilgisi modelden çıkarılsa bile vekil üzerinden kullanılabilir. |
+| **Ek paket 2 · Açıklanabilirlik (B)** | 150 ağaçlı modelde permütasyon önemi Proje 1 ile aynı (Spearman 0,906); beş katta ilk dört sağlam: en az konaklama 0,042 ± 0,006, kapasite, yatak odası, lisans. Kısmi bağımlılık: 1–3 geceden 100+ geceye "pahalı" olasılığı ≈ 0,11 düşüyor, kapasite 1→8 kişide 0,26→0,43. Önem alt gruplarda değişiyor: ≥ 100 gecelik ilanlarda model yalnız kapasite ve oda tipine dayanıyor (grup makro F1 0,465), süper ev sahiplerinde büyüklük ve donanıma. Vekil: en az konaklama süper ev sahiplerini AUC 0,748 ile ayırt ediyor (ilanlarının %2,8'i 100+ gece, diğerlerinin %40,7'si); süper ev sahibi bilgisini çıkarmak Bölüm 3'teki farkı gidermez. |
 
 ## Proje 1'den gelenler
 
