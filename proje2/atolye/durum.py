@@ -26,7 +26,7 @@ def bolum_durumu(hucreler):
     yorum = [c for c in hucreler if c.cell_type == "markdown" and c.source.startswith("**Yorum**")]
     kod = [c for c in hucreler if c.cell_type == "code"]
     dolu = sum(not bos(c.source) for c in yorum)
-    calisti = sum(bool(c.outputs) for c in kod if c.source.strip() not in ("# Kodunuz", ""))
+    calisti = sum(bool(c.outputs) or c.get("execution_count") is not None for c in kod if c.source.strip() not in ("# Kodunuz", ""))
     gercek = sum(c.source.strip() not in ("# Kodunuz", "") for c in kod)
     hata = sum(any(o.output_type == "error" for o in c.outputs) for c in kod)
     okuma = next((c.source for c in hucreler if "Okuma notu" in c.source), None)
