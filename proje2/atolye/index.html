@@ -2679,9 +2679,1145 @@ Küme sütunlarının toplam Gini önemi: %4.7 (5 yapı sütunu: %21.4); Gini e�
 </div></section>
 <section class="band bolum" id="ek2"><div class="wrap">
 <div class="bbas"><p class="kim">Ek paket 2 · Alicem Elverdi</p><h2>Popüler konular</h2>
-<p class="st">Henüz yüklenmedi. Plan (ortak defterdeki şablon):</p></div><div class="box"><ol class="plan"><li><b>E2.0 Seçenek</b> <b>A:</b> metin, web ya da zaman (kayma) bilgisi varsa. <b>B:</b> açıklanabilirlik (her veriye uygun). Seçiminizi ve gerekçesini yazın.
+<div class="links"><a href="https://github.com/efulii/datamining/blob/main/proje2/BIL545_Proje2.ipynb" target="_blank" rel="noopener">Defter · ortak defter ↗</a><a href="https://colab.research.google.com/github/efulii/datamining/blob/main/proje2/BIL545_Proje2.ipynb" target="_blank" rel="noopener">Colab'da aç ↗</a></div></div>
+<nav class="alt" aria-label="Ek paket 2 adımları"><a href="#ek2-1">E2.0 Seçenek</a><a href="#ek2-2">E2.1 Analiz</a></nav>
+<article class="adim" id="ek2-1"><h3 class="ab">E2.0 Seçenek</h3>
+<div class="st alt"><p><b>A:</b> metin, web ya da zaman (kayma) bilgisi varsa. <b>B:</b> açıklanabilirlik (her veriye uygun). Seçiminizi ve gerekçesini yazın.</p>
+<p><b>Seçenek: B · Açıklanabilirlik.</b> Gerekçe:</p>
+<ul><li><b>A bu veriye uymuyor.</b> Veride zaman boyutu yok: bütün ilanlar tek bir taramadan (25 Eylül 2026) geliyor, "eskiyle eğit, yeniyle sına" diye bölünebilecek iki dönem yok. Metin alanları (ilan adı, açıklama) ise Proje 1'in temizlenmiş verisinde yok; Proje 1'de metni modele katmama kararı alınmıştı (yalnız açıklamanın uzunluğu kullanıldı). Seçenek A, Proje 1'in model tablosunu yeniden kurmayı gerektirirdi.</li><li><b>B, Proje 1'de yapılan işin üzerine kuruluyor.</b> Proje 1 Ek paket 1'de (E1.3) permütasyon önemini aynı üye hesapladı; yönerge (5. bölüm) bu sonucun yeniden hesaplanmamasını, raporlanmasını istiyor. Yeni iş onun üstüne geliyor: kısmi bağımlılık, alt gruplarda önem ve korunan özellik vekili.</li><li><b>B, Bölüm 3 ve model kartıyla doğrudan bağlı.</b> Bölüm 3 modelin <i>nerede</i> farklı davrandığını gösterdi; B modelin <i>neye bakarak</i> karar verdiğini ve bunun gruplara göre değişip değişmediğini soruyor. Bulgular model kartına eklenecek.</li></ul>
+<p><b>Proje 1'den devralınan ve değişen.</b> Proje 2'de model 300 ağaçtan 150 ağaca indirildi (gerekçe Proje 1 E1.2'nin doyum eğrisi; ortak bölümde raporlanıyor). Yönergenin 5. bölümüne göre model değiştiğinde devralınan sonuç yeni modelle yeniden çalıştırılıp raporlanır (güncelleme, tekrar değil). Bu yüzden önce Proje 1'in sonucunu olduğu gibi raporluyoruz (E2.0), sonra aynı protokolle 150 ağaçlı modelde güncelliyoruz (E2.1 a).</p></div>
+<details class="tb" open><summary>Tablolar ve çıktılar (2)</summary><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>öznitelik</th>
+      <th>P1 önem</th>
+      <th>P1 std</th>
+      <th>P1 sıra</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>log_min_gece</td>
+      <td>0.0326</td>
+      <td>0.0032</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>kapasite</td>
+      <td>0.0232</td>
+      <td>0.0042</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>lisans_durumu</td>
+      <td>0.0193</td>
+      <td>0.0034</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>yatak_odasi</td>
+      <td>0.0173</td>
+      <td>0.003</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <td>oda_tipi</td>
+      <td>0.0087</td>
+      <td>0.0015</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <td>boylam</td>
+      <td>0.0087</td>
+      <td>0.0032</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <td>aylik_yorum</td>
+      <td>0.0061</td>
+      <td>0.0019</td>
+      <td>7</td>
+    </tr>
+    <tr>
+      <td>banyo_sayisi</td>
+      <td>0.0046</td>
+      <td>0.0012</td>
+      <td>8</td>
+    </tr>
+    <tr>
+      <td>enlem</td>
+      <td>0.0045</td>
+      <td>0.0014</td>
+      <td>9</td>
+    </tr>
+    <tr>
+      <td>puan_konum</td>
+      <td>0.004</td>
+      <td>0.0023</td>
+      <td>10</td>
+    </tr>
+    <tr>
+      <td>mulk_tipi</td>
+      <td>0.0027</td>
+      <td>0.0014</td>
+      <td>11</td>
+    </tr>
+    <tr>
+      <td>ilce</td>
+      <td>0.0027</td>
+      <td>0.0026</td>
+      <td>11</td>
+    </tr>
+    <tr>
+      <td>olanak_sayisi</td>
+      <td>0.002</td>
+      <td>0.003</td>
+      <td>13</td>
+    </tr>
+    <tr>
+      <td>yatak</td>
+      <td>0.0014</td>
+      <td>0.0019</td>
+      <td>14</td>
+    </tr>
+    <tr>
+      <td>puan_temizlik</td>
+      <td>0.0007</td>
+      <td>0.0022</td>
+      <td>15</td>
+    </tr>
+    <tr>
+      <td>profil_fotografi</td>
+      <td>0.0003</td>
+      <td>0.0009</td>
+      <td>16</td>
+    </tr>
+    <tr>
+      <td>log_yorum_sayisi</td>
+      <td>-0</td>
+      <td>0.0008</td>
+      <td>17</td>
+    </tr>
+    <tr>
+      <td>puan_genel</td>
+      <td>-0.0002</td>
+      <td>0.0016</td>
+      <td>18</td>
+    </tr>
+    <tr>
+      <td>ev_sahipligi_yil</td>
+      <td>-0.0003</td>
+      <td>0.0021</td>
+      <td>19</td>
+    </tr>
+    <tr>
+      <td>banyo_tipi</td>
+      <td>-0.0008</td>
+      <td>0.0018</td>
+      <td>20</td>
+    </tr>
+    <tr>
+      <td>kimlik_dogrulandi</td>
+      <td>-0.0008</td>
+      <td>0.0003</td>
+      <td>20</td>
+    </tr>
+    <tr>
+      <td>log_ev_sahibi_ilan</td>
+      <td>-0.0013</td>
+      <td>0.0015</td>
+      <td>22</td>
+    </tr>
+    <tr>
+      <td>log_aciklama_uzunlugu</td>
+      <td>-0.0014</td>
+      <td>0.0015</td>
+      <td>23</td>
+    </tr>
+    <tr>
+      <td>rastgele_sayi</td>
+      <td>-0.0019</td>
+      <td>0.0016</td>
+      <td>24</td>
+    </tr>
+    <tr>
+      <td>rastgele_ikili</td>
+      <td>-0.0026</td>
+      <td>0.0008</td>
+      <td>25</td>
+    </tr>
+    <tr>
+      <td>superhost</td>
+      <td>-0.0031</td>
+      <td>0.0014</td>
+      <td>26</td>
+    </tr>
+  </tbody>
+</table></div><pre>Proje 1 · orman (rastgele sütunlarla) TEST makro F1 = 0,657 · test katı 4.862 ilan (CV_GRUP[0])
+En önemli altı öznitelik (Proje 1): [&#x27;log_min_gece&#x27;, &#x27;kapasite&#x27;, &#x27;lisans_durumu&#x27;, &#x27;yatak_odasi&#x27;, &#x27;oda_tipi&#x27;, &#x27;boylam&#x27;]</pre></details>
+<div class="box yorum"><h3>Yorum <small>Alicem · defterden</small></h3><p>Proje 1'de dört öznitelik açık ara öndeydi: en az konaklama (<code>log_min_gece</code>, 0,0326 ± 0,0032), kapasite (0,0232 ± 0,0042), lisans durumu (0,0193 ± 0,0034) ve yatak odası (0,0173 ± 0,0030). Onları oda tipi ve boylam izliyordu (0,0087). Ev sahibine ait girdiler, yani süper ev sahibi, ev sahibinin ilan sayısı ve ev sahipliği süresi, iki rastgele kontrol sütununun düzeyinde ya da altında kalmıştı; süper ev sahibi en sondaydı (−0,0031 ± 0,0014). Proje 1 aynı zamanda Gini öneminin rastgele bir sütunu bile 13. sıraya koyduğunu göstermişti. Bu yüzden Ek paket 2'de önem ölçüsü olarak yalnız testte hesaplanan permütasyon önemini kullanıyoruz.</p>
+<p><b>Neyi söyleyemeyiz:</b> Bu sayılar 300 ağaçlı modelden ve tek bir bölmeden geliyor. ± değerleri yalnız 10 karıştırma tekrarının yayılımı, bölmenin belirsizliğini içermiyor. Model Proje 2'de değiştiği için (150 ağaç) bu sonuç E2.1 (a)'da güncelleniyor.</p></div>
+</article>
+<article class="adim" id="ek2-2"><h3 class="ab">E2.1 Analiz</h3>
+<div class="st alt"><p><b>A:</b> metin/oturum bilgisinin modele katkısı ya da zamana göre bölmede başarımın değişimi. <b>B:</b> permütasyon önemi ve kısmi bağımlılık grafikleri; açıklamaların alt gruplar arasında tutarlılığı; model kartına ekleme.</p>
+<p>Dört adımda: <b>(a)</b> permütasyon öneminin 150 ağaçlı modelle güncellenmesi, <b>(b)</b> en önemli iki öznitelik için kısmi bağımlılık, <b>(c)</b> önemin Bölüm 3'ün alt gruplarında karşılaştırılması, <b>(d)</b> en önemli öznitelikler arasında korunan özelliğin vekili olan bir öznitelik var mı. Model kartına eklenenler en sonda.</p>
+<p>#### E2.1 (a) Permütasyon önemi: Proje 1 sonucu ve 150 ağaçlı modelle güncelleme</p></div>
+<figure class="gr"><img src="grafik/ek2_01.png" width="989" height="690" loading="lazy" alt="E2.1 Analiz grafiği"><figcaption>Grafik: çubuklar 5 test katının ortalaması ± std (kırmızı: rastgele kontrol sütunları); siyah elmaslar Proje 1&#x27;in sonucu.</figcaption></figure>
+<details class="tb"><summary>Tablolar ve çıktılar (3)</summary><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>P1 (300 ağaç, kat 1)</th>
+      <th>P2 (150 ağaç, kat 1)</th>
+      <th>P2 5 kat ort.</th>
+      <th>P2 5 kat std</th>
+      <th>rastgeleden büyük kat (/5)</th>
+      <th>P1 sıra</th>
+      <th>P2 kat 1 sıra</th>
+      <th>P2 5 kat sıra</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>log_min_gece</td>
+      <td>+0.0326 ± 0.0032</td>
+      <td>+0.0318 ± 0.0032</td>
+      <td>0.0421</td>
+      <td>0.0059</td>
+      <td>5</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>kapasite</td>
+      <td>+0.0232 ± 0.0042</td>
+      <td>+0.0239 ± 0.0041</td>
+      <td>0.0303</td>
+      <td>0.0042</td>
+      <td>5</td>
+      <td>2</td>
+      <td>2</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>yatak_odasi</td>
+      <td>+0.0173 ± 0.0030</td>
+      <td>+0.0191 ± 0.0026</td>
+      <td>0.0261</td>
+      <td>0.0057</td>
+      <td>5</td>
+      <td>4</td>
+      <td>3</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>lisans_durumu</td>
+      <td>+0.0193 ± 0.0034</td>
+      <td>+0.0191 ± 0.0040</td>
+      <td>0.0204</td>
+      <td>0.0009</td>
+      <td>5</td>
+      <td>3</td>
+      <td>4</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <td>boylam</td>
+      <td>+0.0087 ± 0.0032</td>
+      <td>+0.0095 ± 0.0034</td>
+      <td>0.0128</td>
+      <td>0.0019</td>
+      <td>5</td>
+      <td>5</td>
+      <td>5</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <td>oda_tipi</td>
+      <td>+0.0087 ± 0.0015</td>
+      <td>+0.0070 ± 0.0015</td>
+      <td>0.0119</td>
+      <td>0.0038</td>
+      <td>5</td>
+      <td>5</td>
+      <td>7</td>
+      <td>6</td>
+    </tr>
+    <tr>
+      <td>olanak_sayisi</td>
+      <td>+0.0020 ± 0.0030</td>
+      <td>+0.0061 ± 0.0027</td>
+      <td>0.0106</td>
+      <td>0.0038</td>
+      <td>5</td>
+      <td>13</td>
+      <td>8</td>
+      <td>7</td>
+    </tr>
+    <tr>
+      <td>aylik_yorum</td>
+      <td>+0.0061 ± 0.0019</td>
+      <td>+0.0085 ± 0.0021</td>
+      <td>0.009</td>
+      <td>0.0014</td>
+      <td>5</td>
+      <td>7</td>
+      <td>6</td>
+      <td>8</td>
+    </tr>
+    <tr>
+      <td>banyo_sayisi</td>
+      <td>+0.0046 ± 0.0012</td>
+      <td>+0.0057 ± 0.0013</td>
+      <td>0.0081</td>
+      <td>0.0019</td>
+      <td>5</td>
+      <td>8</td>
+      <td>9</td>
+      <td>9</td>
+    </tr>
+    <tr>
+      <td>enlem</td>
+      <td>+0.0045 ± 0.0014</td>
+      <td>+0.0055 ± 0.0020</td>
+      <td>0.0078</td>
+      <td>0.0013</td>
+      <td>5</td>
+      <td>9</td>
+      <td>10</td>
+      <td>10</td>
+    </tr>
+    <tr>
+      <td>puan_konum</td>
+      <td>+0.0040 ± 0.0023</td>
+      <td>+0.0041 ± 0.0019</td>
+      <td>0.0074</td>
+      <td>0.0026</td>
+      <td>5</td>
+      <td>10</td>
+      <td>12</td>
+      <td>11</td>
+    </tr>
+    <tr>
+      <td>log_ev_sahibi_ilan</td>
+      <td>-0.0013 ± 0.0015</td>
+      <td>+0.0008 ± 0.0028</td>
+      <td>0.0068</td>
+      <td>0.0036</td>
+      <td>5</td>
+      <td>22</td>
+      <td>20</td>
+      <td>12</td>
+    </tr>
+    <tr>
+      <td>ilce</td>
+      <td>+0.0027 ± 0.0026</td>
+      <td>+0.0024 ± 0.0022</td>
+      <td>0.0062</td>
+      <td>0.0026</td>
+      <td>5</td>
+      <td>11</td>
+      <td>15</td>
+      <td>13</td>
+    </tr>
+    <tr>
+      <td>banyo_tipi</td>
+      <td>-0.0008 ± 0.0018</td>
+      <td>+0.0044 ± 0.0018</td>
+      <td>0.0056</td>
+      <td>0.0035</td>
+      <td>5</td>
+      <td>20</td>
+      <td>11</td>
+      <td>14</td>
+    </tr>
+    <tr>
+      <td>mulk_tipi</td>
+      <td>+0.0027 ± 0.0014</td>
+      <td>+0.0039 ± 0.0018</td>
+      <td>0.0046</td>
+      <td>0.0045</td>
+      <td>4</td>
+      <td>11</td>
+      <td>13</td>
+      <td>15</td>
+    </tr>
+    <tr>
+      <td>puan_temizlik</td>
+      <td>+0.0007 ± 0.0022</td>
+      <td>+0.0001 ± 0.0021</td>
+      <td>0.0041</td>
+      <td>0.0028</td>
+      <td>5</td>
+      <td>15</td>
+      <td>21</td>
+      <td>16</td>
+    </tr>
+    <tr>
+      <td>yatak</td>
+      <td>+0.0014 ± 0.0019</td>
+      <td>+0.0015 ± 0.0020</td>
+      <td>0.0039</td>
+      <td>0.0025</td>
+      <td>4</td>
+      <td>14</td>
+      <td>17</td>
+      <td>17</td>
+    </tr>
+    <tr>
+      <td>ev_sahipligi_yil</td>
+      <td>-0.0003 ± 0.0021</td>
+      <td>+0.0011 ± 0.0026</td>
+      <td>0.0036</td>
+      <td>0.002</td>
+      <td>5</td>
+      <td>19</td>
+      <td>19</td>
+      <td>18</td>
+    </tr>
+    <tr>
+      <td>puan_genel</td>
+      <td>-0.0002 ± 0.0016</td>
+      <td>+0.0024 ± 0.0017</td>
+      <td>0.0035</td>
+      <td>0.0036</td>
+      <td>4</td>
+      <td>18</td>
+      <td>14</td>
+      <td>19</td>
+    </tr>
+    <tr>
+      <td>log_aciklama_uzunlugu</td>
+      <td>-0.0014 ± 0.0015</td>
+      <td>+0.0012 ± 0.0024</td>
+      <td>0.003</td>
+      <td>0.0039</td>
+      <td>4</td>
+      <td>23</td>
+      <td>18</td>
+      <td>20</td>
+    </tr>
+    <tr>
+      <td>log_yorum_sayisi</td>
+      <td>-0.0000 ± 0.0008</td>
+      <td>+0.0021 ± 0.0022</td>
+      <td>0.002</td>
+      <td>0.0015</td>
+      <td>4</td>
+      <td>17</td>
+      <td>16</td>
+      <td>21</td>
+    </tr>
+    <tr>
+      <td>superhost</td>
+      <td>-0.0031 ± 0.0014</td>
+      <td>-0.0035 ± 0.0013</td>
+      <td>0.0007</td>
+      <td>0.0025</td>
+      <td>2</td>
+      <td>26</td>
+      <td>26</td>
+      <td>22</td>
+    </tr>
+    <tr>
+      <td>profil_fotografi</td>
+      <td>+0.0003 ± 0.0009</td>
+      <td>-0.0002 ± 0.0007</td>
+      <td>0.0005</td>
+      <td>0.0011</td>
+      <td>3</td>
+      <td>16</td>
+      <td>22</td>
+      <td>23</td>
+    </tr>
+    <tr>
+      <td>rastgele_sayi</td>
+      <td>-0.0019 ± 0.0016</td>
+      <td>-0.0021 ± 0.0018</td>
+      <td>0.0004</td>
+      <td>0.0022</td>
+      <td>0</td>
+      <td>24</td>
+      <td>24</td>
+      <td>24</td>
+    </tr>
+    <tr>
+      <td>rastgele_ikili</td>
+      <td>-0.0026 ± 0.0008</td>
+      <td>-0.0028 ± 0.0015</td>
+      <td>-0.0002</td>
+      <td>0.0024</td>
+      <td>0</td>
+      <td>25</td>
+      <td>25</td>
+      <td>25</td>
+    </tr>
+    <tr>
+      <td>kimlik_dogrulandi</td>
+      <td>-0.0008 ± 0.0003</td>
+      <td>-0.0009 ± 0.0003</td>
+      <td>-0.0002</td>
+      <td>0.0004</td>
+      <td>2</td>
+      <td>20</td>
+      <td>23</td>
+      <td>26</td>
+    </tr>
+  </tbody>
+</table></div><pre>5 kat · 5 model + 5 × 26 × 10 karıştırma · 157 sn
+Kat 1 (Proje 1&#x27;in bölmesi) test makro F1 = 0.657 (Proje 1, 300 ağaç: 0,657) · 5 kat: 0.664 ± 0.012</pre><pre>Sıralama uyumu (Spearman, 26 sütun): P1 ↔ P2 kat 1 = 0.906 · P1 ↔ P2 5 kat = 0.887
+En önemli altı öznitelik · P1: [&#x27;log_min_gece&#x27;, &#x27;kapasite&#x27;, &#x27;lisans_durumu&#x27;, &#x27;yatak_odasi&#x27;, &#x27;oda_tipi&#x27;, &#x27;boylam&#x27;]
+                          · P2: [&#x27;log_min_gece&#x27;, &#x27;kapasite&#x27;, &#x27;yatak_odasi&#x27;, &#x27;lisans_durumu&#x27;, &#x27;boylam&#x27;, &#x27;oda_tipi&#x27;]
+Bütün katlarda iki rastgele sütunun da üstünde kalan öznitelik sayısı: 16 / 24</pre></details>
+<div class="box yorum"><h3>Yorum <small>Alicem · defterden</small></h3><p><b>Model değişikliği açıklamayı değiştirmiyor.</b> Proje 1'in bölmesinde (kat 1) 150 ağaçlı modelin test makro F1'i Proje 1'dekiyle aynı (0,657). Önemler de neredeyse aynı: en az konaklama 0,0318'e karşı 0,0326, kapasite 0,0239'a karşı 0,0232, lisans durumu 0,0191'e karşı 0,0193. 26 sütunun sıralaması Proje 1 ile güçlü biçimde uyumlu (Spearman 0,906). Ağaç sayısını yarıya indirmek modelin neye baktığını değiştirmemiş.</p>
+<p><b>Beş kat, tek kattan daha sağlam bir tablo veriyor.</b> İlk dört öznitelik bütün katlarda önde ve bütün katlarda iki rastgele sütunun da üstünde: en az konaklama 0,042 ± 0,006, kapasite 0,030 ± 0,004, yatak odası 0,026 ± 0,006, lisans durumu 0,020 ± 0,001. 24 öznitelikten 16'sı beş katın beşinde de rastgele sütunlardan büyük. Süper ev sahibi (5 katın 2'sinde), profil fotoğrafı (3'ünde) ve kimlik doğrulama (2'sinde) ise gürültü düzeyinde. Değerlerin kat 1'den büyük çıkması, kat 1'in görece zor bir bölme olmasından kaynaklanıyor: makro F1 kat 1'de 0,657, beş katta 0,664 ± 0,012.</p>
+<p><b>Ne anlama geliyor?</b> Model fiyat dilimini önce konaklama süresi, sonra evin büyüklüğü (kapasite, yatak odası) ve ilanın yasal durumu (lisans) üzerinden belirliyor. Konum (boylam, enlem, ilçe) ve yorumlar ikinci planda. Orta sıralar ise bölmeye duyarlı: olanak sayısı Proje 1'de 13., burada 7.; ev sahibinin ilan sayısı 22.'den 12.'ye çıkıyor, ama kat 1'de yalnız 0,0008. Beş katla Proje 1 arasındaki sıralama uyumu biraz daha düşük (Spearman 0,887) ve farkın kaynağı bu orta sıralar. Proje 1'in tek bölmeden gelen orta sıraları bu yüzden aşırı yorumlanmamalı; ilk dört ise sağlam.</p>
+<p><b>Neyi söyleyemeyiz:</b> Permütasyon önemi ilişkili öznitelikleri küçük gösterir. Kapasite, yatak ve yatak odası (Spearman 0,66–0,72) ile en az konaklama ve lisans durumu (E2.1 b) bilgiyi paylaşıyor; biri karıştırılınca diğeri telafi ediyor. Her birinin tek başına değeri bu yüzden olduğundan küçük görünüyor. Önem nedensel değildir: modelin neye dayandığını söyler, fiyatı neyin belirlediğini söylemez.</p></div>
+<figure class="gr"><img src="grafik/ek2_02.png" width="1390" height="470" loading="lazy" alt="E2.1 Analiz grafiği"><figcaption>Grafik: çizgiler 5 katın ortalaması, bantlar ± std; gri çubuklar özniteliğin veride nerede yoğunlaştığı. Sarı bant (15–99 gece) neredeyse hiç ilan olmayan aralık: eğrinin oradaki şekli modelin ara değerlemesidir.
 
-<b>Seçenek:</b> …</li><li><b>E2.1 Analiz</b> <b>A:</b> metin/oturum bilgisinin modele katkısı ya da zamana göre bölmede başarımın değişimi. <b>B:</b> permütasyon önemi ve kısmi bağımlılık grafikleri; açıklamaların alt gruplar arasında tutarlılığı; model kartına ekleme.</li></ol></div></div></section>
+log_min_gece · kısmi bağımlılık tablosu</figcaption></figure>
+<details class="tb"><summary>Tablolar ve çıktılar (8)</summary><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>değer</th>
+      <th>1</th>
+      <th>2</th>
+      <th>3</th>
+      <th>5</th>
+      <th>7</th>
+      <th>14</th>
+      <th>21</th>
+      <th>28</th>
+      <th>30</th>
+      <th>45</th>
+      <th>60</th>
+      <th>90</th>
+      <th>100</th>
+      <th>120</th>
+      <th>180</th>
+      <th>365</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>P(ucuz)</td>
+      <td>0.269 ± 0.009</td>
+      <td>0.283 ± 0.008</td>
+      <td>0.288 ± 0.008</td>
+      <td>0.297 ± 0.008</td>
+      <td>0.306 ± 0.008</td>
+      <td>0.328 ± 0.005</td>
+      <td>0.380 ± 0.009</td>
+      <td>0.405 ± 0.002</td>
+      <td>0.407 ± 0.003</td>
+      <td>0.416 ± 0.004</td>
+      <td>0.421 ± 0.004</td>
+      <td>0.424 ± 0.006</td>
+      <td>0.430 ± 0.006</td>
+      <td>0.431 ± 0.007</td>
+      <td>0.430 ± 0.007</td>
+      <td>0.419 ± 0.010</td>
+    </tr>
+    <tr>
+      <td>P(orta)</td>
+      <td>0.357 ± 0.005</td>
+      <td>0.354 ± 0.004</td>
+      <td>0.352 ± 0.003</td>
+      <td>0.356 ± 0.004</td>
+      <td>0.361 ± 0.005</td>
+      <td>0.359 ± 0.006</td>
+      <td>0.342 ± 0.006</td>
+      <td>0.333 ± 0.007</td>
+      <td>0.332 ± 0.007</td>
+      <td>0.327 ± 0.006</td>
+      <td>0.324 ± 0.007</td>
+      <td>0.322 ± 0.007</td>
+      <td>0.317 ± 0.009</td>
+      <td>0.315 ± 0.009</td>
+      <td>0.315 ± 0.009</td>
+      <td>0.315 ± 0.010</td>
+    </tr>
+    <tr>
+      <td>P(pahalı)</td>
+      <td>0.374 ± 0.009</td>
+      <td>0.363 ± 0.008</td>
+      <td>0.359 ± 0.007</td>
+      <td>0.346 ± 0.008</td>
+      <td>0.333 ± 0.008</td>
+      <td>0.313 ± 0.008</td>
+      <td>0.279 ± 0.010</td>
+      <td>0.263 ± 0.007</td>
+      <td>0.261 ± 0.007</td>
+      <td>0.257 ± 0.007</td>
+      <td>0.255 ± 0.007</td>
+      <td>0.254 ± 0.007</td>
+      <td>0.253 ± 0.006</td>
+      <td>0.254 ± 0.005</td>
+      <td>0.255 ± 0.005</td>
+      <td>0.265 ± 0.008</td>
+    </tr>
+  </tbody>
+</table></div><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>değer</th>
+      <th>1</th>
+      <th>2</th>
+      <th>3</th>
+      <th>4</th>
+      <th>5</th>
+      <th>6</th>
+      <th>7</th>
+      <th>8</th>
+      <th>9</th>
+      <th>10</th>
+      <th>11</th>
+      <th>12</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>P(ucuz)</td>
+      <td>0.420 ± 0.008</td>
+      <td>0.386 ± 0.010</td>
+      <td>0.323 ± 0.007</td>
+      <td>0.294 ± 0.008</td>
+      <td>0.259 ± 0.006</td>
+      <td>0.249 ± 0.007</td>
+      <td>0.247 ± 0.008</td>
+      <td>0.245 ± 0.008</td>
+      <td>0.244 ± 0.008</td>
+      <td>0.245 ± 0.008</td>
+      <td>0.245 ± 0.008</td>
+      <td>0.246 ± 0.009</td>
+    </tr>
+    <tr>
+      <td>P(orta)</td>
+      <td>0.319 ± 0.007</td>
+      <td>0.340 ± 0.005</td>
+      <td>0.366 ± 0.003</td>
+      <td>0.365 ± 0.004</td>
+      <td>0.335 ± 0.002</td>
+      <td>0.330 ± 0.004</td>
+      <td>0.325 ± 0.003</td>
+      <td>0.324 ± 0.003</td>
+      <td>0.324 ± 0.003</td>
+      <td>0.324 ± 0.003</td>
+      <td>0.324 ± 0.003</td>
+      <td>0.322 ± 0.003</td>
+    </tr>
+    <tr>
+      <td>P(pahalı)</td>
+      <td>0.261 ± 0.008</td>
+      <td>0.274 ± 0.008</td>
+      <td>0.311 ± 0.008</td>
+      <td>0.341 ± 0.011</td>
+      <td>0.406 ± 0.007</td>
+      <td>0.421 ± 0.010</td>
+      <td>0.429 ± 0.009</td>
+      <td>0.431 ± 0.010</td>
+      <td>0.432 ± 0.009</td>
+      <td>0.431 ± 0.010</td>
+      <td>0.432 ± 0.010</td>
+      <td>0.431 ± 0.010</td>
+    </tr>
+  </tbody>
+</table></div><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>kapasite</th>
+      <th>yatak_odasi</th>
+      <th>yatak</th>
+      <th>banyo_sayisi</th>
+      <th>log_min_gece</th>
+      <th>olanak_sayisi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>kapasite</td>
+      <td>1</td>
+      <td>0.66</td>
+      <td>0.72</td>
+      <td>0.42</td>
+      <td>-0</td>
+      <td>0.27</td>
+    </tr>
+    <tr>
+      <td>yatak_odasi</td>
+      <td>0.66</td>
+      <td>1</td>
+      <td>0.67</td>
+      <td>0.52</td>
+      <td>0.11</td>
+      <td>0.18</td>
+    </tr>
+    <tr>
+      <td>yatak</td>
+      <td>0.72</td>
+      <td>0.67</td>
+      <td>1</td>
+      <td>0.42</td>
+      <td>0.05</td>
+      <td>0.21</td>
+    </tr>
+    <tr>
+      <td>banyo_sayisi</td>
+      <td>0.42</td>
+      <td>0.52</td>
+      <td>0.42</td>
+      <td>1</td>
+      <td>0.07</td>
+      <td>0.14</td>
+    </tr>
+    <tr>
+      <td>log_min_gece</td>
+      <td>-0</td>
+      <td>0.11</td>
+      <td>0.05</td>
+      <td>0.07</td>
+      <td>1</td>
+      <td>-0.21</td>
+    </tr>
+    <tr>
+      <td>olanak_sayisi</td>
+      <td>0.27</td>
+      <td>0.18</td>
+      <td>0.21</td>
+      <td>0.14</td>
+      <td>-0.21</td>
+      <td>1</td>
+    </tr>
+  </tbody>
+</table></div><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>lisans_durumu · row_0</th>
+      <th>gayrimenkul_degil</th>
+      <th>muaf</th>
+      <th>numara</th>
+      <th>yok</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>&lt; 100 gece</td>
+      <td>0.162</td>
+      <td>0.009</td>
+      <td>0.822</td>
+      <td>0.007</td>
+    </tr>
+    <tr>
+      <td>≥ 100 gece</td>
+      <td>0.007</td>
+      <td>0.004</td>
+      <td>0.033</td>
+      <td>0.956</td>
+    </tr>
+  </tbody>
+</table></div><pre>5 kat × 2 öznitelik · 30 sn</pre><pre>kapasite · kısmi bağımlılık tablosu</pre><pre>Spearman korelasyonu (PD&#x27;nin bağımsızlık varsayımını sınamak için):</pre><pre>En az konaklamaya göre lisans durumu (satır oranı):</pre></details>
+<div class="box yorum"><h3>Yorum <small>Alicem · defterden</small></h3><p><b>En az konaklama.</b> Modelin "pahalı" olasılığı 1 gecelik konaklamada 0,374 ± 0,009. 28 geceye doğru 0,263'e iniyor ve 30 geceden sonra yaklaşık 0,255'te sabit kalıyor. "Ucuz" olasılığı ise 0,269'dan 0,430'a çıkıyor. Değişimin neredeyse tamamı 7 ile 30 gece arasında oluyor, ama bu aralıkta neredeyse hiç ilan yok (gri çubuklar; Proje 1 2.2'de 15–99 gece arasında ilanların yalnız %1,2'si vardı). Yani basamağın tam yeri modelin tahmini, verinin değil. Güvenilir olan iki uç arasındaki karşıtlık: 1–3 gece ile 100+ gece arasında "pahalı" olasılığı yaklaşık 0,11 düşüyor, "ucuz" olasılığı 0,15 artıyor.</p>
+<p><b>Kapasite.</b> "Pahalı" olasılığı 1 kişilik ilanda 0,261, 5 kişide 0,406, 8 kişide 0,431; sonrasında düz. Ağaçlar veride az olan büyük değerlerde bir öncekini tekrarlar, bu yüzden 8 kişiden sonra yeni bilgi yok. "Orta" olasılığı 3–4 kişide en yüksek (0,366); bu, Bölüm 3'te en çok hatanın 3–4 kişilik ilanlarda çıkmasıyla tutarlı. Bantlar dar (std ≤ 0,011): eğrinin şekli beş katta da aynı.</p>
+<p><b>Ne anlama geliyor?</b> Model iki özniteliğe de tek yönlü ve makul bir biçimde tepki veriyor: büyük ev daha pahalı, uzun konaklama daha ucuz. Ama etki büyüklükleri ham fiyattaki farktan küçük. Proje 1'de 100+ gecelik ilanların medyan fiyatı diğerlerinin yarısıydı; burada "pahalı" olasılığındaki değişim yalnız 0,11. Bunun nedeni kısmi bağımlılığın öteki öznitelikleri sabit tutması. Bu iki eğri model kartının "açıklanabilirlik" satırına giriyor.</p>
+<p><b>Neyi söyleyemeyiz:</b> Kısmi bağımlılık özniteliği diğerlerinden bağımsızmış gibi değiştirir. Kapasite yatak sayısıyla (0,72) ve yatak odasıyla (0,66) ilişkili. Bu yüzden "tek yatak odalı ama 10 kişilik" gibi gerçekte olmayan evler de ortalamaya giriyor ve eğri yalnızca "yatak odası sabitken kapasitenin etkisini" gösteriyor. Aynı sorun en az konaklamada daha da güçlü: 100+ gecelik ilanların %95,6'sının lisansı yok, diğerlerinin yalnız %0,7'sinin. Konaklamayı 100 geceye çekip lisans numarasını yerinde bırakmak gerçekte nadir bir birleşim. Etkinin bir kısmı da lisans durumu üzerinden geliyor (E2.1 a'da 4. sırada). Eğriler nedensel de değil: "evi 100 geceye çevirirseniz ucuzlar" diyemeyiz. Uzun konaklamanın gecelik fiyatı başka biçimde ölçülüyor (Proje 1, 1.1); bu ölçüm etkisini piyasa etkisinden ayıramıyoruz.</p></div>
+<figure class="gr"><img src="grafik/ek2_03.png" width="1486" height="450" loading="lazy" alt="E2.1 Analiz grafiği"><figcaption>Grafik: sütunlar Bölüm 3&#x27;ün grupları (soldan: yaka, oda tipi, kapasite, süper ev sahibi, ev sahibi tipi, ev sahipliği, en az konaklama); satırlar genel sıralamada ilk 8 öznitelik.
+Aynı boyutun grupları arasında önem farkı (max − min, 5 kat ort. ± std):</figcaption></figure>
+<details class="tb"><summary>Tablolar ve çıktılar (4)</summary><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>boyut</th>
+      <th>grup</th>
+      <th>test katında ilan (ort.)</th>
+      <th>grup makro F1</th>
+      <th>1.</th>
+      <th>2.</th>
+      <th>3.</th>
+      <th>gürültü düzeyi</th>
+      <th>gürültünün üstünde öznitelik</th>
+      <th>genel sıralamayla uyum (Spearman)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>yaka</td>
+      <td>Avrupa</td>
+      <td>4024</td>
+      <td>0.663 ± 0.013</td>
+      <td>log_min_gece (0.042 ± 0.007)</td>
+      <td>kapasite (0.032 ± 0.006)</td>
+      <td>yatak_odasi (0.029 ± 0.007)</td>
+      <td>0.001</td>
+      <td>10</td>
+      <td>0.988</td>
+    </tr>
+    <tr>
+      <td>yaka</td>
+      <td>Anadolu</td>
+      <td>886</td>
+      <td>0.659 ± 0.029</td>
+      <td>log_min_gece (0.054 ± 0.007)</td>
+      <td>lisans_durumu (0.037 ± 0.004)</td>
+      <td>kapasite (0.027 ± 0.011)</td>
+      <td>0.0016</td>
+      <td>10</td>
+      <td>0.782</td>
+    </tr>
+    <tr>
+      <td>oda tipi</td>
+      <td>tüm ev/daire</td>
+      <td>3350</td>
+      <td>0.651 ± 0.010</td>
+      <td>log_min_gece (0.052 ± 0.013)</td>
+      <td>yatak_odasi (0.037 ± 0.008)</td>
+      <td>kapasite (0.037 ± 0.004)</td>
+      <td>0.0002</td>
+      <td>9</td>
+      <td>0.758</td>
+    </tr>
+    <tr>
+      <td>oda tipi</td>
+      <td>özel oda</td>
+      <td>1477</td>
+      <td>0.586 ± 0.011</td>
+      <td>lisans_durumu (0.056 ± 0.013)</td>
+      <td>log_min_gece (0.051 ± 0.007)</td>
+      <td>kapasite (0.033 ± 0.006)</td>
+      <td>0.0006</td>
+      <td>9</td>
+      <td>0.552</td>
+    </tr>
+    <tr>
+      <td>kapasite</td>
+      <td>1–2 kişi</td>
+      <td>1987</td>
+      <td>0.583 ± 0.027</td>
+      <td>log_min_gece (0.048 ± 0.009)</td>
+      <td>lisans_durumu (0.036 ± 0.004)</td>
+      <td>oda_tipi (0.029 ± 0.013)</td>
+      <td>-0.0005</td>
+      <td>10</td>
+      <td>0.321</td>
+    </tr>
+    <tr>
+      <td>kapasite</td>
+      <td>3–4 kişi</td>
+      <td>1832</td>
+      <td>0.614 ± 0.013</td>
+      <td>log_min_gece (0.069 ± 0.007)</td>
+      <td>lisans_durumu (0.036 ± 0.005)</td>
+      <td>yatak_odasi (0.021 ± 0.006)</td>
+      <td>0.0021</td>
+      <td>10</td>
+      <td>0.406</td>
+    </tr>
+    <tr>
+      <td>kapasite</td>
+      <td>5+ kişi</td>
+      <td>1090</td>
+      <td>0.597 ± 0.013</td>
+      <td>log_min_gece (0.075 ± 0.011)</td>
+      <td>lisans_durumu (0.062 ± 0.015)</td>
+      <td>banyo_sayisi (0.036 ± 0.007)</td>
+      <td>0.0013</td>
+      <td>10</td>
+      <td>0.503</td>
+    </tr>
+    <tr>
+      <td>süper ev sahibi</td>
+      <td>hayır</td>
+      <td>3763</td>
+      <td>0.645 ± 0.011</td>
+      <td>log_min_gece (0.051 ± 0.005)</td>
+      <td>kapasite (0.034 ± 0.007)</td>
+      <td>yatak_odasi (0.027 ± 0.006)</td>
+      <td>0.0012</td>
+      <td>10</td>
+      <td>0.976</td>
+    </tr>
+    <tr>
+      <td>süper ev sahibi</td>
+      <td>evet</td>
+      <td>1147</td>
+      <td>0.616 ± 0.029</td>
+      <td>kapasite (0.049 ± 0.025)</td>
+      <td>yatak_odasi (0.046 ± 0.011)</td>
+      <td>olanak_sayisi (0.036 ± 0.017)</td>
+      <td>-0.0019</td>
+      <td>10</td>
+      <td>0.479</td>
+    </tr>
+    <tr>
+      <td>ev sahibi tipi</td>
+      <td>tek ilan</td>
+      <td>1043</td>
+      <td>0.596 ± 0.016</td>
+      <td>log_min_gece (0.028 ± 0.010)</td>
+      <td>oda_tipi (0.019 ± 0.005)</td>
+      <td>kapasite (0.018 ± 0.007)</td>
+      <td>-0.0018</td>
+      <td>10</td>
+      <td>0.673</td>
+    </tr>
+    <tr>
+      <td>ev sahibi tipi</td>
+      <td>2–9 ilan</td>
+      <td>2046</td>
+      <td>0.642 ± 0.013</td>
+      <td>log_min_gece (0.039 ± 0.007)</td>
+      <td>kapasite (0.034 ± 0.004)</td>
+      <td>yatak_odasi (0.025 ± 0.007)</td>
+      <td>0.0015</td>
+      <td>10</td>
+      <td>0.939</td>
+    </tr>
+    <tr>
+      <td>ev sahibi tipi</td>
+      <td>10+ ilan</td>
+      <td>1820</td>
+      <td>0.653 ± 0.036</td>
+      <td>kapasite (0.052 ± 0.018)</td>
+      <td>yatak_odasi (0.041 ± 0.011)</td>
+      <td>log_min_gece (0.033 ± 0.011)</td>
+      <td>-0.0009</td>
+      <td>10</td>
+      <td>0.721</td>
+    </tr>
+    <tr>
+      <td>ev sahipliği</td>
+      <td>&lt; 1 yıl</td>
+      <td>505</td>
+      <td>0.613 ± 0.034</td>
+      <td>kapasite (0.037 ± 0.013)</td>
+      <td>yatak_odasi (0.025 ± 0.010)</td>
+      <td>oda_tipi (0.018 ± 0.013)</td>
+      <td>-0.0003</td>
+      <td>10</td>
+      <td>0.285</td>
+    </tr>
+    <tr>
+      <td>ev sahipliği</td>
+      <td>1–5 yıl</td>
+      <td>2636</td>
+      <td>0.667 ± 0.020</td>
+      <td>log_min_gece (0.043 ± 0.007)</td>
+      <td>kapasite (0.032 ± 0.008)</td>
+      <td>yatak_odasi (0.030 ± 0.008)</td>
+      <td>0.0013</td>
+      <td>10</td>
+      <td>0.927</td>
+    </tr>
+    <tr>
+      <td>ev sahipliği</td>
+      <td>5+ yıl</td>
+      <td>1769</td>
+      <td>0.654 ± 0.013</td>
+      <td>log_min_gece (0.043 ± 0.011)</td>
+      <td>kapasite (0.029 ± 0.009)</td>
+      <td>yatak_odasi (0.026 ± 0.007)</td>
+      <td>-0.0001</td>
+      <td>10</td>
+      <td>0.976</td>
+    </tr>
+    <tr>
+      <td>en az konaklama</td>
+      <td>&lt; 100 gece</td>
+      <td>3347</td>
+      <td>0.645 ± 0.018</td>
+      <td>kapasite (0.066 ± 0.009)</td>
+      <td>yatak_odasi (0.040 ± 0.008)</td>
+      <td>olanak_sayisi (0.022 ± 0.004)</td>
+      <td>0.0011</td>
+      <td>10</td>
+      <td>0.212</td>
+    </tr>
+    <tr>
+      <td>en az konaklama</td>
+      <td>≥ 100 gece</td>
+      <td>1563</td>
+      <td>0.465 ± 0.020</td>
+      <td>kapasite (0.044 ± 0.010)</td>
+      <td>oda_tipi (0.044 ± 0.004)</td>
+      <td>yatak_odasi (0.029 ± 0.008)</td>
+      <td>-0.001</td>
+      <td>10</td>
+      <td>-0.055</td>
+    </tr>
+  </tbody>
+</table></div><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>boyut · öznitelik</th>
+      <th>yaka</th>
+      <th>oda tipi</th>
+      <th>kapasite</th>
+      <th>süper ev sahibi</th>
+      <th>ev sahibi tipi</th>
+      <th>ev sahipliği</th>
+      <th>en az konaklama</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>log_min_gece</td>
+      <td>0.013 ± 0.005</td>
+      <td>0.017 ± 0.010</td>
+      <td>0.029 ± 0.005</td>
+      <td>0.031 ± 0.010</td>
+      <td>0.020 ± 0.014</td>
+      <td>0.040 ± 0.011</td>
+      <td>0.012 ± 0.002</td>
+    </tr>
+    <tr>
+      <td>kapasite</td>
+      <td>0.013 ± 0.006</td>
+      <td>0.008 ± 0.005</td>
+      <td>0.009 ± 0.004</td>
+      <td>0.029 ± 0.016</td>
+      <td>0.034 ± 0.021</td>
+      <td>0.019 ± 0.010</td>
+      <td>0.021 ± 0.019</td>
+    </tr>
+    <tr>
+      <td>yatak_odasi</td>
+      <td>0.011 ± 0.005</td>
+      <td>0.031 ± 0.013</td>
+      <td>0.034 ± 0.007</td>
+      <td>0.019 ± 0.007</td>
+      <td>0.027 ± 0.011</td>
+      <td>0.016 ± 0.005</td>
+      <td>0.011 ± 0.007</td>
+    </tr>
+    <tr>
+      <td>lisans_durumu</td>
+      <td>0.018 ± 0.005</td>
+      <td>0.033 ± 0.014</td>
+      <td>0.028 ± 0.015</td>
+      <td>0.013 ± 0.008</td>
+      <td>0.020 ± 0.011</td>
+      <td>0.020 ± 0.003</td>
+      <td>0.007 ± 0.002</td>
+    </tr>
+    <tr>
+      <td>boylam</td>
+      <td>0.008 ± 0.003</td>
+      <td>0.012 ± 0.010</td>
+      <td>0.014 ± 0.003</td>
+      <td>0.016 ± 0.013</td>
+      <td>0.019 ± 0.001</td>
+      <td>0.011 ± 0.002</td>
+      <td>0.019 ± 0.008</td>
+    </tr>
+    <tr>
+      <td>oda_tipi</td>
+      <td>0.005 ± 0.004</td>
+      <td>0.000 ± 0.000</td>
+      <td>0.025 ± 0.008</td>
+      <td>0.011 ± 0.008</td>
+      <td>0.011 ± 0.006</td>
+      <td>0.013 ± 0.010</td>
+      <td>0.029 ± 0.008</td>
+    </tr>
+    <tr>
+      <td>olanak_sayisi</td>
+      <td>0.003 ± 0.003</td>
+      <td>0.012 ± 0.008</td>
+      <td>0.011 ± 0.006</td>
+      <td>0.027 ± 0.021</td>
+      <td>0.017 ± 0.012</td>
+      <td>0.019 ± 0.004</td>
+      <td>0.016 ± 0.006</td>
+    </tr>
+    <tr>
+      <td>aylik_yorum</td>
+      <td>0.007 ± 0.002</td>
+      <td>0.011 ± 0.004</td>
+      <td>0.011 ± 0.006</td>
+      <td>0.009 ± 0.005</td>
+      <td>0.011 ± 0.005</td>
+      <td>0.012 ± 0.010</td>
+      <td>0.011 ± 0.003</td>
+    </tr>
+  </tbody>
+</table></div><pre>Eşdeğerlik kontrolü (kat 1, 26 sütun): Spearman = 0.960 · en büyük mutlak fark = 0.0032 (karıştırmalar rastgele olduğu için birebir aynı olmaz; fark karıştırma std&#x27;si düzeyinde olmalı)</pre><pre>17 grup × 5 kat × 12 sütun × 5 karıştırma · 346 sn</pre></details>
+<div class="box yorum"><h3>Yorum <small>Alicem · defterden</small></h3><p><b>Ana öznitelikler çoğu grupta aynı, ama her grupta değil.</b> En az konaklama 17 grubun 11'inde birinci. Sıralamanın genel sıralamayla uyumu, bir özniteliği sabitlemeyen büyük ve karışık gruplarda yüksek: Avrupa 0,988, süper ev sahibi olmayanlar 0,976, 5+ yıllık ev sahipleri 0,976. Grubun tanımı ana özniteliklerden birini neredeyse sabitliyorsa uyum düşüyor: &lt; 100 gece 0,21, ≥ 100 gece −0,06, 1–2 kişi 0,32, &lt; 1 yıl 0,29, süper ev sahibi 0,48.</p>
+<p><b>Bu bir çelişki değil, önemin tanımı.</b> Permütasyon önemi, özniteliğin grubun <b>içinde</b> ne kadar ayrım yaptığını ölçer. ≥ 100 gecelik ilanlarda en az konaklamanın önemi 0,000, 1–2 kişilik ilanlarda kapasitenin önemi 0,004, çünkü bu gruplarda o öznitelik zaten neredeyse sabit. Bu, modelin o özniteliği "kullanmadığı" anlamına gelmez; özniteliğin işi grubu diğerlerinden ayırmakta.</p>
+<p><b>Bölüm 3'ün bulgularını açıklayan iki örnek.</b></p>
+<ul><li><b>≥ 100 gecelik ilanlar:</b> Model bu grupta yalnız kapasiteye (0,044) ve oda tipine (0,044) dayanıyor. Grubun makro F1'i bütün grupların en düşüğü (0,465). Bölüm 3'te pahalı ilanların bu grupta çoğunlukla kaçırıldığı görülmüştü (TPR 0,28). Konaklama süresi bu grubu "ucuz"a iterken grubun içindeki ayrımı yapacak güçlü bir öznitelik kalmıyor.</li><li><b>Süper ev sahipleri:</b> En az konaklamanın önemi 0,019, süper olmayanlarda 0,051, çünkü süper ev sahiplerinin ilanlarının yalnız %2,8'i 100+ gecelik (E2.1 d). Model bu grupta kararı kapasite (0,049), yatak odası (0,046) ve olanak sayısı (0,036) üzerinden veriyor; yani büyüklüğe ve donanıma daha çok yaslanıyor. Bölüm 3'te modelin süper ev sahiplerinin ilanlarını yukarı ittiği görülmüştü (TPR 0,827, FPR 0,258); bu tablo o yönün nereden geldiğine işaret ediyor.</li></ul>
+<p>Diğer gruplarda: özel odalarda lisans durumu birinci (0,056), 5+ kişilik evlerde ikinci (0,062). Tek ilanlı ev sahiplerinde bütün önemler küçük (en büyüğü 0,028) ve grubun makro F1'i 0,596: model bu ilanlarda dayanacak belirgin bir sinyal bulamıyor.</p>
+<p><b>Neyi söyleyemeyiz:</b> Önem değerleri gruplar arasında doğrudan büyüklük olarak karşılaştırılmamalı. Her grubun başarımı ve özniteliğin grup içindeki çeşitliliği farklı; değer "bu grupta bu öznitelik ne kadar ayrım yapıyor" demek. Küçük gruplarda (&lt; 1 yıl: katta 505 ilan; Anadolu: 886; süper ev sahibi: 1.147) std büyüyor, örneğin süper ev sahiplerinde kapasite 0,049 ± 0,025. Yalnız ilk 10 öznitelik ve iki kontrol sütunu karıştırıldı; diğer 14 öznitelik bütün veride zaten gürültü düzeyine yakındı. Otel ve ortak oda (katta 53 ve 30 ilan) dışarıda bırakıldı. Hızlı hesap scikit-learn'ün sonucuyla aynı protokolü izliyor; kat 1'deki kontrolde iki sıralamanın uyumu 0,960, en büyük fark 0,0032 (karıştırma std'si düzeyinde).</p></div>
+<figure class="gr"><img src="grafik/ek2_04.png" width="1090" height="410" loading="lazy" alt="E2.1 Analiz grafiği"><figcaption>Grafik: her çubuk tek bir özniteliğin (ya da ilk altının birlikte) o grubu ev sahibine göre ayrılmış testte ne kadar ayırt edebildiği; boş girdi (eksik) değerler eksik olarak işlenir.</figcaption></figure>
+<details class="tb"><summary>Tablolar ve çıktılar (3)</summary><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>grup (olumlu sınıf) · girdi</th>
+      <th>ev sahibi tipi = 10+ ilan</th>
+      <th>ev sahipliği &lt; 1 yıl</th>
+      <th>süper ev sahibi = evet</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>log_min_gece</td>
+      <td>0.663 ± 0.008</td>
+      <td>0.734 ± 0.018</td>
+      <td>0.748 ± 0.021</td>
+    </tr>
+    <tr>
+      <td>kapasite</td>
+      <td>0.560 ± 0.027</td>
+      <td>0.542 ± 0.015</td>
+      <td>0.592 ± 0.015</td>
+    </tr>
+    <tr>
+      <td>yatak_odasi</td>
+      <td>0.517 ± 0.011</td>
+      <td>0.537 ± 0.026</td>
+      <td>0.555 ± 0.011</td>
+    </tr>
+    <tr>
+      <td>lisans_durumu</td>
+      <td>0.671 ± 0.015</td>
+      <td>0.701 ± 0.015</td>
+      <td>0.702 ± 0.017</td>
+    </tr>
+    <tr>
+      <td>boylam</td>
+      <td>0.617 ± 0.025</td>
+      <td>0.545 ± 0.018</td>
+      <td>0.583 ± 0.022</td>
+    </tr>
+    <tr>
+      <td>oda_tipi</td>
+      <td>0.575 ± 0.026</td>
+      <td>0.568 ± 0.047</td>
+      <td>0.615 ± 0.018</td>
+    </tr>
+    <tr>
+      <td>en önemli 6, birlikte</td>
+      <td>0.747 ± 0.020</td>
+      <td>0.739 ± 0.021</td>
+      <td>0.776 ± 0.019</td>
+    </tr>
+    <tr>
+      <td>üst sınır: grubun kaynağı dışındaki 23 öznitelik</td>
+      <td>0.789 ± 0.018</td>
+      <td>0.861 ± 0.039</td>
+      <td>0.836 ± 0.063</td>
+    </tr>
+  </tbody>
+</table></div><pre>24 kurulum × 5 kat · 25 sn</pre><pre>Grupta 100+ gecelik ilan oranı: {&#x27;süper ev sahibi = evet&#x27;: &#x27;grupta 0.028 · diğerlerinde 0.407&#x27;, &#x27;ev sahibi tipi = 10+ ilan&#x27;: &#x27;grupta 0.092 · diğerlerinde 0.452&#x27;, &#x27;ev sahipliği &lt; 1 yıl&#x27;: &#x27;grupta 0.020 · diğerlerinde 0.352&#x27;}
+Taban oranları: {&#x27;süper ev sahibi = evet&#x27;: 0.234, &#x27;ev sahibi tipi = 10+ ilan&#x27;: 0.371, &#x27;ev sahipliği &lt; 1 yıl&#x27;: 0.103}
+Kaynak girdilerin modeldeki permütasyon önemi (E2.1 a, 5 kat ort. ± std · sıra / 26):
+  superhost            (süper ev sahibi = evet): +0.0007 ± 0.0025 · sıra 22
+  log_ev_sahibi_ilan   (ev sahibi tipi = 10+ ilan): +0.0068 ± 0.0036 · sıra 12
+  ev_sahipligi_yil     (ev sahipliği &lt; 1 yıl): +0.0036 ± 0.0020 · sıra 18</pre></details>
+<div class="box yorum"><h3>Yorum <small>Alicem · defterden</small></h3><p><b>En önemli iki öznitelik ev sahibinin profilini kısmen taşıyor.</b> Ev sahibine göre ayrılmış testte en az konaklama tek başına süper ev sahiplerini 0,748 ± 0,021 AUC ile, yeni (&lt; 1 yıl) ev sahiplerini 0,734 ± 0,018 ile ayırt ediyor. Lisans durumu ikisinde de yaklaşık 0,70. Çok ilanlı (10+) işletmecileri en iyi lisans durumu (0,671) ve en az konaklama (0,663) ayırıyor. Altısı birlikte 0,74–0,78; modelin bütün diğer girdileriyle üst sınır 0,79–0,86. Büyüklük öznitelikleri ise zayıf vekil: kapasite 0,54–0,59, yatak odası 0,52–0,56. Sinyalin kaynağı basit: süper ev sahiplerinin ilanlarının %2,8'i 100+ gecelik, diğerlerinin %40,7'si; yeni ev sahiplerinde %2,0, diğerlerinde %35,2; 10+ ilanlı işletmecilerde %9,2, diğerlerinde %45,2. 100+ gecelik ilanlar ağırlıkla az ilanlı, süper olmayan ve en az bir yıldır platformda olan ev sahiplerinden geliyor.</p>
+<p><b>Ne anlama geliyor?</b> Süper ev sahibi bilgisinin modeldeki kendi önemi neredeyse sıfır (0,0007 ± 0,0025, 26 sütun arasında 22.). Ama model bu bilgiye ihtiyaç duymuyor: en önemli özniteliği olan konaklama süresi ve dördüncüsü olan lisans durumu ev sahibinin profilini orta düzeyde taşıyor. Mehrabi vd.'nin "farkında olmayarak adillik" tanımı korunan özelliğin karar sürecinde açıkça kullanılmamasını ister. Bu tanım burada yetersiz kalıyor: süper ev sahibi bilgisini modelden çıkarmak, Bölüm 3'te bulunan fırsat eşitliği farkını (0,263 ± 0,042) ortadan kaldırmazdı, çünkü aynı bilgi konaklama süresinden ve lisanstan büyük ölçüde geri gelir. Bu, Bölüm 3.2'nin bulgusuyla da örtüşüyor: farkın yaklaşık yarısı ilan karmasından (oda tipi × kapasite × konaklama süresi) geliyordu. Konaklama süresi fiyat teklifinin meşru ve ölçümsel bir belirleyicisi olduğu için modelden çıkarılması doğru olmaz. Doğru olan, model kartında bu bağı açıkça yazmak ve modeli ev sahibi gruplarında ayrıca değerlendirmek.</p>
+<p><b>Neyi söyleyemeyiz:</b> Bu üç boyut yasal anlamda korunan özellik değil; süper ev sahibi statüsü kısmen ev sahibinin kendi performansıyla kazanılıyor. Veride gerçek korunan özellikler (cinsiyet, yaş, köken) yok. Konum öznitelikleri (ilçe, enlem, boylam) bir mahallenin sosyoekonomik ya da etnik yapısı için vekil olabilir; bunu sınayacak veri olmadığından bir şey söyleyemiyoruz. 0,70–0,75 AUC "orta" düzey bir vekildir, kişiyi tanımlamaz. İlişki bir mekanizma kanıtı değil: modelin bu yolu gerçekten kullandığını değil, kullanabileceğini gösteriyor.</p></div>
+</article>
+</div></section>
 
 <style>
 nav.steps a.dur{margin-left:auto;border:1.5px solid var(--t2)}nav.steps a.dur[aria-current=page]{background:var(--t2);color:#fff;border-color:var(--t2)}
@@ -2696,27 +3832,27 @@ ul.kural{list-style:none;padding:0;margin:0;display:grid;gap:8px}ul.kural li{dis
 <section class="band" id="durum"><div class="wrap">
  <h2>Teslim durumu · Proje 2</h2>
  <p class="st" style="margin:-4px 0 14px">Depodaki defterlere bakılarak yönergenin zorunlu parçaları (3.2–3.3) kontrol edildi. Sorumlular ekipte kabul edilen görev dağılımına göre.</p>
- <div class="box"><div class="figs"><div class="f1 k"><small>Tamamlanan parça</small><b>2 / 10</b><i>ortak defterde</i></div><div class="f1"><small>Ortak defter baştan sona</small><b>çalışmadı</b><i>Tümünü çalıştır kuralı</i></div><div class="f1"><small>Son yükleme (proje2)</small><b style="font-size:18px">19.12.2026 19:09</b><i>Barış Aykent · 32a2d50</i></div></div>
+ <div class="box"><div class="figs"><div class="f1 k"><small>Tamamlanan parça</small><b>4 / 10</b><i>ortak defterde</i></div><div class="f1"><small>Ortak defter baştan sona</small><b>çalışmadı</b><i>Tümünü çalıştır kuralı</i></div><div class="f1"><small>Son yükleme (proje2)</small><b style="font-size:18px">22.12.2026 21:44</b><i>barisaykent-spec · 3e043fc</i></div></div>
 <h3 style="margin-top:18px">Bölümler</h3><div class="scroll"><table class="durum"><thead><tr><th>Parça</th><th>Sorumlu</th><th>Durum</th><th>Kendi defteri</th><th>Ortak defter</th><th>Okuma</th><th>Varsayım</th><th>Katkı</th><th>YZ</th><th>Kaynak</th></tr></thead><tbody>
 <tr><td><b>Bölüm 1 · Kümeleme</b></td><td>Barış</td><td><span class="rz ok">Ortak defterde</span></td><td>Bolum1_Baris<br><small>4/4 yorum · varsayım · 13.12.2026 07:33</small></td><td>4/4 yorum · 5/5 kod</td><td><span class="rz ok">var</span></td><td><span class="rz ok">var</span></td><td><span class="rz ok">var</span></td><td><span class="rz ok">var</span></td><td><span class="rz yok">eksik</span></td></tr>
 <tr><td><b>Bölüm 2 · Aykırı gözlem</b></td><td>Kübra</td><td><span class="rz yarim">Kendi defterinde hazır, ortak deftere taşınmadı</span></td><td>Bolum2_Kubra<br><small>3/3 yorum · varsayım · 13.12.2026 22:25</small></td><td>0/3 yorum · 0/3 kod</td><td><span class="rz yok">eksik</span></td><td><span class="rz yok">eksik</span></td><td><span class="rz ok">var</span></td><td><span class="rz yok">eksik</span></td><td><span class="rz yok">eksik</span></td></tr>
 <tr><td><b>Bölüm 3 · Alt grup ve adillik</b></td><td>Elif</td><td><span class="rz ok">Ortak defterde</span></td><td>Bolum3_Elif<br><small>5/5 yorum · varsayım · 18.12.2026 12:44</small></td><td>5/5 yorum · 5/5 kod</td><td><span class="rz ok">var</span></td><td><span class="rz ok">var</span></td><td><span class="rz ok">var</span></td><td><span class="rz ok">var</span></td><td><span class="rz ok">var</span></td></tr>
 <tr><td><b>Ek paket 1 · Kümeler ve sınıflandırma</b></td><td>Nurseda</td><td><span class="rz yarim">Kendi defterinde hazır, ortak deftere taşınmadı</span></td><td>EkPaket1_Nurseda (1)<br><small>3/3 yorum · varsayım · 19.12.2026 16:04 · dosya adında “(1)”</small></td><td>0/3 yorum · 0/3 kod</td><td><span class="rz na">–</span></td><td><span class="rz yok">eksik</span></td><td><span class="rz ok">var</span></td><td><span class="rz yok">eksik</span></td><td><span class="rz na">–</span></td></tr>
-<tr><td><b>Ek paket 2 · Popüler konular</b></td><td>Alicem</td><td><span class="rz yok">Başlanmadı / yüklenmedi</span></td><td><small>yok</small></td><td>0/2 yorum · 0/2 kod</td><td><span class="rz na">–</span></td><td><span class="rz yok">eksik</span></td><td><span class="rz ok">var</span></td><td><span class="rz yok">eksik</span></td><td><span class="rz na">–</span></td></tr>
+<tr><td><b>Ek paket 2 · Popüler konular</b></td><td>Alicem</td><td><span class="rz ok">Ortak defterde</span></td><td>EkPaket2_Alicem<br><small>5/5 yorum · varsayım · 22.12.2026 21:44</small></td><td>5/5 yorum · 5/5 kod</td><td><span class="rz na">–</span></td><td><span class="rz ok">var</span></td><td><span class="rz ok">var</span></td><td><span class="rz ok">var</span></td><td><span class="rz na">–</span></td></tr>
 </tbody></table></div><h3 style="margin-top:18px">Ortak parçalar</h3><div class="scroll"><table class="durum"><thead><tr><th>Parça</th><th>Sorumlu</th><th>Durum</th></tr></thead><tbody>
 <tr><td><b>Grup bilgisi</b></td><td>Barış (birleştirme)</td><td><span class="rz yok">boş</span></td></tr>
 <tr><td><b>Proje 1&#x27;den devralınanlar ve düzeltmeler (%10)</b></td><td>Kübra</td><td><span class="rz yok">boş</span></td></tr>
 <tr><td><b>Sonuç ve sınırlılıklar</b></td><td>Barış (birleştirme)</td><td><span class="rz yok">boş</span></td></tr>
-<tr><td><b>Model kartı</b></td><td>Alicem</td><td><span class="rz yok">boş</span></td></tr>
+<tr><td><b>Model kartı</b></td><td>Alicem</td><td><span class="rz ok">dolu</span></td></tr>
 <tr><td><b>Tez ve araştırma yönleri (%5)</b></td><td>Elif</td><td><span class="rz yok">boş</span></td></tr>
 </tbody></table></div><h3 style="margin-top:18px">Teslim kuralları (yönerge 3.2–3.3)</h3><ul class="kural">
 <li><span class="rz yok">eksik</span> Bazı kod hücreleri çalıştırılmamış ya da sırasız. Birleştirmeden sonra ortak defter Colab&#x27;da baştan sona bir kez çalıştırılmalı.</li>
 <li><span class="rz ok">tamam</span> Katkı beyanında beş üyenin satırı var</li>
-<li><span class="rz yok">eksik</span> Eksik: Kübra, Nurseda, Alicem. Kullanmayan “Kullanılmadı” yazmalı; beyan edilmemiş kullanım dürüstlük ihlali sayılıyor.</li>
+<li><span class="rz yok">eksik</span> Eksik: Kübra, Nurseda. Kullanmayan “Kullanılmadı” yazmalı; beyan edilmemiş kullanım dürüstlük ihlali sayılıyor.</li>
 <li><span class="rz yok">eksik</span> Eksik: Bölüm 2.</li>
 <li><span class="rz yok">eksik</span> Eksik makale: Bölüm 1, Bölüm 2.</li>
 <li><span class="rz yok">eksik</span> proje2/veri/ içinde CSV var. Taslak depoda sorun değil; resmi depoya (Uskudar-Universitesi) veri dosyaları konmamalı, yalnız indirme adımı kalmalı.</li>
-</ul><p class="st" style="margin-top:12px">Anlık görüntü: 19.12.2026 19:15 · efulii/datamining, proje2/ · Sayfa GitHub'a kendi bağlanamıyor (tarayıcı güvenliği); durum <code>proje2/atolye/durum.py</code> ile depodan okunup sayfaya yazılıyor. Güncellemek için Claude'a “durumu güncelle” demen yeterli.</p></div>
+</ul><p class="st" style="margin-top:12px">Anlık görüntü: 22.12.2026 21:48 · efulii/datamining, proje2/ · Sayfa GitHub'a kendi bağlanamıyor (tarayıcı güvenliği); durum <code>proje2/atolye/durum.py</code> ile depodan okunup sayfaya yazılıyor. Güncellemek için Claude'a “durumu güncelle” demen yeterli.</p></div>
 </div></section>
 </main>
 <footer class="band"><div class="wrap st">BIL545 Grup04 · Proje 2. Her bölüm sahibinin defterinden (ortak defterde tamamlandıysa oradan) üretilir; yorumlar değiştirilmeden aktarılır. Bölüm 1'deki hesaplar scikit-learn'ün k-ortalamalar (k-means++), Hopkins ve Ben-Hur adımlarını izleyen tarayıcı koduyla yapılır. Projedeki ayarda 1.4 defterin küme etiketlerini birebir kullanır; başka ayarlarda kümeler tarayıcıda kurulur.</div></footer>
