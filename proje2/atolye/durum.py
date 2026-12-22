@@ -79,7 +79,7 @@ ORTAK = [  # (parça, sorumlu, dolu mu)
 ]
 kodlar = [c for c in C if c.cell_type == "code" and c.source.strip() not in ("# Kodunuz", "")]
 sirali = [c.execution_count for c in kodlar]
-tumu = all(c.outputs for c in kodlar) and not any(any(o.output_type == "error" for o in c.outputs) for c in kodlar)
+tumu = all(c.get("execution_count") is not None for c in kodlar) and not any(any(o.output_type == "error" for o in c.outputs) for c in kodlar)
 ardisik = all(isinstance(x, int) for x in sirali) and sirali == sorted(sirali)
 veri_depoda = any((P2 / "veri").glob("*.csv"))
 
