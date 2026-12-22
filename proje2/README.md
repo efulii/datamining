@@ -2,23 +2,22 @@
 
 Teslim ve sunum: **14. hafta** (teslim sunumdan bir gün önce; geç teslimde günlük %5 kesinti, 3 günden sonra kabul yok). Ortak defter: [`BIL545_Proje2.ipynb`](BIL545_Proje2.ipynb) · [Colab'da aç](https://colab.research.google.com/github/efulii/datamining/blob/main/proje2/BIL545_Proje2.ipynb)
 
-## Durum (19.12.2026)
+## Durum (22.12.2026)
 
-Güncel kontrol: [Proje 2 sayfası → Teslim durumu](https://claude.ai/artifact/4qdqCEroPyxHrkpgCbJfkP#durum) (depodan `atolye/durum.py` ile okunur).
+Güncel kontrol: [Proje 2 sayfası → Teslim durumu](https://claude.ai/artifact/4qdqCEroPyxHrkpgCbJfkP#durum) (depodan `atolye/durum.py` ile okunur). Bütün bölümler ortak defterde; ortak defter Colab'da **Tümünü çalıştır** ile baştan sona hatasız çalışıyor.
 
-| Parça | Sorumlu | Defter | Durum |
-|---|---|---|---|
-| Bölüm 1 · Kümeleme | Barış | [`BIL545_Proje2_Bolum1_Baris.ipynb`](BIL545_Proje2_Bolum1_Baris.ipynb) | Ortak deftere taşındı |
-| Bölüm 2 · Aykırı gözlem | Kübra | [`BIL545_Proje2_Bolum2_Kubra.ipynb`](BIL545_Proje2_Bolum2_Kubra.ipynb) | Kendi defterinde hazır (13.12), ortak deftere taşınacak |
-| Bölüm 3 · Alt grup analizi ve adillik | Elif | [`BIL545_Proje2_Bolum3_Elif.ipynb`](BIL545_Proje2_Bolum3_Elif.ipynb) | Ortak deftere taşındı (18.12) |
-| Ek paket 1 · Kümeler ve sınıflandırma | Nurseda | [`BIL545_Proje2_EkPaket1_Nurseda (1).ipynb`](<BIL545_Proje2_EkPaket1_Nurseda (1).ipynb>) | Kendi defterinde hazır (19.12), ortak deftere taşınacak |
-| Ek paket 2 · Popüler konular | Alicem | – | Başlanmadı |
-| Proje 1'den devralınanlar ve düzeltmeler | Kübra | ortak defter | Boş |
-| Tez ve araştırma yönleri | Elif | ortak defter | Boş |
-| Model kartı | Alicem | ortak defter | Boş |
-| Grup bilgisi, Sonuç ve sınırlılıklar, birleştirme | Barış | ortak defter | Boş |
-
-Teslimden önce: katkı ve yapay zekâ beyanında herkesin satırı, Kaynaklar'da her bölümün makalesi (Ben-Hur 2002, Liu 2008, Mehrabi 2021) ve ortak defterin Colab'da **Tümünü çalıştır** ile baştan sona hatasız çalışması.
+| Parça | Sorumlu | Durum |
+|---|---|---|
+| Bölüm 1 · Kümeleme | Barış | Ortak defterde |
+| Bölüm 2 · Aykırı gözlem | Kübra | Ortak defterde |
+| Bölüm 3 · Alt grup analizi ve adillik | Elif | Ortak defterde |
+| Ek paket 1 · Kümeler ve sınıflandırma | Nurseda | Ortak defterde |
+| Ek paket 2 · Popüler konular | Alicem | Ortak defterde |
+| Model kartı | Alicem | Tamam |
+| Grup bilgisi, Sonuç ve sınırlılıklar | Barış | Tamam |
+| Proje 1'den devralınanlar ve düzeltmeler | Kübra | Taslak, onay bekliyor |
+| Tez ve araştırma yönleri | Elif | Taslak, onay bekliyor |
+| Yapay zekâ beyanı | Kübra, Nurseda | Taslak, onay bekliyor |
 
 ## Ara bulgular
 
@@ -28,7 +27,7 @@ Teslimden önce: katkı ve yapay zekâ beyanında herkesin satırı, Kaynaklar'd
 | **2 · Aykırı gözlem** | Isolation Forest kendi içinde kararlı (Spearman 0,990), ama LOF ile uyumu düşük (0,357) ve en aykırı 20 ilanda ortak yok: IF büyük evleri, LOF sıradan küçük evleri, fiyat kuralı fiyatın iki ucunu seçiyor. İncelenen 20 ilandan 12'si veri hatası (5 fiyat, 7 yapı), 3'ü gerçek ama olağandışı. Aykırıları çıkarmak ya da işaretlemek modeli anlamlı biçimde değiştirmiyor (bütün farklar ±0,004 içinde). |
 | **3 · Alt grup ve adillik** | Hata oranı gruplar arasında benzer, ama yönü tersine dönüyor (100+ gecelik tekliflerde düşük, 5+ kişilik evlerde yüksek tahmin). En büyük adillik farkı süper ev sahibinde: fırsat eşitliği farkı 0,263 ± 0,042. Model grupların taban oranını biliyor; fark argmax karar kuralında büyüyor. Gruba göre eşikle fark 0,043'e iniyor, bedeli makro F1'de −0,011. |
 | **Ek paket 1 · Kümeler ve sınıflandırma** | Model en zayıf küçük evlerde: hata oranı en yüksek K2'de (0,377; kümenin en sık dilimini tahmin eden baseline 0,594), makro F1 en düşük K1'de (0,527). K4'te model, her ilana "pahalı" demekten yalnız biraz iyi (hata 0,164'e karşı 0,187). Küme etiketini hattın içinde (sızıntısız) öznitelik yapmak başarımı değiştirmiyor (−0,0004 ± 0,0050, p = 0,89). Küme başına ayrı model biraz geride kalıyor (−0,0031 ± 0,0052, Holm p = 0,87); kayıp küçük K1 ve K4'te. Sonuç: kümeler modeli iyileştirmiyor, modelin nerede zayıf olduğunu açıklıyor. |
-| **Ek paket 2** | Henüz yok. |
+| **Ek paket 2 · Açıklanabilirlik** | Model fiyat dilimine önce en az konaklama süresine (permütasyon önemi 0,042), sonra kapasite, yatak odası ve lisans durumuna bakıyor; ev sahibine ait girdilerin kendi önemi gürültü düzeyinde. 150 ağaca inmek açıklamayı değiştirmedi (Spearman 0,906). Ama en az konaklama süresi süper ev sahibini 0,748 AUC ile ele veriyor: grup bilgisi modelden çıkarılsa bile vekil üzerinden kullanılabilir. |
 
 ## Proje 1'den gelenler (`veri/`)
 
@@ -62,14 +61,14 @@ Kümeler: K1 Az donanımlı küçük (5.961), K2 Donanımlı küçük (10.617), 
 
 ## Proje 2 sayfası (etkileşimli)
 
-[İstanbul Airbnb · Proje 2](https://claude.ai/artifact/4qdqCEroPyxHrkpgCbJfkP): bütün bölümler aşağı doğru tek sayfada (Bölüm 1 Barış, Bölüm 2 Kübra, Bölüm 3 Elif, Ek paket 1 Nurseda, Ek paket 2 Alicem), her bölümde defterdeki grafikler, tablolar ve sahibinin yorumu; sonda **Teslim durumu**. Bölüm 1 ayrıca etkileşimli bir kümeleme atölyesidir (ayar değiştirerek deneme, sızıntı denemesi).
+[İstanbul Airbnb · Proje 2](https://claude.ai/artifact/4qdqCEroPyxHrkpgCbJfkP): Proje 1'in sonucu (başlangıç noktası) ve bütün bölümler aşağı doğru tek sayfada (Bölüm 1 Barış, Bölüm 2 Kübra, Bölüm 3 Elif, Ek paket 1 Nurseda, Ek paket 2 Alicem), her bölümde defterdeki grafikler, tablolar ve sahibinin yorumu; sonda **Teslim durumu**. Bölüm 1 ayrıca etkileşimli bir kümeleme atölyesidir (ayar değiştirerek deneme, sızıntı denemesi).
 Kaynak: `atolye/`. Bölümler, ortak defterde tamamlanmışsa oradan, değilse sahibinin kendi defterinden alınır (`bolumler.py`); durum `durum.py` ile depodan okunur. Yeniden üretmek için: `python atolye/topla.py` (Bölüm 1 verisi, yalnız Bölüm 1 değişince) ve `python atolye/yap.py`.
 
 ## Görev dağılımı
 
 | Bölüm | Konu | Sorumlu | Ortak defterde ayrıca |
 |---|---|---|---|
-| Bölüm 1 | Kümeleme | Barış | Birleştirme, grup bilgisi, sonuç ve sınırlılıklar |
+| Bölüm 1 | Kümeleme | Barış | Grup bilgisi, sonuç ve sınırlılıklar |
 | Bölüm 2 | Aykırı gözlem | Kübra | Proje 1'den devralınanlar ve düzeltmeler |
 | Bölüm 3 | Alt grup analizi | Elif | Tez ve araştırma yönleri |
 | Ek paket 1 | Kümeler ve sınıflandırma | Nurseda | |

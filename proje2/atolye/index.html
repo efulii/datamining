@@ -44,6 +44,7 @@ nav.steps a[aria-current=page]{background:var(--ink);color:var(--bg)}
   <p>Proje 1'de 24.553 İstanbul ilanının fiyat dilimini (ucuz, orta, pahalı) tahmin eden bir model kurduk. Proje 2'de bu modele ve veriye üç yeni açıdan bakıyoruz: ilanlar doğal gruplara ayrılıyor mu (kümeleme), hangi ilanlar sıra dışı (aykırı gözlem), model bazı gruplara karşı daha mı hatalı (alt grup ve adillik). Sayfa aşağı doğru bölüm bölüm ilerler; her bölümde grafikler, tablolar ve sahibinin yorumu var. Bölüm 1 ayrıca etkileşimlidir: ayarı değiştirip sonucu deneyebilirsin.</p>
   <p class="src">Veri: Inside Airbnb, İstanbul, 25 Eylül 2026 (CC BY 4.0) · Proje 1'in temizlenmiş verisi ve 150 ağaçlı modeli · <span id="nInfo">Veri yükleniyor…</span></p>
   <div class="ekip">
+    <a href="#p1"><b>Başlangıç · Proje 1'in sonucu</b><span>Proje 1 ekibi</span></a>
     <a href="#b1"><b>Bölüm 1 · Kümeleme</b><span>Barış Refik Aykent</span></a>
     <a href="#b2"><b>Bölüm 2 · Aykırı gözlem</b><span>Kübra Girit Kopuz</span></a>
     <a href="#b3"><b>Bölüm 3 · Alt grup ve adillik</b><span>Elif Öztürk</span></a>
@@ -58,7 +59,7 @@ nav.steps a[aria-current=page]{background:var(--ink);color:var(--bg)}
   </div>
 </div></header>
 <nav class="steps" aria-label="Bölümler"><div class="wrap">
-  <a href="#b1">Bölüm 1 · Barış</a><a href="#b2">Bölüm 2 · Kübra</a><a href="#b3">Bölüm 3 · Elif</a><a href="#ek1">Ek 1 · Nurseda</a><a href="#ek2">Ek 2 · Alicem</a><a href="#ortak">Ortak bölümler</a><a href="#durum" class="dur">Teslim durumu</a>
+  <a href="#p1">Proje 1 · Sonuç</a><a href="#b1">Bölüm 1 · Barış</a><a href="#b2">Bölüm 2 · Kübra</a><a href="#b3">Bölüm 3 · Elif</a><a href="#ek1">Ek 1 · Nurseda</a><a href="#ek2">Ek 2 · Alicem</a><a href="#ortak">Ortak bölümler</a><a href="#durum" class="dur">Teslim durumu</a>
 </div></nav>
 <style>
 .kim{font:600 14px Overpass,sans-serif;color:var(--t2);margin:0 0 4px}
@@ -143,6 +144,71 @@ ul.vd{margin:0;padding-left:20px}ul.vd li{margin:8px 0;max-width:90ch}
 @media(max-width:600px){table{font-size:13px}th,td{padding:5px 4px}}
 </style>
 <main>
+
+<section class="band bolum p1" id="p1"><div class="wrap">
+<style>
+.p1{background:light-dark(#f2f7f8,#0f222b)}
+.p1 .two{align-items:start}
+.p1 .fig{height:clamp(260px,32vw,340px)}
+.p1 select{font:16px Overpass,sans-serif;min-height:40px;padding:4px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.p1 .kaynak{font-size:13px;color:var(--mut);margin:0}
+.p1 table.cm td{text-align:center;font-weight:600}.p1 table.cm th{text-align:center}
+.p1 .hb{display:grid;grid-template-columns:minmax(7em,14em) minmax(0,1fr) 4.2em;gap:8px;align-items:center;font-size:14px;margin:3px 0}
+.p1 .hb div{height:16px;border-radius:3px;background:var(--t0)}.p1 .hb b{font-variant-numeric:tabular-nums;text-align:right}
+</style>
+<div class="bbas"><p class="kim">Başlangıç noktası · Proje 1'in sonucu</p><h2>Proje 1 bize ne bıraktı?</h2>
+<p style="max-width:80ch;margin:0 0 8px">Proje 2'nin bütün bölümleri Proje 1'de kurulan modelin ve verinin üzerinde çalışıyor. Bu sayfa o başlangıç noktasını özetliyor: hangi veriyle, hangi soruyla, hangi modele vardık ve model nerede güçlü, nerede zayıf. Grafikler Proje 1'in verisinden ve kat dışı tahminlerinden tarayıcıda çiziliyor; ayarları değiştirip bakabilirsin. Her adımın altında o işi Proje 1'de kimin yaptığı yazıyor.</p>
+<div class="links"><a href="https://github.com/efulii/datamining/blob/main/proje1/BIL545_Proje1_Birlesik.ipynb" target="_blank" rel="noopener">Proje 1 birleşik defter ↗</a><a href="https://claude.ai/artifact/DfzxDyiwa55GhmZoGQKZnn" target="_blank" rel="noopener">Proje 1 sayfası ↗</a></div></div>
+<nav class="alt" aria-label="Proje 1 adımları"><a href="#p1-1">Veri ve hedef</a><a href="#p1-2">Hangi model?</a><a href="#p1-3">Dürüst değerlendirme</a><a href="#p1-4">Model neye bakıyor?</a><a href="#p1-5">Nerede yanılıyor?</a><a href="#p1-6">Proje 2'ye devredilen</a></nav>
+
+<article class="adim" id="p1-1"><h3 class="ab">1 · Veri ve hedef</h3>
+ <div class="box"><div class="figs" id="q1_figs"></div></div>
+ <div class="box"><div class="inl" style="margin-bottom:8px"><span class="lbl" style="margin:0">Hangi ilanlar?</span><div class="seg" data-g="q1" style="flex:1;min-width:280px"><button data-v="hepsi" aria-pressed="true">Bütün</button><button data-v="ev">Tüm ev</button><button data-v="oda">Özel oda</button><button data-v="kisa">&lt; 100 gece</button><button data-v="uzun">100+ gece</button></div></div>
+  <div class="fig"><svg id="q1_svg" role="img" aria-label="Gecelik fiyatın log ölçekli dağılımı ve dilim sınırları"></svg></div>
+  <div class="leg" style="margin-top:6px"><span><i class="sw" style="background:#1f7a99"></i>ucuz &lt; 2.750 TL</span><span><i class="sw" style="background:#c9822e"></i>orta</span><span><i class="sw" style="background:#d6127e"></i>pahalı ≥ 5.100 TL</span></div></div>
+ <p class="read" id="q1_read"></p>
+ <p class="kaynak">Proje 1 · Bölüm 1 (veri, ön işleme ve sızıntı) · Kübra Girit Kopuz</p>
+</article>
+
+<article class="adim" id="p1-2"><h3 class="ab">2 · Hangi model?</h3>
+ <div class="box"><label class="chk" style="margin-bottom:8px"><input type="checkbox" id="q2_egt"> Eğitim verisindeki skoru da göster (ezber ne kadar?)</label>
+  <div class="fig" style="height:330px"><svg id="q2_svg" role="img" aria-label="Sekiz modelin 25 bölmedeki makro F1 skoru"></svg></div></div>
+ <p class="read" id="q2_read"></p>
+ <p class="kaynak">Proje 1 · Bölüm 2 (sınıflandırma ve dürüst model değerlendirme) · Barış Refik Aykent</p>
+</article>
+
+<article class="adim" id="p1-3"><h3 class="ab">3 · Dürüst değerlendirme: skor neden şişer?</h3>
+ <div class="two"><div class="box"><h3>Bölme biçimi (sızıntı deneyi)</h3><div id="q3_siz"></div><p class="st" style="margin-top:8px">Aynı ev sahibinin birbirine çok benzeyen ilanları hem eğitime hem teste düşerse model ezberler. Ev sahibine göre bölünce skor gerçeğe iner.</p><p class="kaynak">Proje 1 · Bölüm 1 · Kübra Girit Kopuz</p></div>
+ <div class="box"><h3>Rapor edilen ve gerçekçi skor</h3><div id="q3_yan"></div><p class="st" style="margin-top:8px">Ayarı ve raporu aynı yanlış düzende yapmak, ya da ormanın kendi OOB skoruna güvenmek skoru iyimser gösterir.</p><p class="kaynak">Proje 1 · Bölüm 2 · Barış Refik Aykent</p></div></div>
+ <p class="read">Proje 1'in en önemli dersi: <b>veriyi ev sahibine göre bölmek</b>. Satıra göre bölünce karar ağacı 0,656, ev sahibine göre bölünce 0,577 alıyor; ormanın OOB skoru 0,742, gerçekçi skor 0,658. Proje 2'nin bütün bölümleri bu yüzden aynı ev sahibine göre 5 kat × 5 tekrar düzenini kullanıyor.</p>
+</article>
+
+<article class="adim" id="p1-4"><h3 class="ab">4 · Model neye bakıyor?</h3>
+ <div class="box"><div class="inl" style="margin-bottom:8px"><span class="lbl" style="margin:0">Önem ölçüsü</span><div class="seg" data-g="q4" style="min-width:300px"><button data-v="perm" aria-pressed="true">Permütasyon (testte)</button><button data-v="gini">Gini (eğitimde)</button></div></div>
+  <div id="q4_bar"></div></div>
+ <p class="read" id="q4_read"></p>
+ <p class="kaynak">Proje 1 · Ek paket 1 (topluluk yöntemleri ve öznitelik önemi) · Alicem Elverdi</p>
+</article>
+
+<article class="adim" id="p1-5"><h3 class="ab">5 · Nerede yanılıyor?</h3>
+ <div class="two"><div class="box"><h3>Karmaşıklık matrisi (kat dışı tahminler)</h3><div class="scroll"><table class="cm" id="q5_cm"></table></div><p class="st" style="margin-top:6px">Satır: gerçek dilim · sütun: tahmin · hücrede ilan sayısı ve satırın yüzdesi.</p></div>
+ <div class="box"><div class="inl" style="margin-bottom:8px"><span class="lbl" style="margin:0">Gruba göre hata</span><select id="q5_g" aria-label="Gruplama"><option value="dilim">Gerçek dilim</option><option value="oda">Oda tipi</option><option value="kap">Kapasite</option><option value="gece">En az konaklama</option><option value="ilce">İlçe (en çok ilanlı 8)</option></select></div><div id="q5_bar"></div></div></div>
+ <p class="read" id="q5_read"></p>
+ <p class="kaynak">Proje 1 · Bölüm 2'nin Proje 2'ye aktardığı kat dışı tahminler (her ilan, kendisini görmeyen bir modelle tahmin edildi)</p>
+</article>
+
+<article class="adim" id="p1-6"><h3 class="ab">6 · Proje 2'ye devredilen</h3>
+ <div class="box scroll"><table class="durum"><thead><tr><th>Proje 1'de bulunan</th><th>Proje 2'de sorulan</th><th>Bölüm</th></tr></thead><tbody>
+  <tr><td>Fiyatta aşırı uç değerler var (en yüksek 4,99 milyon TL/gece); terciller bunlardan etkilenmiyor</td><td>Bu uç ilanlar veri hatası mı, gerçek mi; modeli bozuyor mu?</td><td>Bölüm 2 · Aykırı gözlem (Kübra)</td></tr>
+  <tr><td>Evin büyüklüğü fiyatın en önemli belirleyicilerinden; ilanlar birkaç ev tipinde yığılıyor</td><td>İlanlar yapılarına göre doğal gruplara ayrılıyor mu?</td><td>Bölüm 1 · Kümeleme (Barış)</td></tr>
+  <tr><td>Hata oranı gruplara göre değişiyor (5. adım)</td><td>Model bazı gruplara karşı sistematik olarak mı yanılıyor? Adil mi?</td><td>Bölüm 3 · Alt grup ve adillik (Elif)</td></tr>
+  <tr><td>Kapasite ve yatak odası en önemli girdiler arasında (4. adım)</td><td>Küme bilgisi modele bir şey katar mı?</td><td>Ek paket 1 (Nurseda)</td></tr>
+  <tr><td>Permütasyon önemi Gini'den daha güvenilir; ev sahibi girdileri gürültü düzeyinde</td><td>Model kararlarını neye dayandırıyor, bu gruplar arasında tutarlı mı?</td><td>Ek paket 2 (Alicem)</td></tr>
+  <tr><td>Birliktelik kuralları modelle aynı hikâyeyi anlatıyor ("100+ gece → ucuz", "5+ kişi → pahalı"); öznitelik seçimi ormanı iyileştirmedi</td><td>Doğrudan devredilmedi; modelin bütün girdilerle kalmasının gerekçesi</td><td>Proje 1 · Bölüm 3 (Elif) · Ek paket 2 (Nurseda)</td></tr>
+ </tbody></table></div>
+ <p class="read">Devredilen somut çıktılar: temizlenmiş veri (24.553 ilan), rastgele orman (Proje 2'de 300'den 150 ağaca indirildi, başarım aynı), ev sahibine göre 5 × 5 bölme düzeni ve kat dışı tahminler. Ayrıntısı aşağıda "Ortak bölümler · Proje 1'den devralınanlar"da.</p>
+</article>
+</div></section>
 
 <section class="band bolum" id="b1"><div class="wrap">
 <div class="bbas"><p class="kim">Bölüm 1 · Barış Refik Aykent</p><h2>Kümeleme</h2>
@@ -3961,7 +4027,7 @@ ul.kural{list-style:none;padding:0;margin:0;display:grid;gap:8px}ul.kural li{dis
 <section class="band" id="durum"><div class="wrap">
  <h2>Teslim durumu · Proje 2</h2>
  <p class="st" style="margin:-4px 0 14px">Depodaki defterlere bakılarak yönergenin zorunlu parçaları (3.2–3.3) kontrol edildi. Sorumlular ekipte kabul edilen görev dağılımına göre.</p>
- <div class="box"><div class="figs"><div class="f1 k"><small>Tamamlanan parça</small><b>8 / 10</b><i>ortak defterde</i></div><div class="f1"><small>Ortak defter baştan sona</small><b>çalışıyor</b><i>Tümünü çalıştır kuralı</i></div><div class="f1"><small>Son yükleme (proje2)</small><b style="font-size:18px">22.12.2026 22:32</b><i>Barış Aykent · 08fcb6b</i></div></div>
+ <div class="box"><div class="figs"><div class="f1 k"><small>Tamamlanan parça</small><b>8 / 10</b><i>ortak defterde</i></div><div class="f1"><small>Ortak defter baştan sona</small><b>çalışıyor</b><i>Tümünü çalıştır kuralı</i></div><div class="f1"><small>Son yükleme (proje2)</small><b style="font-size:18px">22.12.2026 22:41</b><i>Barış Aykent · f003a1d</i></div></div>
 <h3 style="margin-top:18px">Bölümler</h3><div class="scroll"><table class="durum"><thead><tr><th>Parça</th><th>Sorumlu</th><th>Durum</th><th>Kendi defteri</th><th>Ortak defter</th><th>Okuma</th><th>Varsayım</th><th>Katkı</th><th>YZ</th><th>Kaynak</th></tr></thead><tbody>
 <tr><td><b>Bölüm 1 · Kümeleme</b></td><td>Barış</td><td><span class="rz ok">Ortak defterde</span></td><td>Bolum1_Baris<br><small>4/4 yorum · varsayım · 13.12.2026 07:33</small></td><td>4/4 yorum · 5/5 kod</td><td><span class="rz ok">var</span></td><td><span class="rz ok">var</span></td><td><span class="rz ok">var</span></td><td><span class="rz ok">var</span></td><td><span class="rz ok">var</span></td></tr>
 <tr><td><b>Bölüm 2 · Aykırı gözlem</b></td><td>Kübra</td><td><span class="rz ok">Ortak defterde</span></td><td>Bolum2_Kubra<br><small>3/3 yorum · varsayım · 13.12.2026 22:25</small></td><td>3/3 yorum · 6/6 kod</td><td><span class="rz ok">var</span></td><td><span class="rz ok">var</span></td><td><span class="rz ok">var</span></td><td><span class="rz ok">var</span></td><td><span class="rz ok">var</span></td></tr>
@@ -3981,7 +4047,7 @@ ul.kural{list-style:none;padding:0;margin:0;display:grid;gap:8px}ul.kural li{dis
 <li><span class="rz ok">tamam</span> Varsayım defterinde üç bölümün satırları var</li>
 <li><span class="rz ok">tamam</span> Kaynaklarda üç bölümün makalesi var</li>
 <li><span class="rz yok">eksik</span> proje2/veri/ içinde CSV var. Taslak depoda sorun değil; resmi depoya (Uskudar-Universitesi) veri dosyaları konmamalı, yalnız indirme adımı kalmalı.</li>
-</ul><p class="st" style="margin-top:12px">Anlık görüntü: 22.12.2026 22:41 · efulii/datamining, proje2/ · Sayfa GitHub'a kendi bağlanamıyor (tarayıcı güvenliği); durum <code>proje2/atolye/durum.py</code> ile depodan okunup sayfaya yazılıyor. Güncellemek için Claude'a “durumu güncelle” demen yeterli.</p></div>
+</ul><p class="st" style="margin-top:12px">Anlık görüntü: 22.12.2026 22:57 · efulii/datamining, proje2/ · Sayfa GitHub'a kendi bağlanamıyor (tarayıcı güvenliği); durum <code>proje2/atolye/durum.py</code> ile depodan okunup sayfaya yazılıyor. Güncellemek için Claude'a “durumu güncelle” demen yeterli.</p></div>
 </div></section>
 </main>
 <footer class="band"><div class="wrap st">BIL545 Grup04 · Proje 2. Her bölüm sahibinin defterinden (ortak defterde tamamlandıysa oradan) üretilir; yorumlar değiştirilmeden aktarılır. Bölüm 1'deki hesaplar scikit-learn'ün k-ortalamalar (k-means++), Hopkins ve Ben-Hur adımlarını izleyen tarayıcı koduyla yapılır. Projedeki ayarda 1.4 defterin küme etiketlerini birebir kullanır; başka ayarlarda kümeler tarayıcıda kurulur.</div></footer>
@@ -4149,8 +4215,73 @@ function p14() {
     c.fillStyle = RENK[cc]; for (const i of grup[cc]) c.fillRect(px(lon[i]) - .7, py(lat[i]) - .7, 1.6, 1.6); });
 }
 
+// ---------- Proje 1'in sonucu ----------
+let P1 = null;
+function q1() {
+  const f = sec('q1'), n = V.n, idx = [];
+  for (let i = 0; i < n; i++) { const g = P1.min_gece[i], o = V.odalar[V.oda[i]];
+    if (f === 'hepsi' || (f === 'ev' && o === 'Entire home/apt') || (f === 'oda' && o === 'Private room') || (f === 'kisa' && g < 100) || (f === 'uzun' && g >= 100)) idx.push(i); }
+  const lo = Math.log10(200), hi = Math.log10(100000), B = 60, h = new Array(B).fill(0).map(() => [0, 0, 0]);
+  const pay = [0, 0, 0]; for (const i of idx) { pay[V.dilim[i]]++; const b = Math.floor((Math.log10(V.fiyat[i]) - lo) / (hi - lo) * B); if (b >= 0 && b < B) h[b][V.dilim[i]]++; }
+  const K = P1.kunye;
+  $('#q1_figs').innerHTML = [['Ham veri → modelde', `${tam(K.ham_ilan)} → ${tam(K.ilan)}`, 'fiyatı olan ilanlar', 'k'], ['Ev sahibi', tam(K.ev_sahibi), 'aynı ev sahibi bölmede tek tarafta', ''], ['İlçe', K.ilce, '', ''], ['Medyan gece fiyatı', tam(K.medyan) + ' TL', `en yüksek ${tam(K.en_yuksek)} TL`, '']]
+    .map(([l, v, i, c]) => `<div class="f1 ${c}"><small>${l}</small><b>${v}</b><i>${i}</i></div>`).join('');
+  const sv = $('#q1_svg'); sv._ro && sv._ro.disconnect();
+  ciz(sv, (W, H) => { const L = 44, Bm = 30, mx = Math.max(...h.map(r => r[0] + r[1] + r[2])), x = v => L + (W - L - 8) * (Math.log10(v) - lo) / (hi - lo), bw = (W - L - 8) / B, y = v => H - Bm - (H - Bm - 10) * v / mx, mut = renkCoz('--mut'), ink = renkCoz('--ink');
+    let s = ''; for (const t of [500, 1000, 2000, 5000, 10000, 20000, 50000]) s += `<line x1="${x(t)}" x2="${x(t)}" y1="${H - Bm}" y2="${H - Bm + 5}" stroke="${mut}"/><text x="${x(t)}" y="${H - Bm + 18}" font-size="11" text-anchor="middle" fill="${mut}">${t >= 1000 ? t / 1000 + 'b' : t}</text>`;
+    h.forEach((r, b) => { let yy = H - Bm; r.forEach((c, d) => { if (!c) return; const hh = (H - Bm - 10) * c / mx; s += `<rect x="${L + b * bw + .5}" y="${yy - hh}" width="${Math.max(1, bw - 1)}" height="${hh}" fill="${DR[d]}"/>`; yy -= hh; }); });
+    for (const t of K.sinirlar) s += `<line x1="${x(t)}" x2="${x(t)}" y1="8" y2="${H - Bm}" stroke="${ink}" stroke-dasharray="5 4"/><text x="${x(t) + 4}" y="18" font-size="12" fill="${ink}">${tam(t)} TL</text>`;
+    s += `<text x="${L}" y="${H - 2}" font-size="11" fill="${mut}">gecelik fiyat (TL, log ölçek; 200 TL altı ve 100 bin TL üstü çizilmedi)</text>`;
+    return s; });
+  const p = pay.map(v => 100 * v / idx.length);
+  $('#q1_read').textContent = f === 'hepsi' ? `Fiyat çok çarpık (medyan ${tam(K.medyan)} TL, en yüksek ${tam(K.en_yuksek)} TL). Bu yüzden hedef sabit TL aralıklarıyla değil terciller ile kuruldu: 2.750 ve 5.100 TL sınırları ilanları üç eşit parçaya ayırıyor (%${fmt(p[0], 1)} / %${fmt(p[1], 1)} / %${fmt(p[2], 1)}). Dilimleri değiştirmek yerine filtreyi değiştir: gruplar arasındaki fark modelin ne öğreneceğini gösterir.`
+    : `${tam(idx.length)} ilan: %${fmt(p[0], 0)} ucuz, %${fmt(p[1], 0)} orta, %${fmt(p[2], 0)} pahalı. ${f === 'uzun' ? 'Uzun konaklamalı ilanların çoğu ucuz dilimde: gecelik fiyat aylık kiradan türetiliyor. Proje 1\'in en önemli girdisi bu yüzden en az konaklama süresi.' : f === 'oda' ? 'Özel odalar ağırlıkla ucuz dilimde; oda tipi tek başına fiyatın önemli bir kısmını söylüyor.' : f === 'ev' ? 'Tüm evlerde dağılım pahalıya kayıyor.' : 'Kısa konaklamalı ilanlarda pahalı payı artıyor.'}`;
+}
+function q2() {
+  const M = P1.modeller, eg = $('#q2_egt').checked, sv = $('#q2_svg'); sv._ro && sv._ro.disconnect();
+  ciz(sv, (W, H) => { const L = W < 520 ? 120 : 190, R = 50, rh = (H - 30) / M.length, x = v => L + (W - L - R) * v, mut = renkCoz('--mut'), ink = renkCoz('--ink');
+    let s = ''; for (const t of [0, .2, .4, .6, .8, 1]) s += `<line x1="${x(t)}" x2="${x(t)}" y1="0" y2="${H - 26}" stroke="${mut}" stroke-opacity=".2"/><text x="${x(t)}" y="${H - 10}" font-size="11" text-anchor="middle" fill="${mut}">${fmt(t, 1)}</text>`;
+    M.forEach((m, i) => { const y0 = i * rh + 4, bh = rh - 10, en = m.ad.startsWith('Rastgele orman'), dm = m.ad.startsWith('Dummy');
+      const ad = W < 520 ? m.ad.replace('Dummy · ', '').replace(' (ölçekli)', '').replace(' (HistGB)', '').replace(' (1.6)', '') : m.ad;
+      s += `<text x="${L - 8}" y="${y0 + bh / 2 + 4}" font-size="12" text-anchor="end" fill="${ink}" ${en ? 'font-weight="700"' : ''}>${ad}</text>`;
+      s += `<rect x="${x(0)}" y="${y0}" width="${x(m.f1) - x(0)}" height="${bh}" rx="3" fill="${dm ? '#9aa5ab' : en ? renkCoz('--t2') : renkCoz('--t0')}"/>`;
+      s += `<line x1="${x(m.f1 - m.std)}" x2="${x(m.f1 + m.std)}" y1="${y0 + bh / 2}" y2="${y0 + bh / 2}" stroke="${ink}" stroke-width="1.5"/>`;
+      s += `<text x="${x(m.f1 + m.std) + 6}" y="${y0 + bh / 2 + 4}" font-size="12" fill="${ink}">${fmt(m.f1)}</text>`;
+      if (eg && m.egitim != null) s += `<circle cx="${x(m.egitim)}" cy="${y0 + bh / 2}" r="6" fill="none" stroke="${ink}" stroke-width="2"/>`; });
+    return s; });
+  const rf = M.find(m => m.ad.startsWith('Rastgele')), gb = M.find(m => m.ad.startsWith('Gradyan')), lr = M.find(m => m.ad.startsWith('Lojistik')), ag = M.find(m => m.ad.includes('sınırsız'));
+  $('#q2_read').textContent = eg ? `Halkalar eğitim verisindeki skor. Sınırsız karar ağacı eğitimde ${fmt(ag.egitim)} alıp testte ${fmt(ag.f1)}'te kalıyor: ezberliyor. Rastgele ormanın da eğitim skoru yüksek (${fmt(rf.egitim)}), ama ağaçların ortalaması alındığı için testte en iyiler arasında. Eğitim skoru hiçbir zaman rapor edilmedi.`
+    : `25 bölmede (ev sahibine göre 5 kat × 5 tekrar) makro F1. Rastgele orman ${fmt(rf.f1)} ± ${fmt(rf.std)}, lojistik regresyondan ${fmt(rf.f1 - lr.f1)} önde ve bu fark anlamlı. Gradyan artırma ${fmt(gb.f1)} ile biraz daha yüksek, ama fark (${fmt(gb.f1 - rf.f1)}) düzeltilmiş testlerde anlamlı değil (p ≈ 0,44); Proje 2'ye rastgele orman devredildi. Rastgele tahmin 0,334'te kalıyor.`;
+}
+function q3() {
+  const S = P1.sizinti, Y = P1.yanlilik, cubuk = (l, a, b, la, lb) => `<div style="margin:6px 0 10px"><div style="font-size:14px;font-weight:600">${l}</div><div class="hb"><span>${la}</span><div style="width:${100 * a}%;background:#9aa5ab"></div><b>${fmt(a)}</b></div><div class="hb"><span>${lb}</span><div style="width:${100 * b}%"></div><b>${fmt(b)}</b></div></div>`;
+  $('#q3_siz').innerHTML = Object.entries(S).map(([ad, v]) => cubuk(ad, v['satıra'], v['ev sahibine'], 'satıra göre', 'ev sahibine göre')).join('');
+  const adlar = ['Ayar ve rapor aynı gruplu ÇD\'de', 'Ayar satıra göre ÇD\'de', 'Ormanın kendi OOB skoru'];
+  $('#q3_yan').innerHTML = Y.map((r, i) => cubuk(adlar[i] || r.ad, r.rapor, r.gercek, 'rapor edilen', 'gerçekçi')).join('');
+}
+function q4() {
+  const k = sec('q4'), O = [...P1.onem].sort((a, b) => b[k] - a[k]), mx = Math.max(...O.map(o => o[k]));
+  $('#q4_bar').innerHTML = O.map(o => { const r = o.ad.startsWith('rastgele'), v = o[k];
+    return `<div class="hb"><span style="${r ? 'color:var(--bad);font-weight:700' : ''}">${o.ad}</span><div style="width:${Math.max(0, 100 * v / mx)}%;${r ? 'background:var(--bad)' : ''}"></div><b>${v.toFixed(4)}</b></div>`; }).join('');
+  const sira = ad => O.findIndex(o => o.ad === ad) + 1;
+  $('#q4_read').textContent = k === 'perm' ? `Görülmemiş ev sahiplerinde bir sütunu karıştırınca skorun ne kadar düştüğü. En önemliler en az konaklama (${sira('log_min_gece')}.), kapasite (${sira('kapasite')}.), lisans durumu ve yatak odası. Kırmızılar anlamsız rastgele sütunlar: en sonda. Ev sahibine ait girdiler (ev sahibinin ilan sayısı, ev sahipliği süresi, süper ev sahibi) onlarla aynı düzeyde.`
+    : `Gini önemi eğitimde öğrenilen bölmelerden geliyor ve çok değer alan sütunları kayırıyor: anlamsız rastgele_sayi ${sira('rastgele_sayi')}. sıraya çıkıyor, ev sahibinin ilan sayısı ${sira('log_ev_sahibi_ilan')}. sırada görünüyor. Bu yüzden Proje 1 ve Proje 2'de açıklama permütasyon önemiyle yapıldı.`;
+}
+function q5() {
+  const Y = V.dilim, P = P1.oof, n = V.n, C = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]; for (let i = 0; i < n; i++) C[Y[i]][P[i]]++;
+  const ad = ['ucuz', 'orta', 'pahalı'];
+  $('#q5_cm').innerHTML = '<tr><th></th>' + ad.map(a => `<th>tahmin: ${a}</th>`).join('') + '</tr>' + C.map((r, i) => { const t = r.reduce((a, b) => a + b);
+    return `<tr><th>gerçek: ${ad[i]}</th>` + r.map((v, j) => `<td style="background:${i === j ? 'color-mix(in srgb,var(--t0) ' + Math.round(60 * v / t) + '%,transparent)' : 'color-mix(in srgb,var(--bad) ' + Math.round(70 * v / t) + '%,transparent)'}">${tam(v)}<br><small>%${Math.round(100 * v / t)}</small></td>`).join('') + '</tr>'; }).join('');
+  const g = $('#q5_g').value, grup = i => g === 'dilim' ? ad[Y[i]] : g === 'oda' ? V.odalar[V.oda[i]] : g === 'kap' ? (V.X[0][i] <= 2 ? '1–2 kişi' : V.X[0][i] <= 4 ? '3–4 kişi' : '5+ kişi') : g === 'gece' ? (P1.min_gece[i] >= 100 ? '100+ gece' : P1.min_gece[i] >= 30 ? '30–99 gece' : '< 30 gece') : (V.ilce[i] < 8 ? V.ilceler[V.ilce[i]] : null);
+  const T = new Map(); let hepsi = 0; for (let i = 0; i < n; i++) { if (P[i] !== Y[i]) hepsi++; const k = grup(i); if (k == null) continue; const r = T.get(k) || [0, 0]; r[0]++; if (P[i] !== Y[i]) r[1]++; T.set(k, r); }
+  const satir = [...T].map(([k, [a, b]]) => [k, b / a, a]).sort((a, b) => b[1] - a[1]);
+  $('#q5_bar').innerHTML = satir.map(([k, v, a]) => `<div class="hb"><span>${k} <small class="st">(${tam(a)})</small></span><div style="width:${100 * v / .6}%;background:${v > hepsi / n ? 'var(--bad)' : 'var(--t0)'}"></div><b>%${fmt(100 * v, 1)}</b></div>`).join('') + `<p class="st" style="margin-top:6px">Kırmızı: genel hata oranının (%${fmt(100 * hepsi / n, 1)}) üstünde.</p>`;
+  const dog = (C[0][0] + C[1][1] + C[2][2]) / n, buyuk = (C[0][2] + C[2][0]) / n;
+  $('#q5_read').textContent = `İlanların %${fmt(100 * dog, 1)}'i doğru dilimde. En çok karışan orta dilim: hem ucuzla hem pahalıyla sınırı var. Ucuzu pahalı ya da pahalıyı ucuz sanmak gibi iki dilim atlayan büyük hatalar yalnız %${fmt(100 * buyuk, 1)}. Hata oranı gruba göre değişiyor; Proje 2'nin Bölüm 3'ü ve Ek paket 1'i tam olarak bu farkları inceliyor.`;
+}
+
 // ---------- gezinme: aşağı doğru akış, şeritte bulunulan bölüm işaretlenir ----------
-const BOL = ['b1', 'b2', 'b3', 'ek1', 'ek2', 'ortak', 'durum'];
+const BOL = ['p1', 'b1', 'b2', 'b3', 'ek1', 'ek2', 'ortak', 'durum'];
 const isaretle = id => document.querySelectorAll('nav.steps a').forEach(x => x.setAttribute('aria-current', x.getAttribute('href') === '#' + id ? 'page' : 'false'));
 const gozcu = new IntersectionObserver(es => { for (const en of es) if (en.isIntersecting) isaretle(en.target.dataset.bol); }, { rootMargin: '-45% 0px -50% 0px' });
 document.querySelectorAll('main > section').forEach(sec => { const b = /^(e1|b1)/.test(sec.id) ? 'b1' : (BOL.find(x => sec.id.startsWith(x)) || sec.id); sec.dataset.bol = b; gozcu.observe(sec); });
@@ -4178,6 +4309,9 @@ fetch('veri.json').then(r => r.json()).then(d => {
   $('#p_k').oninput = p14g; $('#p_cols').addEventListener('degisti', p14g); document.querySelector('[data-g=p_olc]').addEventListener('degisti', p14g);
   $('#p_proje').onclick = () => { $('#p_k').value = 4; segAyarla('p_olc', 'log'); document.querySelectorAll('#p_cols .chip').forEach(b => b.setAttribute('aria-pressed', +b.dataset.j <= 4)); p14(); };
   d13(); requestAnimationFrame(p14);
+  fetch('p1.json').then(r => r.json()).then(p => { P1 = p; q1(); q2(); q3(); q4(); q5();
+    document.querySelector('[data-g=q1]').addEventListener('degisti', q1); $('#q2_egt').onchange = q2;
+    document.querySelector('[data-g=q4]').addEventListener('degisti', q4); $('#q5_g').onchange = q5; });
 }).catch(e => { $('#nInfo').textContent = 'Veri yüklenemedi: ' + e.message; });
 }
 </script>
