@@ -192,11 +192,13 @@ def uret():
 ORTAK = [("## Proje 1'den devralınanlar", "Proje 1'den devralınanlar ve düzeltmeler", "Kübra Girit Kopuz"),
          ("## Sonuç ve sınırlılıklar", "Sonuç ve sınırlılıklar", "Barış Refik Aykent"),
          ("## Tez ve araştırma yönleri", "Tez ve araştırma yönleri", "Elif Öztürk"),
-         ("## Model kartı", "Model kartı", "Alicem Elverdi")]
+         ("## Model kartı", "Model kartı", "Alicem Elverdi"),
+         ("## Katkı beyanı", "Katkı beyanı", "herkes"),
+         ("## Yapay zekâ beyanı", "Yapay zekâ beyanı", "herkes")]
 
 def ortak_html():
     C = nbf.read(P2 / 'BIL545_Proje2.ipynb', 4).cells
-    h = ['<section class="band bolum" id="ortak"><div class="wrap"><div class="bbas"><p class="kim">Ortak bölümler · ekip</p><h2>Devralınanlar, sonuç, tez yönleri, model kartı</h2>',
+    h = ['<section class="band bolum" id="ortak"><div class="wrap"><div class="bbas"><p class="kim">Ortak bölümler · ekip</p><h2>Devralınanlar, sonuç, tez yönleri, model kartı, beyanlar</h2>',
          '<p class="st">Ortak defterin sonundaki bölümler, defterden olduğu gibi. Taslak olanlar sahibinin onayını bekliyor.</p>',
          f'<div class="links"><a href="{REPO}BIL545_Proje2.ipynb" target="_blank" rel="noopener">Ortak defter ↗</a></div></div>',
          '<nav class="alt" aria-label="Ortak bölümler">' + ''.join(f'<a href="#ortak-{i+1}">{e(ad)}</a>' for i, (_, ad, _) in enumerate(ORTAK)) + '</nav>']
