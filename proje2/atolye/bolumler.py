@@ -197,7 +197,7 @@ ORTAK = [("## Proje 1'den devralınanlar", "Proje 1'den devralınanlar ve düzel
 def ortak_html():
     C = nbf.read(P2 / 'BIL545_Proje2.ipynb', 4).cells
     h = ['<section class="band bolum" id="ortak"><div class="wrap"><div class="bbas"><p class="kim">Ortak bölümler · ekip</p><h2>Devralınanlar, sonuç, tez yönleri, model kartı</h2>',
-         '<p class="st">Ortak defterin sonundaki bölümler, defterden olduğu gibi. Taslak olanlar sahibinin onayını bekliyor: okuyup düzeltmeyi ya da onayı Barış\'a iletmen yeterli.</p>',
+         '<p class="st">Ortak defterin sonundaki bölümler, defterden olduğu gibi. Taslak olanlar sahibinin onayını bekliyor.</p>',
          f'<div class="links"><a href="{REPO}BIL545_Proje2.ipynb" target="_blank" rel="noopener">Ortak defter ↗</a></div></div>',
          '<nav class="alt" aria-label="Ortak bölümler">' + ''.join(f'<a href="#ortak-{i+1}">{e(ad)}</a>' for i, (_, ad, _) in enumerate(ORTAK)) + '</nav>']
     for i, (bas, ad, kim) in enumerate(ORTAK):

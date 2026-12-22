@@ -68,7 +68,7 @@ Kaynak: `atolye/`. Bölümler, ortak defterde tamamlanmışsa oradan, değilse s
 
 | Bölüm | Konu | Sorumlu | Ortak defterde ayrıca |
 |---|---|---|---|
-| Bölüm 1 | Kümeleme | Barış | Grup bilgisi, sonuç ve sınırlılıklar |
+| Bölüm 1 | Kümeleme | Barış | Ekip sözcüsü: birleştirme (ortak defter, README), grup bilgisi, sonuç ve sınırlılıklar |
 | Bölüm 2 | Aykırı gözlem | Kübra | Proje 1'den devralınanlar ve düzeltmeler |
 | Bölüm 3 | Alt grup analizi | Elif | Tez ve araştırma yönleri |
 | Ek paket 1 | Kümeler ve sınıflandırma | Nurseda | |
