@@ -35,6 +35,10 @@ def md(s):
                        ''.join('<tr>' + ''.join(f'<td>{x}</td>' for x in r) + '</tr>' for r in govde) + '</table></div>')
             satirlar = satirlar[satirlar.index(tb[-1]) + 1:]
         for l in satirlar:
+            hb = re.match(r'\s*#{2,6}\s+(.*)', l)
+            if hb:
+                if para: out.append('<p>' + ' '.join(para) + '</p>'); para = []
+                bosalt(); out.append(f'<h4 class="ara">{satir_ici(hb.group(1))}</h4>'); continue
             m = re.match(r'\s*(?:(\d+)\.|[-*])\s+(.*)', l)
             if m:
                 if para: out.append('<p>' + ' '.join(para) + '</p>'); para = []
@@ -89,6 +93,9 @@ def adimlar(hucre, sablon_basliklar, onek):
         s = c.source
         if c.cell_type == 'markdown' and s.startswith('### '):
             satir = s.split('\n', 1); cur = dict(baslik=satir[0][4:].strip(), alt=satir[1].strip() if len(satir) > 1 else '', parca=[]); ad.append(cur); continue
+        if c.cell_type == 'markdown' and s.startswith('#### ') and cur is not None:
+            satir = s.split('\n', 1); p = yeni_parca(); p['ara'] = satir[0][5:].strip(); p['not'] = satir[1].strip() if len(satir) > 1 else ''
+            cur['parca'].append(p); continue
         if c.cell_type == 'code':
             if cur is None:
                 if baslikli: continue                      # ilk başlıktan önceki hazırlık hücresi
@@ -155,6 +162,8 @@ def bolum_html(B):
         h.append(f'<article class="adim" id="{B["id"]}-{i+1}"><h3 class="ab">{satir_ici(a["baslik"])}</h3>')
         if a['alt']: h.append(f'<div class="st alt">{md(a["alt"])}</div>')
         for p in a['parca']:
+            if p.get('ara'): h.append(f'<h4 class="ara">{satir_ici(p["ara"])}</h4>')
+            if p.get('not'): h.append(f'<div class="st alt">{md(p["not"])}</div>')
             for g in p['gorsel']:
                 w, hh = g['boyut']
                 h.append(f'<figure class="gr"><img src="grafik/{g["dosya"]}" width="{w}" height="{hh}" loading="lazy" alt="{e(a["baslik"])} grafiği">'
