@@ -32,7 +32,7 @@ Veri depoya konmaz. Proje 1 defterinin "Veriyi yükleme" hücresi dosyayı şu a
 https://data.insideairbnb.com/turkey/marmara/istanbul/<SNAPSHOT>/data/listings.csv.gz
 ```
 
-Proje 2, Proje 1'in çıktılarını (temizlenmiş veri, model, protokol) kullanır; ortak defterin "Proje 1'den devralınanlar" hücresi bunları otomatik indirir.
+Proje 2 de veriyi depoda tutmaz: ortak defterin "Proje 1'den devralınanlar" hücresi ham veriyi aynı adresten indirip Proje 1'in temizlenmiş verisini, modelini ve kat dışı tahminlerini oturumda yeniden üretir.
 
 ## Depo yapısı ve defterlerin çalıştırılması
 

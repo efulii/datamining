@@ -45,7 +45,8 @@ onem = [dict(ad=i, gini=round(float(r['gini']), 4), perm=round(float(r['perm_tes
 # 1.1 künye ve kat dışı tahminler
 ham = next(x.get('text', '') for c in nb for x in getattr(c, 'outputs', []) if 'Satır × sütun' in x.get('text', ''))
 HAM = int(re.search(r'Satır × sütun: ([\d,]+)', ham).group(1).replace(',', ''))
-veri = pd.read_csv(KOK / 'proje2' / 'veri' / 'p1_temiz_veri.csv')
+# Veri depoda değil: ortak defterin "Proje 1'den devralınanlar" hücresinin ürettiği dosya buraya kopyalanır (git'e girmez)
+veri = pd.read_csv(BURA / '.yerel' / 'p1_temiz_veri.csv')
 cikti_p1 = dict(modeller=modeller, sizinti=sizinti, yanlilik=yanlilik, onem=onem,
                 oof=veri['p1_oof_tahmin'].astype(int).tolist(), min_gece=veri['minimum_nights'].astype(int).tolist(),
                 kunye=dict(ham_ilan=HAM, ilan=len(veri), ev_sahibi=int(veri['host_id'].nunique()), ilce=int(veri['ilce_ham'].nunique()),

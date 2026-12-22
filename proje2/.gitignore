@@ -1,0 +1,6 @@
+# Veri depoya konmaz (yönerge 3.2): defter ham veriden üretir
+*.csv
+*.csv.gz
+*.joblib
+atolye/.yerel/
+__pycache__/

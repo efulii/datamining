@@ -8,7 +8,7 @@ Grup, veri ve lisans bilgisi: [ana README](../README.md) · Proje 1: [`../proje1
 
 1. Ortak defteri Colab'da açın: [`BIL545_Proje2.ipynb`](BIL545_Proje2.ipynb) · [Colab'da aç](https://colab.research.google.com/github/efulii/datamining/blob/main/proje2/BIL545_Proje2.ipynb).
 2. **Çalışma Zamanı → Tümünü çalıştır.** İlk hücre sürümleri yazdırır ve tohumu sabitler (`SEED = 42`). Model scikit-learn **1.6.1** ve pandas 2.2.3 ile kaydedildi; farklı bir sürümde yükleme hücresi uyarı verir.
-3. Veri depoya konmaz: "Proje 1'den devralınanlar" hücresi Proje 1'in çıktılarını (temizlenmiş veri, model, protokol) indirir; Bölüm 2'nin kanıt tablosu ham ilan dosyasını Inside Airbnb'den indirir.
+3. Veri depoya konmaz: "Proje 1'den devralınanlar" hücresi ham veriyi Inside Airbnb'den indirip Proje 1'in temizlenmiş verisini, modelini ve kat dışı tahminlerini oturumda yeniden üretir (yaklaşık 1 dakika).
 4. Süre: baştan sona yaklaşık 21 dakika (Colab, CPU). En uzun hücreler 2.3, 3.3, E1.2–E1.3 ve E2.1.
 
 ## Dosyalar
@@ -21,7 +21,7 @@ Grup, veri ve lisans bilgisi: [ana README](../README.md) · Proje 1: [`../proje1
 | `BIL545_Proje2_Bolum3_Elif.ipynb` | Bölüm 3 çalışma defteri · Elif Öztürk |
 | `BIL545_Proje2_EkPaket1_Nurseda (1).ipynb` | Ek paket 1 çalışma defteri · Nurseda Akgül |
 | `BIL545_Proje2_EkPaket2_Alicem.ipynb` | Ek paket 2 çalışma defteri · Alicem Elverdi |
-| `veri/` | Proje 1'in çıktıları ve Bölüm 1'in küme etiketleri (yalnız bu çalışma deposunda; resmi teslim deposuna konmaz) |
+| `p1_protokol.json` | Proje 1'in ayar dosyası (veri içermez) |
 | `atolye/` | Proje 2 sayfasının kaynağı (aşağıda) |
 
 ## Durum (22.12.2026)
@@ -51,15 +51,18 @@ Güncel kontrol: [Proje 2 sayfası → Teslim durumu](https://claude.ai/artifact
 | **Ek paket 1 · Kümeler ve sınıflandırma** | Model en zayıf küçük evlerde: hata oranı en yüksek K2'de (0,377; kümenin en sık dilimini tahmin eden baseline 0,594), makro F1 en düşük K1'de (0,527). K4'te model, her ilana "pahalı" demekten yalnız biraz iyi (hata 0,164'e karşı 0,187). Küme etiketini hattın içinde (sızıntısız) öznitelik yapmak başarımı değiştirmiyor (−0,0004 ± 0,0050, p = 0,89). Küme başına ayrı model biraz geride kalıyor (−0,0031 ± 0,0052, Holm p = 0,87); kayıp küçük K1 ve K4'te. Sonuç: kümeler modeli iyileştirmiyor, modelin nerede zayıf olduğunu açıklıyor. |
 | **Ek paket 2 · Açıklanabilirlik** | Model fiyat dilimine önce en az konaklama süresine (permütasyon önemi 0,042), sonra kapasite, yatak odası ve lisans durumuna bakıyor; ev sahibine ait girdilerin kendi önemi gürültü düzeyinde. 150 ağaca inmek açıklamayı değiştirmedi (Spearman 0,906). Ama en az konaklama süresi süper ev sahibini 0,748 AUC ile ele veriyor: grup bilgisi modelden çıkarılsa bile vekil üzerinden kullanılabilir. |
 
-## Proje 1'den gelenler (`veri/`)
+## Proje 1'den gelenler
 
-| Dosya | İçerik |
+Veri depoya konmaz (yönerge 3.2). Ortak defterin "Proje 1'den devralınanlar" hücresi Proje 1'in hazırlığını **ham veriden yeniden üretir**: `listings.csv.gz` dosyasını Inside Airbnb'den indirir (25.09.2026 kazıması, CC BY 4.0), Proje 1'in temizleme ve öznitelik kodunu çalıştırır, modeli eğitir ve kat dışı tahminleri üretir (Colab'da yaklaşık 1 dakika). Ürettiği dosyalar yalnız Colab oturumunda durur:
+
+| Oturumda üretilen | İçerik |
 |---|---|
 | `p1_temiz_veri.csv` | 24.553 ilan: model girdileri, hedef (`y`), `host_id`, bağlam ve kat dışı tahminler (`p1_oof_*`) |
 | `p1_hat.joblib` | Proje 1 modeli: ön işleme + rastgele orman (**150 ağaç**), bütün veride eğitilmiş |
-| `p1_protokol.json` | Eşikler, öznitelikler, bölme, skorlar, sürümler, uyarılar |
 
-Teslim defterinin aynı sürümlerle (scikit-learn 1.6.1, pandas 2.2.3, numpy 2.4.6) yeniden çalıştırılmasıyla üretildi. **Tek değişiklik: ağaç sayısı 300 → 150.** Gerekçe Proje 1 Ek paket 1'in doyum eğrisi (E1.2): hata yaklaşık 150 ağaçta doyuyor; Proje 2'de model defalarca yeniden eğitileceği için süre yarıya iniyor.
+Depoda yalnız küçük ayar dosyası var: [`p1_protokol.json`](p1_protokol.json) (eşikler, öznitelikler, bölme, Proje 1 skorları, sürümler; veri içermez).
+
+Yeniden üretilen dosyalar Proje 1'in kaydettikleriyle birebir aynı (kat dışı tahminlerin ve son modelin tahminlerinin %100'ü). **Tek değişiklik: ağaç sayısı 300 → 150** (Proje 1 E1.2 doyum eğrisi):
 
 | | 300 ağaç (Proje 1 teslim) | 150 ağaç (Proje 2) |
 |---|---|---|
@@ -67,19 +70,7 @@ Teslim defterinin aynı sürümlerle (scikit-learn 1.6.1, pandas 2.2.3, numpy 2.
 | Kat dışı makro F1 | 0,664 | 0,664 |
 | Model dosyası | 37 MB | 19 MB |
 
-Bu değişiklik ortak defterin "Proje 1'den devralınanlar ve düzeltmeler" bölümünde raporlanmalı. Ortak defterin "Proje 1'den devralınanlar" kod hücresi bu dosyaları buradan indirir. Hata analizlerinde son modelin eğitim ilanlarına tahmini değil, **kat dışı tahminler** kullanılmalı.
-
-Veri: [Inside Airbnb](https://insideairbnb.com/), İstanbul, 25.09.2026 · CC BY 4.0.
-
-## Bölüm 1'den gelenler (Ek paket 1 için)
-
-| Dosya | İçerik |
-|---|---|
-| `veri/b1_kumeler.csv` | 24.553 ilan: `id`, `kume_no` (1–4), `kume` (ad). `p1_temiz_veri.csv` ile `id` üzerinden birleşir |
-
-Kümeler: K1 Az donanımlı küçük (5.961), K2 Donanımlı küçük (10.617), K3 Aile tipi daire (6.021), K4 Büyük grup evi (1.954). Ayar: `kapasite, yatak_odasi, yatak, banyo_sayisi, olanak_sayisi` → medyan doldurma → log1p → StandardScaler → KMeans(k=4, n_init=10, random_state=42); numaralar ortalama kapasiteye göre. Ayrıntı: [`BIL545_Proje2_Bolum1_Baris.ipynb`](BIL545_Proje2_Bolum1_Baris.ipynb) (1.4 ve "Ek paket 1 için çıktı").
-
-**E1.2 uyarısı:** Bu dosya bütün veride kurulmuş kümeleri içerir; E1.1 (kümelere göre hata) ve E1.3 için uygundur. E1.2'de küme etiketini öznitelik yaparken aynı adımlar hattın içinde, her katta yalnız eğitim kısmında öğrenilmelidir, yoksa sızıntı olur.
+Hata analizlerinde son modelin eğitim ilanlarına tahmini değil, **kat dışı tahminler** kullanılır. Bölüm 1'in küme etiketleri (`b1_kumeler.csv`) ortak defterde Bölüm 1'in sonunda oturumda üretilir; Ek paket 1 kümeleri her katta hattın içinde yeniden kurar.
 
 ## Proje 2 sayfası (etkileşimli)
 
