@@ -2,6 +2,7 @@
 # Kaynak: bölüm ortak defterde tamamlanmışsa ortak defter, değilse sahibinin kendi defteri.
 import nbformat as nbf, pathlib, re, html, base64, struct, io
 import pandas as pd
+import kritik
 
 BURA = pathlib.Path(__file__).resolve().parent
 P2 = BURA.parent
@@ -161,6 +162,7 @@ def bolum_html(B):
     for i, a in enumerate(A):
         h.append(f'<article class="adim" id="{B["id"]}-{i+1}"><h3 class="ab">{satir_ici(a["baslik"])}</h3>')
         if a['alt']: h.append(f'<div class="st alt">{md(a["alt"])}</div>')
+        h.append(KR.get((B['id'], i + 1), ''))
         for p in a['parca']:
             if p.get('ara'): h.append(f'<h4 class="ara">{satir_ici(p["ara"])}</h4>')
             if p.get('not'): h.append(f'<div class="st alt">{md(p["not"])}</div>')
@@ -181,9 +183,33 @@ def bolum_html(B):
     return '\n'.join(h)
 
 def uret():
+    global KR
+    KR = kritik.kutular()
     GRAFIK.mkdir(exist_ok=True)
     for f in GRAFIK.glob('*.png'): f.unlink()
-    return '\n'.join(bolum_html(B) for B in BOLUMLER)
+    return '\n'.join(bolum_html(B) for B in BOLUMLER) + ortak_html()
+
+ORTAK = [("## Proje 1'den devralınanlar", "Proje 1'den devralınanlar ve düzeltmeler", "Kübra Girit Kopuz"),
+         ("## Sonuç ve sınırlılıklar", "Sonuç ve sınırlılıklar", "Barış Refik Aykent"),
+         ("## Tez ve araştırma yönleri", "Tez ve araştırma yönleri", "Elif Öztürk"),
+         ("## Model kartı", "Model kartı", "Alicem Elverdi")]
+
+def ortak_html():
+    C = nbf.read(P2 / 'BIL545_Proje2.ipynb', 4).cells
+    h = ['<section class="band bolum" id="ortak"><div class="wrap"><div class="bbas"><p class="kim">Ortak bölümler · ekip</p><h2>Devralınanlar, sonuç, tez yönleri, model kartı</h2>',
+         '<p class="st">Ortak defterin sonundaki bölümler, defterden olduğu gibi. Taslak olanlar sahibinin onayını bekliyor: okuyup düzeltmeyi ya da onayı Barış\'a iletmen yeterli.</p>',
+         f'<div class="links"><a href="{REPO}BIL545_Proje2.ipynb" target="_blank" rel="noopener">Ortak defter ↗</a></div></div>',
+         '<nav class="alt" aria-label="Ortak bölümler">' + ''.join(f'<a href="#ortak-{i+1}">{e(ad)}</a>' for i, (_, ad, _) in enumerate(ORTAK)) + '</nav>']
+    for i, (bas, ad, kim) in enumerate(ORTAK):
+        c = next((c for c in C if c.cell_type == 'markdown' and c.source.startswith(bas)), None)
+        if c is None: continue
+        govde = c.source.split('\n', 1)[1] if '\n' in c.source else ''
+        taslak = 'onayı bekleniyor' in govde
+        govde = re.sub(r'\n\*\(Taslak:[^\n]*\)\*\s*$', '', govde.strip())
+        rz = '<span class="rz yarim">taslak · onay bekliyor</span>' if taslak else ('<span class="rz yok">boş</span>' if bos(govde) else '<span class="rz ok">tamam</span>')
+        h.append(f'<article class="adim" id="ortak-{i+1}"><h3 class="ab">{e(ad)}</h3><p class="st">Sorumlu: {e(kim)} · {rz}</p><div class="box">{md(govde)}</div></article>')
+    h.append('</div></section>')
+    return '\n'.join(h)
 
 if __name__ == '__main__':
     s = uret(); print(len(s) // 1024, 'KB', sorted(p.name for p in GRAFIK.glob('*.png')))

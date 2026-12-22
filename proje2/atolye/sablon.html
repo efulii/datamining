@@ -58,7 +58,7 @@ nav.steps a[aria-current=page]{background:var(--ink);color:var(--bg)}
   </div>
 </div></header>
 <nav class="steps" aria-label="Bölümler"><div class="wrap">
-  <a href="#b1">Bölüm 1 · Barış</a><a href="#b2">Bölüm 2 · Kübra</a><a href="#b3">Bölüm 3 · Elif</a><a href="#ek1">Ek 1 · Nurseda</a><a href="#ek2">Ek 2 · Alicem</a><a href="#durum" class="dur">Teslim durumu</a>
+  <a href="#b1">Bölüm 1 · Barış</a><a href="#b2">Bölüm 2 · Kübra</a><a href="#b3">Bölüm 3 · Elif</a><a href="#ek1">Ek 1 · Nurseda</a><a href="#ek2">Ek 2 · Alicem</a><a href="#ortak">Ortak bölümler</a><a href="#durum" class="dur">Teslim durumu</a>
 </div></nav>
 <style>
 .kim{font:600 14px Overpass,sans-serif;color:var(--t2);margin:0 0 4px}
@@ -82,6 +82,8 @@ details.tb{background:var(--card);border:1px solid var(--line);border-radius:12p
 details.tb table{margin:8px 0;font-size:13px}details.tb pre{font-size:12.5px;white-space:pre-wrap;background:var(--bg);padding:8px 10px;border-radius:8px;margin:8px 0}
 .alt p{margin:0 0 6px}.alt table{font-size:13px;margin:6px 0}.alt td,.alt th{white-space:normal;text-align:left}
 h4.ara{font-size:18px;font-weight:800;margin:10px 0 0}
+.kritik{border-left:4px solid var(--t1)}.kritik pre{background:#0f1d24;color:#d8e6ea;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.5;overflow-x:auto;margin:6px 0 10px}.kritik p{margin:0 0 6px;max-width:90ch}
+#ortak td,#ortak th,.yorum td,.yorum th{white-space:normal;text-align:left;vertical-align:top}#ortak td:first-child{min-width:9em;font-weight:600}
 ol.plan{margin:0;padding-left:22px}ol.plan li{margin:6px 0}
 dialog.lb{max-width:min(96vw,1400px);width:100%;border:0;border-radius:12px;padding:12px;background:var(--card);color:var(--ink)}
 dialog.lb::backdrop{background:rgb(0 0 0 / .7)}dialog.lb img{width:100%;height:auto;display:block;background:#fff;margin-top:8px}
@@ -179,6 +181,7 @@ ul.vd{margin:0;padding-left:20px}ul.vd li{margin:8px 0;max-width:90ch}
   </div>
   <div class="box"><h3>En sık ev tipleri (kişi/oda/yatak/banyo)</h3><div class="scroll"><table id="h_tip"></table></div></div>
   <div class="box"><h3>Defterdeki sonuç (1.227 nokta × 20 tekrar)</h3><div class="scroll"><table id="h_ref"></table></div></div>
+  {{KRITIK_11}}
   <div class="box yorum"><h3>Yorum <small>defterden</small></h3>{{Y11}}</div>
  </div>
 </div></div></section>
@@ -204,6 +207,7 @@ ul.vd{margin:0;padding-left:20px}ul.vd li{margin:8px 0;max-width:90ch}
   <p class="read" id="k_read"></p>
   <div class="box"><div class="scroll"><table id="k_tab"></table></div></div>
   <div class="box ders"><h3>Nasıl okunur?</h3><p><b>Benzetme:</b> Aynı sınıfı iki öğretmene ayrı ayrı “gruplara ayır” diyorsun, her biri öğrencilerin %80'ini görüyor. İkisi de aynı grupları kuruyorsa gruplar gerçektir. Her seferinde başka gruplar çıkıyorsa, veride olmayan bir ayrım zorlanıyordur. Doğru k'da noktalar 1'e yığılır, fazla k'da aşağı doğru dağılır.</p><p>Dene: olanak sayısını çıkar, ölçeklemeyi değiştir. Hangi k'nın kararlı kaldığına bak.</p></div>
+  {{KRITIK_12}}
   <div class="box yorum"><h3>Yorum <small>defterden</small></h3>{{Y12}}</div>
  </div>
 </div></div></section>
@@ -445,7 +449,7 @@ function p14() {
 }
 
 // ---------- gezinme: aşağı doğru akış, şeritte bulunulan bölüm işaretlenir ----------
-const BOL = ['b1', 'b2', 'b3', 'ek1', 'ek2', 'durum'];
+const BOL = ['b1', 'b2', 'b3', 'ek1', 'ek2', 'ortak', 'durum'];
 const isaretle = id => document.querySelectorAll('nav.steps a').forEach(x => x.setAttribute('aria-current', x.getAttribute('href') === '#' + id ? 'page' : 'false'));
 const gozcu = new IntersectionObserver(es => { for (const en of es) if (en.isIntersecting) isaretle(en.target.dataset.bol); }, { rootMargin: '-45% 0px -50% 0px' });
 document.querySelectorAll('main > section').forEach(sec => { const b = /^(e1|b1)/.test(sec.id) ? 'b1' : (BOL.find(x => sec.id.startsWith(x)) || sec.id); sec.dataset.bol = b; gozcu.observe(sec); });

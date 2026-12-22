@@ -58,7 +58,7 @@ nav.steps a[aria-current=page]{background:var(--ink);color:var(--bg)}
   </div>
 </div></header>
 <nav class="steps" aria-label="Bölümler"><div class="wrap">
-  <a href="#b1">Bölüm 1 · Barış</a><a href="#b2">Bölüm 2 · Kübra</a><a href="#b3">Bölüm 3 · Elif</a><a href="#ek1">Ek 1 · Nurseda</a><a href="#ek2">Ek 2 · Alicem</a><a href="#durum" class="dur">Teslim durumu</a>
+  <a href="#b1">Bölüm 1 · Barış</a><a href="#b2">Bölüm 2 · Kübra</a><a href="#b3">Bölüm 3 · Elif</a><a href="#ek1">Ek 1 · Nurseda</a><a href="#ek2">Ek 2 · Alicem</a><a href="#ortak">Ortak bölümler</a><a href="#durum" class="dur">Teslim durumu</a>
 </div></nav>
 <style>
 .kim{font:600 14px Overpass,sans-serif;color:var(--t2);margin:0 0 4px}
@@ -82,6 +82,8 @@ details.tb{background:var(--card);border:1px solid var(--line);border-radius:12p
 details.tb table{margin:8px 0;font-size:13px}details.tb pre{font-size:12.5px;white-space:pre-wrap;background:var(--bg);padding:8px 10px;border-radius:8px;margin:8px 0}
 .alt p{margin:0 0 6px}.alt table{font-size:13px;margin:6px 0}.alt td,.alt th{white-space:normal;text-align:left}
 h4.ara{font-size:18px;font-weight:800;margin:10px 0 0}
+.kritik{border-left:4px solid var(--t1)}.kritik pre{background:#0f1d24;color:#d8e6ea;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.5;overflow-x:auto;margin:6px 0 10px}.kritik p{margin:0 0 6px;max-width:90ch}
+#ortak td,#ortak th,.yorum td,.yorum th{white-space:normal;text-align:left;vertical-align:top}#ortak td:first-child{min-width:9em;font-weight:600}
 ol.plan{margin:0;padding-left:22px}ol.plan li{margin:6px 0}
 dialog.lb{max-width:min(96vw,1400px);width:100%;border:0;border-radius:12px;padding:12px;background:var(--card);color:var(--ink)}
 dialog.lb::backdrop{background:rgb(0 0 0 / .7)}dialog.lb img{width:100%;height:auto;display:block;background:#fff;margin-top:8px}
@@ -179,6 +181,21 @@ ul.vd{margin:0;padding-left:20px}ul.vd li{margin:8px 0;max-width:90ch}
   </div>
   <div class="box"><h3>En sık ev tipleri (kişi/oda/yatak/banyo)</h3><div class="scroll"><table id="h_tip"></table></div></div>
   <div class="box"><h3>Defterdeki sonuç (1.227 nokta × 20 tekrar)</h3><div class="scroll"><table id="h_ref"></table></div></div>
+  <div class="box kritik"><h3>Kritik kod · Hopkins: %1–99 kutusu, titreşim ve sıfır modeli</h3><pre><code>def hopkins(Z, m_oran=0.05, tekrar=20, seed=SEED, kutu=(1, 99)):
+    """H = Σu / (Σu + Σw). u: rastgele noktadan en yakın ilana, w: örnek ilandan en yakın başka ilana uzaklık.
+    H ≈ 0,5 rastgele; H → 1 kümeli. Rastgele noktalar %1–99 yüzdelik kutusundan çekilir (uç değerler kutuyu şişirmesin)."""
+    rng = np.random.default_rng(seed); n, d = Z.shape; m = int(m_oran * n)
+    nn = NearestNeighbors(n_neighbors=2).fit(Z)
+    alt, ust = np.percentile(Z, kutu[0], axis=0), np.percentile(Z, kutu[1], axis=0)
+    H = []
+    for _ in range(tekrar):
+        w = nn.kneighbors(Z[rng.choice(n, m, replace=False)], 2)[0][:, 1]
+        u = nn.kneighbors(rng.uniform(alt, ust, (m, d)), 1)[0][:, 0]
+        H.append(u.sum() / (u.sum() + w.sum()))
+    return np.mean(H), np.std(H)
+    # …
+titret = lambda Z: Z + rng.normal(0, 0.01 * Z.std(0), Z.shape)            # tam sayı tekrarlarında w = 0 olmasın
+karistir = lambda Z: np.column_stack([rng.permutation(Z[:, j]) for j in range(Z.shape[1])])  # sıfır hipotezi</code></pre><p><b>Ne işe yarar?</b> Verinin kümelenmeye eğilimini ölçer: kutuya rastgele atılan noktaların en yakın ilana uzaklığını (u), ilanların birbirine uzaklığıyla (w) karşılaştırır. Aynı ölçü, sütunları ayrı ayrı karıştırılmış veride de hesaplanır (H₀).</p><p><b>Neden kritik?</b> Ders kitabındaki formül bu veride her durumda 1,000 verdi, karıştırılmış veride bile. Rastgele noktaları %1–99 aralığından çekmek, aynı satırlara küçük titreşim eklemek ve H₀ ile kıyaslamak olmasaydı bölümün ilk sonucu ("veri çok kümeli") yanlış olurdu.</p></div>
   <div class="box yorum"><h3>Yorum <small>defterden</small></h3><p>Hopkins istatistiği üç ölçeklemede de yüksek çıktı (0,87–0,94; rastgele veride 0,50). İlk bakışta veri "çok kümeli" görünüyor. Ama sütunları ayrı ayrı karıştırıp aralarındaki ilişkiyi bozduğumuzda da H 0,84–0,91 kalıyor. Yani yüksekliğin büyük kısmı gerçek gruplardan değil, ev tiplerinin yığılmasından geliyor: ilanların neredeyse yarısı beş tipte toplanıyor (yalnız "2 kişilik, 1 oda, 1 yatak, 1 banyo" 6.274 ilan). Gerçek çok boyutlu yapının payı küçük (fark 0,01–0,03).</p>
 <p>Ölçekleme sonucu değiştiriyor, çünkü mesafeye hangi sütunun hâkim olduğunu belirliyor. Ölçeksizken olanak sayısı, StandardScaler'da uç değerler (50 odalı ilanlar) baskın. Önce log alıp sonra ölçeklemek uç değerleri bastırıyor ve sıradan evler arasındaki farkı görünür kılıyor. Bu yüzden devamında <b>log1p + StandardScaler</b> kullanıyoruz.</p>
 <p>Beklentimiz keskin ayrık kümeler değil, küçükten büyüğe giden bir süreklilik üzerinde yoğunluk farkları. Ders kitabındaki Hopkins formülü uç değerler yüzünden her durumda 1,000 verdiği için rastgele noktaları %1–99 aralığından çektik (varsayım defterine yazıldı).</p></div>
@@ -206,6 +223,21 @@ ul.vd{margin:0;padding-left:20px}ul.vd li{margin:8px 0;max-width:90ch}
   <p class="read" id="k_read"></p>
   <div class="box"><div class="scroll"><table id="k_tab"></table></div></div>
   <div class="box ders"><h3>Nasıl okunur?</h3><p><b>Benzetme:</b> Aynı sınıfı iki öğretmene ayrı ayrı “gruplara ayır” diyorsun, her biri öğrencilerin %80'ini görüyor. İkisi de aynı grupları kuruyorsa gruplar gerçektir. Her seferinde başka gruplar çıkıyorsa, veride olmayan bir ayrım zorlanıyordur. Doğru k'da noktalar 1'e yığılır, fazla k'da aşağı doğru dağılır.</p><p>Dene: olanak sayısını çıkar, ölçeklemeyi değiştir. Hangi k'nın kararlı kaldığına bak.</p></div>
+  <div class="box kritik"><h3>Kritik kod · Ben-Hur kararlılığı: k seçimi</h3><pre><code>def jaccard(a, b):
+    """İki kümelemenin çift sayımıyla Jaccard benzerliği: aynı kümede olan çiftlerin örtüşmesi."""
+    c = pd.crosstab(a, b).to_numpy()
+    n11 = comb(c, 2).sum(); A = comb(c.sum(1), 2).sum(); B = comb(c.sum(0), 2).sum()
+    return n11 / (A + B - n11)
+    # …
+for k in K_ARALIK:
+    benzerlik = []
+    for _ in range(50):
+        i1 = rng.choice(n, int(0.8 * n), replace=False); i2 = rng.choice(n, int(0.8 * n), replace=False)
+        e1 = pd.Series(KMeans(k, n_init=3, random_state=int(rng.integers(1e9))).fit_predict(Z[i1]), index=i1)
+        e2 = pd.Series(KMeans(k, n_init=3, random_state=int(rng.integers(1e9))).fit_predict(Z[i2]), index=i2)
+        ortak = np.intersect1d(i1, i2)
+        benzerlik.append(jaccard(e1[ortak].to_numpy(), e2[ortak].to_numpy()))
+    kararlilik[k] = np.array(benzerlik)</code></pre><p><b>Ne işe yarar?</b> Her k için ilanların iki ayrı %80'lik alt örneğini kümeler ve ikisinde de bulunan ilanlarda iki bölmenin ne kadar örtüştüğünü (çift sayımlı Jaccard) ölçer; 50 kez tekrarlar.</p><p><b>Neden kritik?</b> k=4 kararı buna dayanıyor ve bölümün makaleye dayanan kararı bu. Dirsek yöntemi net bir k göstermedi; kararlılık k=3'ün iki tepeli (kararsız), k≥5'in dağınık olduğunu gösterdi.</p></div>
   <div class="box yorum"><h3>Yorum <small>defterden</small></h3><p>Dirsek yöntemi net bir k göstermedi: küme içi kareler toplamı her adımda azalıyor ve tek belirgin yavaşlama k=4'ten sonra geliyor (düşüş %18'den %11'e iniyor). Bu, 1.1'de beklediğimiz "keskin kümeler değil süreklilik" tablosuyla uyumlu. Bu yüzden kararı kararlılık analizine bıraktık.</p>
 <p>Kararlılıkta verinin iki farklı %80'lik parçası ayrı ayrı kümelendi ve ortak ilanlarda iki sonucun ne kadar örtüştüğü ölçüldü (50 tekrar). k=2 neredeyse kusursuz (medyan 0,998). Ancak bu yalnızca küçük ve büyük evleri ayırıyor, yeni bir bilgi vermiyor. k=3'ün dağılımı iki tepeli: tekrarların çoğu 0,94 civarında, ama bir kısmı 0,37'ye kadar düşüyor. Yani veride birbirine yakın iki farklı "üçe bölme" var ve algoritma aralarında kararsız kalıyor. k=4 hem kararlı (medyan 0,976, en kötü 0,74) hem de dirseğin işaret ettiği nokta. k≥5'te medyan 0,68–0,80'e iniyor ve en kötü tekrarlar 0,50'nin altına düşüyor, yani algoritma veride olmayan sınırlar çiziyor.</p>
 <p>Bu nedenle <b>k=4</b> ile devam ediyoruz. 1.4'te bu seçimi fiyat dilimleriyle sınayacağız.</p></div>
@@ -279,6 +311,16 @@ ul.vd{margin:0;padding-left:20px}ul.vd li{margin:8px 0;max-width:90ch}
 <nav class="alt" aria-label="Bölüm 2 adımları"><a href="#b2-1">2.1 İki yöntem</a><a href="#b2-2">2.2 En aykırı 20 kayıt</a><a href="#b2-3">2.3 Modele etkisi</a></nav>
 <article class="adim" id="b2-1"><h3 class="ab">2.1 İki yöntem</h3>
 <div class="st alt"><p>Isolation Forest ve LOF; iki sıralamanın uyumu.</p></div>
+<div class="box kritik"><h3>Kritik kod · Üç aykırılık sıralaması</h3><pre><code>IF_TOHUM = [42, 43, 44, 45, 46]
+skor_if_tum = np.column_stack([-IsolationForest(n_estimators=200, max_samples=256, random_state=s, n_jobs=-1).fit(Z).score_samples(Z)
+                               for s in IF_TOHUM])            # yüksek = daha aykırı (makaledeki s(x, 256))
+skor_if = skor_if_tum.mean(axis=1)
+
+# LOF: deterministik; komşu sayısı k, en büyük yığından (tekrar.max()) büyük seçilmeli, yoksa yerel yoğunluk sonsuza gider
+LOF_K = [20, 50, 100]
+skor_lof_tum = {k: -LocalOutlierFactor(n_neighbors=k).fit(Z).negative_outlier_factor_ for k in LOF_K}
+LOF_ANA_K = 50
+skor_lof = skor_lof_tum[LOF_ANA_K]</code></pre><p><b>Ne işe yarar?</b> Aynı uzayda (fiyat, yapı, konaklama süresi, konum) üç sıralama üretir: Isolation Forest (5 tohumun ortalaması), LOF (k=50) ve karşılaştırma için tek değişkenli fiyat kuralı.</p><p><b>Neden kritik?</b> Isolation Forest rastgele olduğu için tek tohum yanıltıcı olurdu. LOF'ta k, birebir aynı noktada duran en büyük ilan yığınından büyük seçilmezse yerel yoğunluk sonsuza gider; veride yüzlerce aynı ilan var.</p></div>
 <figure class="gr"><img src="grafik/b2_01.png" width="1389" height="509" loading="lazy" alt="2.1 İki yöntem grafiği"><figcaption>Grafik: soldaki noktalar köşegene yakın olsaydı iki yöntem aynı sıralamayı verirdi; sağda aynı ilanlar fiyat ve kapasiteye göre.</figcaption></figure>
 <details class="tb"><summary>Tablolar ve çıktılar (4)</summary><div class="scroll"><table class="dataframe">
   <thead>
@@ -448,6 +490,7 @@ ul.vd{margin:0;padding-left:20px}ul.vd li{margin:8px 0;max-width:90ch}
 </article>
 <article class="adim" id="b2-2"><h3 class="ab">2.2 En aykırı 20 kayıt</h3>
 <div class="st alt"><p>Veri hatası mı, gerçek ama olağandışı mı?</p></div>
+
 <details class="tb" open><summary>Tablolar ve çıktılar (3)</summary><div class="scroll"><table class="dataframe">
   <thead>
     <tr style="text-align: right;">
@@ -1150,6 +1193,22 @@ ul.vd{margin:0;padding-left:20px}ul.vd li{margin:8px 0;max-width:90ch}
 </article>
 <article class="adim" id="b2-3"><h3 class="ab">2.3 Modele etkisi</h3>
 <div class="st alt"><p>Bu kayıtlar çıkarıldığında ya da işaretlendiğinde Proje 1 modelinin sonucu.</p></div>
+<div class="box kritik"><h3>Kritik kod · Aykırılık yalnız eğitim katında</h3><pre><code>def egitimde_skor(yontem, d_egitim):
+    """Aykırılık skoru yalnız eğitim katında öğrenilir ve yalnız eğitim katı için hesaplanır (yüksek = aykırı)."""
+    if yontem == "fiyat kuralı":
+        lf = np.log(d_egitim["fiyat"])
+        return ((lf - lf.median()) / (lf.quantile(0.75) - lf.quantile(0.25))).abs().to_numpy()
+    Zt = aykirilik_uzayi(d_egitim)                  # log + doldurma + ölçekleme, eğitim katının kendi istatistikleriyle
+    if yontem == "IF":
+        return -IsolationForest(n_estimators=200, max_samples=256, random_state=SEED, n_jobs=-1).fit(Zt).score_samples(Zt)
+    if yontem == "LOF":
+        return -LocalOutlierFactor(n_neighbors=LOF_ANA_K).fit(Zt).negative_outlier_factor_
+    raise ValueError(yontem)
+    # …
+        elif kurulum.startswith("Çıkar"):
+            s = egitimde_skor(kurulum.split("· ")[1], D.iloc[tr])
+            tut = s &lt; np.quantile(s, 1 - ORAN)       # eşik eğitim skorlarından
+            m = clone(hat).fit(X.iloc[tr][tut], y[tr][tut]); tahmin = m.predict(X.iloc[te]); cikan.append((~tut).sum())</code></pre><p><b>Ne işe yarar?</b> Aykırılık skoru ve "en aykırı %1" eşiği her katta yalnız eğitim ilanlarıyla hesaplanır; en aykırılar eğitimden çıkarılır, test katına dokunulmaz.</p><p><b>Neden kritik?</b> Skor bütün veride hesaplansaydı test ilanları da "kim aykırı" kararına katılırdı ve 2.3'ün sonucu sızıntıyla iyimser çıkardı.</p></div>
 <figure class="gr"><img src="grafik/b2_02.png" width="889" height="390" loading="lazy" alt="2.3 Modele etkisi grafiği"><figcaption>Grafik: her kutu, aynı 25 bölmede kurulumun referanstan farkı; 0 çizgisinin üstü iyileşme, altı kötüleşme demek.</figcaption></figure>
 <details class="tb"><summary>Tablolar ve çıktılar (6)</summary><div class="scroll"><table class="dataframe">
   <thead>
@@ -1228,6 +1287,7 @@ ul.vd{margin:0;padding-left:20px}ul.vd li{margin:8px 0;max-width:90ch}
 <p>★ ev sahibine ait boyut. Kesme noktaları yuvarlak sayılar; sonuca bakılarak ayarlanmadı.</p>
 <p><b>Olumlu sonuç.</b> İkili ölçütlerde (seçim oranı, TPR, FPR) "pahalı" dilim olumlu sonuç sayıldı. Gerçekten pahalı bir ilanı daha ucuz bir dilime koymak, Proje 1'in (2.5) yazdığı gibi, her gece kaybedilen gelir demek. Asıl ölçüt bu yüzden <b>fırsat eşitliği</b> (gruplarda eşit TPR); demografik eşitlik ve eşitlenmiş olasılıklar da raporlanıyor (gerekçe 3.1 (b) yorumunda).</p>
 <p><b>Bilerek yapmadıklarımız.</b> Ev sahibinin adından cinsiyet tahmin etmedik: böyle türetilmiş bir özellik hatalı ölçülür (makalenin ölçüm yanlılığı) ve ev sahiplerinin vermediği bir bilgiyi üretmek olur. Bölüm 1'in kümelerini alt grup olarak kullanmadık; kümelere göre hata Ek paket 1'in (E1.1) konusu.</p></div>
+
 <figure class="gr"><img src="grafik/b3_01.png" width="1390" height="540" loading="lazy" alt="3.0 Alt gruplar grafiği"><figcaption>Grafik: soldaki çubuklar her grubun gerçek pahalı oranını, sağdakiler grubun ilan sayısını gösterir; modelin tahmini bu hücrede kullanılmadı.</figcaption></figure>
 <details class="tb"><summary>Tablolar ve çıktılar (2)</summary><div class="scroll"><table class="dataframe">
   <thead>
@@ -1462,6 +1522,19 @@ ul.vd{margin:0;padding-left:20px}ul.vd li{margin:8px 0;max-width:90ch}
 <article class="adim" id="b3-2"><h3 class="ab">3.1 Alt gruplarda hata</h3>
 <div class="st alt"><p>Proje 1 modelinin alt gruplardaki hata oranları; adillik analizinde en az iki ölçüt.</p>
 <p>(a) Kat dışı tahminler ve gruplardaki hata; (b) adillik ölçütleri, karmaşıklık matrisleri ve belirsizlik.</p></div>
+<div class="box kritik"><h3>Kritik kod · Adillik ölçütleri ve taban oranı</h3><pre><code># Demografik eşitlik : seçim oranları eşit mi?        fark = max − min P(ŷ = pahalı | grup)
+# Fırsat eşitliği    : TPR'ler eşit mi?                fark = max − min P(ŷ = pahalı | y = pahalı, grup)
+# Eşitlenmiş olasılık: TPR ve FPR birlikte eşit mi?    fark = max(TPR farkı, FPR farkı)
+# Her biri 25 test katında ayrı hesaplanır → ortalama ± std.
+adillik = []
+for (r, k), kat in OLCUM[OLCUM["boyut"] != "bütün veri"].groupby(["tekrar", "kat"]):
+    for boyut, b in kat.groupby("boyut", sort=False):
+        aralik = lambda s: np.nanmax(s) - np.nanmin(s)
+        adillik.append({"boyut": boyut, "demografik eşitlik farkı": aralik(b["seçim oranı"]),
+                        "fırsat eşitliği farkı (TPR)": aralik(b["TPR"]),
+                        "eşitlenmiş olasılık farkı": max(aralik(b["TPR"]), aralik(b["FPR"])),
+                        "taban oranı farkı": aralik([np.mean(y[(ALT[boyut] == g).to_numpy() &amp; (KAT[r] == k)] == PAHALI)
+                                                     for g in SIRA[boyut]])})</code></pre><p><b>Ne işe yarar?</b> 25 test katının her birinde, her boyut için üç adillik farkını (seçim oranı, TPR, TPR ile FPR birlikte) ve grupların gerçek pahalı oranı (taban oranı) farkını hesaplar.</p><p><b>Neden kritik?</b> Bölümün ana bulgusu (süper ev sahibinde fırsat eşitliği farkı 0,263) buradan geliyor. Taban oranı farkını yan yana koymak, farkın modelden mi yoksa verinin kendisinden mi geldiğini ayırmayı sağlıyor.</p></div>
 <details class="tb" open><summary>Tablolar ve çıktılar (2)</summary><div class="scroll"><table class="dataframe">
   <thead>
     <tr style="text-align: right;">
@@ -2053,6 +2126,7 @@ Bütün veri, makro F1 (25 test katı): 0.662 ± 0.014 (Proje 1, 25 bölme: 0.66
 </article>
 <article class="adim" id="b3-3"><h3 class="ab">3.2 Nedenler</h3>
 <div class="st alt"><p>Temsil, ölçüm, vekil hedef; ya da modelin zayıfladığı koşullar.</p></div>
+
 <figure class="gr"><img src="grafik/b3_04.png" width="1787" height="490" loading="lazy" alt="3.2 Nedenler grafiği"><figcaption>Grafik: kırmızı noktalar/çubuklar ev sahibine ait boyutlar, mavi diğer boyutlar. (a)&#x27;da kesikli çizgi &#x27;model = gerçek&#x27;; (b)&#x27;de sıfırdan sapma, grubun karmasıyla açıklanamayan TPR farkı.</figcaption></figure>
 <details class="tb"><summary>Tablolar ve çıktılar (2)</summary><div class="scroll"><table class="dataframe">
   <thead>
@@ -2388,6 +2462,14 @@ Bütün veri, makro F1 (25 test katı): 0.662 ± 0.014 (Proje 1, 25 bölme: 0.66
 </article>
 <article class="adim" id="b3-4"><h3 class="ab">3.3 Gruba göre eşik <i>(isteğe bağlı)</i></h3>
 <div class="st alt"><p>Süper ev sahibi boyutundaki fırsat eşitliği farkı için basit bir son işleme denemesi ve başarıma maliyeti. Proje 1'de maliyete göre seçilmiş bir eşik olmadığı için başlangıç noktası Proje 1 modelinin kendi kararı (en olası dilim). Bu boyutu 3.1'in sonucuna bakarak seçtik: ev sahibine ait boyutlarda en büyük fark buradaydı ve 3.2'ye göre farkın yarısı ilan karmasıyla açıklanamıyor.</p></div>
+<div class="box kritik"><h3>Kritik kod · Gruba göre eşik: kaydırma eğitimde seçilir</h3><pre><code>        ic_cv = list(StratifiedGroupKFold(n_splits=3, shuffle=True, random_state=SEED + r).split(X.iloc[tr], y[tr], gruplar[tr]))
+        P_ic = cross_val_predict(clone(hat), X.iloc[tr], y[tr], cv=ic_cv, method="predict_proba")
+        hedef = tpr(y[tr], P_ic.argmax(1))                     # eğitim katının genel TPR'si (kaydırmasız)
+        deltalar = {}
+        for g in SIRA[HEDEF_BOYUT]:
+            m = grup_h[tr] == g
+            fark = [abs(tpr(y[tr][m], kaydir(P_ic[m], grup_h[tr][m], {g: dl})) - hedef) for dl in DELTA]
+            deltalar[g] = DELTA[int(np.argmin(fark))]</code></pre><p><b>Ne işe yarar?</b> Her gruba ayrı bir kaydırma (δ) seçer: eğitim katı kendi içinde ev sahibine göre 3'e bölünür, iç tahminlerle her grubun TPR'sini genel TPR'ye en yakın yapan δ bulunur, sonra dış test katına uygulanır.</p><p><b>Neden kritik?</b> δ test katında seçilseydi adillik iyileşmesi iyimser olurdu. Bu düzen sayesinde 0,263 → 0,043 sonucu ve bedeli (makro F1 −0,011) güvenilir.</p></div>
 <figure class="gr"><img src="grafik/b3_05.png" width="1290" height="440" loading="lazy" alt="3.3 Gruba göre eşik *(isteğe bağlı)* grafiği"><figcaption>Grafik: solda iki grubun TPR&#x27;si önce (gri) ve sonra (yeşil); sağda her test katında adillik farkı ile makro F1.</figcaption></figure>
 <details class="tb"><summary>Tablolar ve çıktılar (3)</summary><div class="scroll"><table class="dataframe">
   <thead>
@@ -2473,6 +2555,7 @@ Eğitim katlarında seçilen kaydırmalar (25 katta ort. ± std): {&#x27;δ (hay
 <nav class="alt" aria-label="Ek paket 1 adımları"><a href="#ek1-1">E1.1 Kümelere göre hata</a><a href="#ek1-2">E1.2 Küme bilgisi öznitelik olarak</a><a href="#ek1-3">E1.3 Küme başına model</a></nav>
 <article class="adim" id="ek1-1"><h3 class="ab">E1.1 Kümelere göre hata</h3>
 <div class="st alt"><p>Proje 1 modeli hangi kümelerde zayıf?</p></div>
+
 <figure class="gr"><img src="grafik/ek1_01.png" width="1389" height="449" loading="lazy" alt="E1.1 Kümelere göre hata grafiği"><figcaption>Grafik: sol, her kümede modelin makro F1&#x27;i (kesikli çizgi bütün veri); sağ, hatanın düşük ve yüksek tahmine ayrımı, siyah çizgi yalnız kümenin en sık dilimini tahmin eden baseline&#x27;ın hatası.</figcaption></figure>
 <details class="tb"><summary>Tablolar ve çıktılar (2)</summary><div class="scroll"><table class="dataframe">
   <thead>
@@ -2560,6 +2643,22 @@ Eğitim katlarında seçilen kaydırmalar (25 katta ort. ± std): {&#x27;δ (hay
 </article>
 <article class="adim" id="ek1-2"><h3 class="ab">E1.2 Küme bilgisi öznitelik olarak</h3>
 <div class="st alt"><p>Kümelemeyi hattın içine koyarak (sızıntısız) küme etiketinin katkısı.</p></div>
+<div class="box kritik"><h3>Kritik kod · Kümeleme hattın içinde</h3><pre><code>class KumeSutunu(BaseEstimator, TransformerMixin):
+    """X'e eğitim katında öğrenilmiş küme etiketini 'kume' sütunu olarak ekler."""
+    def __init__(self, k=KUME_AYAR["k"], seed=SEED):
+        self.k, self.seed = k, seed
+    def fit(self, X, y=None):
+        self.ka_ = KumeAta(k=self.k, seed=self.seed).fit(X); return self
+    def transform(self, X):
+        X = X.copy(); X["kume"] = "K" + pd.Series(self.ka_.ata(X), index=X.index).astype(str); return X
+
+on_kume = clone(hat.named_steps["on"])
+on_kume.set_params(transformers=on_kume.transformers + [("kume", OneHotEncoder(handle_unknown="ignore"), ["kume"])])
+hat_kume = Pipeline([("kume_ekle", KumeSutunu()), ("on", on_kume), ("model", clone(hat.named_steps["model"]))])</code></pre><p><b>Ne işe yarar?</b> Kümelemeyi modelin hattına ilk adım olarak koyar: her katta kümeler yalnız eğitim ilanlarıyla kurulur, test ilanları bu kümelere atanır ve "kume" sütunu modele girer.</p><p><b>Neden kritik?</b> Bölüm 1'in bütün veriyle kurduğu kümeleri doğrudan kullanmak test ilanlarının bilgisini modele sızdırırdı. Hattın içinde kurulan kümeler Bölüm 1'dekilerle %99,4 aynı çıktı, yani sızıntısız düzen sonucu bozmadan kuruldu.</p></div><div class="box kritik"><h3>Kritik kod · Nadeau–Bengio düzeltilmiş t testi</h3><pre><code>def nadeau_bengio(fark, n_test, n_egitim):
+    """Örtüşen bölmeler için düzeltilmiş t testi: var × (1/J + n_test/n_eğitim)."""
+    fark = np.asarray(fark); J = len(fark)
+    t = fark.mean() / np.sqrt((1 / J + n_test / n_egitim) * fark.var(ddof=1))
+    return t, 2 * stats.t.sf(abs(t), J - 1)</code></pre><p><b>Ne işe yarar?</b> Aynı 25 bölmedeki iki modelin farkını test eder; farkların varyansını bölmelerin örtüşmesine göre büyütür.</p><p><b>Neden kritik?</b> 25 bölmenin eğitim kümeleri büyük ölçüde örtüştüğü için sıradan t testi onları bağımsız sayar ve küçük farkları "anlamlı" gösterirdi.</p></div>
 <details class="tb" open><summary>Tablolar ve çıktılar (4)</summary><div class="scroll"><table class="dataframe">
   <thead>
     <tr style="text-align: right;">
@@ -2585,6 +2684,7 @@ Baseline (Proje 1, sınıf oranlarıyla rastgele tahmin): 0.334</pre><pre>Küme 
 </article>
 <article class="adim" id="ek1-3"><h3 class="ab">E1.3 Küme başına model</h3>
 <div class="st alt"><p>Kümelere göre ayrı modeller ile tek model.</p></div>
+
 <figure class="gr"><img src="grafik/ek1_02.png" width="1489" height="449" loading="lazy" alt="E1.3 Küme başına model grafiği"><figcaption>Grafik: sol, her nokta bir bölmedeki fark (siyah elmas ort ± std, kırmızı çizgi &#x27;fark yok&#x27;); sağ, aynı test ilanlarında her kümede üç kurulumun makro F1&#x27;i.</figcaption></figure>
 <details class="tb"><summary>Tablolar ve çıktılar (3)</summary><div class="scroll"><table class="dataframe">
   <thead>
@@ -2670,6 +2770,7 @@ Baseline (Proje 1, sınıf oranlarıyla rastgele tahmin): 0.334</pre><pre>Küme 
 <p><b>Seçenek: B · Açıklanabilirlik.</b> Gerekçe:</p>
 <ul><li><b>A bu veriye uymuyor.</b> Veride zaman boyutu yok: bütün ilanlar tek bir taramadan (25 Eylül 2026) geliyor, "eskiyle eğit, yeniyle sına" diye bölünebilecek iki dönem yok. Metin alanları (ilan adı, açıklama) ise Proje 1'in temizlenmiş verisinde yok; Proje 1'de metni modele katmama kararı alınmıştı (yalnız açıklamanın uzunluğu kullanıldı). Seçenek A, Proje 1'in model tablosunu yeniden kurmayı gerektirirdi.</li><li><b>B, Proje 1'de yapılan işin üzerine kuruluyor.</b> Proje 1 Ek paket 1'de (E1.3) permütasyon önemini aynı üye hesapladı; yönerge (5. bölüm) bu sonucun yeniden hesaplanmamasını, raporlanmasını istiyor. Yeni iş onun üstüne geliyor: kısmi bağımlılık, alt gruplarda önem ve korunan özellik vekili.</li><li><b>B, Bölüm 3 ve model kartıyla doğrudan bağlı.</b> Bölüm 3 modelin <i>nerede</i> farklı davrandığını gösterdi; B modelin <i>neye bakarak</i> karar verdiğini ve bunun gruplara göre değişip değişmediğini soruyor. Bulgular model kartına eklenecek.</li></ul>
 <p><b>Proje 1'den devralınan ve değişen.</b> Proje 2'de model 300 ağaçtan 150 ağaca indirildi (gerekçe Proje 1 E1.2'nin doyum eğrisi; ortak bölümde raporlanıyor). Yönergenin 5. bölümüne göre model değiştiğinde devralınan sonuç yeni modelle yeniden çalıştırılıp raporlanır (güncelleme, tekrar değil). Bu yüzden önce Proje 1'in sonucunu olduğu gibi raporluyoruz (E2.0), sonra aynı protokolle 150 ağaçlı modelde güncelliyoruz (E2.1 a).</p></div>
+
 <details class="tb" open><summary>Tablolar ve çıktılar (2)</summary><div class="scroll"><table class="dataframe">
   <thead>
     <tr style="text-align: right;">
@@ -2846,6 +2947,21 @@ En önemli altı öznitelik (Proje 1): [&#x27;log_min_gece&#x27;, &#x27;kapasite
 <div class="st alt"><p><b>A:</b> metin/oturum bilgisinin modele katkısı ya da zamana göre bölmede başarımın değişimi. <b>B:</b> permütasyon önemi ve kısmi bağımlılık grafikleri; açıklamaların alt gruplar arasında tutarlılığı; model kartına ekleme.</p>
 <p>Dört adımda: <b>(a)</b> permütasyon öneminin 150 ağaçlı modelle güncellenmesi, <b>(b)</b> en önemli iki öznitelik için kısmi bağımlılık, <b>(c)</b> önemin Bölüm 3'ün alt gruplarında karşılaştırılması, <b>(d)</b> en önemli öznitelikler arasında korunan özelliğin vekili olan bir öznitelik var mı. Model kartına eklenenler en sonda.</p>
 <h4 class="ara">E2.1 (a) Permütasyon önemi: Proje 1 sonucu ve 150 ağaçlı modelle güncelleme</h4></div>
+<div class="box kritik"><h3>Kritik kod · Permütasyon önemi test katında</h3><pre><code>for k, (tr, te) in enumerate(E2_BOLMELER):
+    m = rastgeleli_hat().fit(X_E2.iloc[tr], y[tr])
+    E2_MODELLER.append(m)
+    kat_f1.append(f1_score(y[te], m.predict(X_E2.iloc[te]), average="macro"))
+    pi = permutation_importance(m, X_E2.iloc[te], y[te], scoring="f1_macro", n_repeats=10, random_state=SEED, n_jobs=1)
+    kat_onem.append(pd.DataFrame({"ort": pi.importances_mean, "std": pi.importances_std}, index=X_E2.columns))</code></pre><p><b>Ne işe yarar?</b> Her katta modeli eğitim kısmında kurar; önemi, test kısmında bir sütun karıştırılınca makro F1'in ne kadar düştüğüyle ölçer. İki rastgele kontrol sütunu da modele eklenir.</p><p><b>Neden kritik?</b> Gini önemi eğitim verisinde ölçüldüğü için iyimserdir. Test katında ölçülen önem ve rastgele sütunlardan oluşan eşik, "ev sahibi girdileri gürültü düzeyinde" sonucunu mümkün kılıyor.</p></div><div class="box kritik"><h3>Kritik kod · Vekil testi: ev sahibine göre bölünmüş AUC</h3><pre><code>#  - Model: HistGradientBoosting (eksik değeri kendi işler; kategorikler sıra kodlanır), ev sahibine göre 5 kat (E2_BOLMELER)
+#    → aynı ev sahibinin ilanları hem eğitimde hem testte olmaz; aksi hâlde "ev sahibini tanımak" vekil gibi görünürdü
+#  - Ölçüt: test katında ROC AUC, 5 kat ortalama ± std (0,5 = hiç bilgi yok)
+    # …
+def auc_cv(sutunlar, hedef):
+    s = []
+    for tr, te in E2_BOLMELER:
+        m = vekil_hatti(sutunlar).fit(X.iloc[tr][sutunlar], hedef[tr])
+        s.append(roc_auc_score(hedef[te], m.predict_proba(X.iloc[te][sutunlar])[:, 1]))
+    return np.mean(s), np.std(s)</code></pre><p><b>Ne işe yarar?</b> En önemli özniteliklerin bir ev sahibi grubunu (ör. süper ev sahibi) tek başına ne kadar ayırt ettiğini, ev sahibine göre bölünmüş 5 katta AUC ile ölçer.</p><p><b>Neden kritik?</b> Ev sahibine göre bölünmeseydi model aynı ev sahibinin ilanlarını tanıyarak yüksek AUC alırdı. "En az konaklama süper ev sahibini 0,748 AUC ile ele veriyor" sonucu bu ayrımla anlam kazanıyor.</p></div>
 <figure class="gr"><img src="grafik/ek2_01.png" width="989" height="690" loading="lazy" alt="E2.1 Analiz grafiği"><figcaption>Grafik: çubuklar 5 test katının ortalaması ± std (kırmızı: rastgele kontrol sütunları); siyah elmaslar Proje 1&#x27;in sonucu.</figcaption></figure>
 <details class="tb"><summary>Tablolar ve çıktılar (3)</summary><div class="scroll"><table class="dataframe">
   <thead>
@@ -3810,6 +3926,26 @@ Kaynak girdilerin modeldeki permütasyon önemi (E2.1 a, 5 kat ort. ± std · s�
 <div class="st alt"><p>Ek paket 2'nin bulguları model kartına (defterin sonunda) şu satırlarla eklendi:</p>
 <ul><li><b>Açıklanabilirlik:</b> Model fiyat dilimini önce en az konaklama süresine (permütasyon önemi 0,042 ± 0,006), sonra kapasite (0,030 ± 0,004), yatak odası (0,026 ± 0,006) ve lisans durumuna (0,020 ± 0,001) bakarak veriyor; ev sahibine ait girdilerin kendi önemi gürültü düzeyinde. Kısmi bağımlılık: 1–3 geceden 100+ geceye "pahalı" olasılığı yaklaşık 0,11 düşüyor; kapasite 1'den 8 kişiye çıkarken 0,26'dan 0,43'e yükseliyor ve sonra düzleşiyor.</li><li><b>Sınırlılıklar:</b> Önem sıralaması 100+ gecelik ilanlarda ve süper ev sahiplerinde genelden farklı; ≥ 100 gecelik ilanlarda model yalnız kapasiteye ve oda tipine dayanıyor ve grubun makro F1'i 0,465. En az konaklama ve lisans durumu ev sahibi profilinin orta düzeyde vekili (AUC 0,67–0,75).</li><li><b>Uygun olmayan kullanımlar:</b> Süper ev sahibi bilgisini modelden çıkarmanın ev sahibi gruplarındaki farkı gidereceği varsayımı; kısmi bağımlılık eğrilerinin "konaklama süresini değiştirirsem fiyat dilimim değişir" diye nedensel okunması.</li></ul></div>
 </article>
+</div></section><section class="band bolum" id="ortak"><div class="wrap"><div class="bbas"><p class="kim">Ortak bölümler · ekip</p><h2>Devralınanlar, sonuç, tez yönleri, model kartı</h2>
+<p class="st">Ortak defterin sonundaki bölümler, defterden olduğu gibi. Taslak olanlar sahibinin onayını bekliyor: okuyup düzeltmeyi ya da onayı Barış'a iletmen yeterli.</p>
+<div class="links"><a href="https://github.com/efulii/datamining/blob/main/proje2/BIL545_Proje2.ipynb" target="_blank" rel="noopener">Ortak defter ↗</a></div></div>
+<nav class="alt" aria-label="Ortak bölümler"><a href="#ortak-1">Proje 1&#x27;den devralınanlar ve düzeltmeler</a><a href="#ortak-2">Sonuç ve sınırlılıklar</a><a href="#ortak-3">Tez ve araştırma yönleri</a><a href="#ortak-4">Model kartı</a></nav>
+<article class="adim" id="ortak-1"><h3 class="ab">Proje 1&#x27;den devralınanlar ve düzeltmeler</h3><p class="st">Sorumlu: Kübra Girit Kopuz · <span class="rz yarim">taslak · onay bekliyor</span></p><div class="box"><p><b>Aldıklarımız.</b> Proje 1'in temizlenmiş verisi (24.553 ilan, 8.550 ev sahibi, 24 girdi), en iyi modeli (rastgele orman, ön işleme hattıyla birlikte), değerlendirme düzeni (ev sahibine göre katmanlı 5 kat × 5 tekrar, tohumlar 42–46) ve kat dışı tahminleri (<code>p1_oof_tahmin</code>, <code>p1_oof_olasilik_*</code>). Hepsi aşağıdaki hücreyle indirilir. Proje 2'nin bütün bölümleri aynı veriyi, modeli ve bölmeleri kullanır; bu yüzden bölümlerin sonuçları hem birbiriyle hem Proje 1 ile karşılaştırılabilir.</p>
+<p><b>Düzeltmeler ve etkileri.</b></p>
+<div class="scroll"><table><tr><th>Düzeltme</th><th>Gerekçe</th><th>Sonuca etkisi</th></tr><tr><td>Ağaç sayısı 300 → 150</td><td>Proje 1 E1.2'de öğrenme eğrisi 150 ağaçta doyuma ulaşmıştı; 300 ağaç başarım katmadan süreyi ve dosyayı ikiye katlıyordu.</td><td>25 bölmede makro F1 0,663 ± 0,014 → 0,662 ± 0,014; kat dışı 0,664 → 0,664; model dosyası 37 → 19 MB. Permütasyon önemi sıralaması korundu (Spearman 0,906, E2.1 a).</td></tr><tr><td>Sürümlerin sabitlenmesi</td><td>Proje 1 teslim defteri scikit-learn 1.6.1 ve pandas 2.2.3 ile yeniden çalıştırıldı; model, veri ve protokol bu sürümle kaydedildi. Yükleme hücresi farklı bir sürümde uyarı verir.</td><td>Sonuçlar Proje 1 raporuyla birebir aynı (kat dışı makro F1 0,664; Bölüm 3'te kat dışı tahminlerin %100'ü aynı).</td></tr><tr><td>Geri bildirim: sunumda koda da yer verilmesi</td><td>Hocamız Proje 1'i genel olarak beğendi; sunumda koda da yer verilmesini önerdi.</td><td>Hocamızın geri bildirimine istinaden Proje 2 sunumuna her bölümün kritik kodlarını ekledik: her kodun altında ne işe yaradığı ve neden kritik olduğu yazıyor (Proje 2 sayfasındaki "Kritik kod" kutuları; kod ortak defterden birebir alınıyor). Sonuçları değiştirmez; yöntemin nasıl uygulandığını sunumda görünür kılar.</td></tr></table></div>
+<p><b>Proje 2'den Proje 1'e dönen bulgu.</b> 2.2'de incelenen 20 aykırı ilanın 12'si veri hatası çıktı (5 fiyat, 7 yapı). Ancak bu ilanları eğitimden çıkarmak ya da işaretlemek modeli değiştirmedi (2.3, bütün farklar ±0,004 içinde). Bu yüzden Proje 1'in temizleme adımı değiştirilmedi; bulgu sınırlılıklara yazıldı.</p></div></article>
+<article class="adim" id="ortak-2"><h3 class="ab">Sonuç ve sınırlılıklar</h3><p class="st">Sorumlu: Barış Refik Aykent · <span class="rz ok">tamam</span></p><div class="box"><p><b>Ortak sonuç.</b> Proje 1 modeli ortalama başarım açısından sağlam, ama bütün gruplara aynı biçimde hata yapmıyor.</p>
+<p><b>Güvenilir bulgular.</b></p>
+<ul><li>Model üç ayrı müdahaleye karşı değişmedi: aykırı ilanları çıkarmak (bütün farklar ±0,004 içinde, 2.3), küme bilgisini eklemek (−0,0004, E1.2) ve küme başına model kurmak (−0,003, E1.3). Ağaç sayısını 300'den 150'ye indirmek de modelin neye baktığını değiştirmedi (Spearman 0,906, E2.1 a). Model fiyat dilimine en az konaklama, kapasite, yatak odası ve lisans durumu üzerinden karar veriyor; ev sahibine ait girdilerin kendi önemi gürültü düzeyinde.</li><li>Hata gruplara göre yön değiştiriyor: model küçük evleri gerçeğinden ucuz, büyük evleri gerçeğinden pahalı tahmin ediyor. Bu desen birbirinden bağımsız iki analizde aynı çıktı: kümelerde (E1.1) ve kapasite gruplarında (3.1).</li><li>En büyük adillik farkı süper ev sahibinde: fırsat eşitliği farkı 0,263 ± 0,042 (3.1). Fark grupların taban oranından geliyor ve modelin karar kuralında büyüyor (3.2). Gruba göre eşikle 0,043'e iniyor, bedeli makro F1'de −0,011 (3.3). Ev sahibi bilgisi modelden çıkarılsa bile en az konaklama süresi bu grubu kısmen ele veriyor (AUC 0,748, E2.1 d); yani "farkında olmayarak adillik" bu veride işe yaramaz.</li><li>İlanlar evin yapısına göre 4 kararlı segmente ayrılıyor (medyan Jaccard 0,976, 1.2). Segmentler fiyatla dış doğrulanıyor, ama fiyatı tek başına kapasiteden daha iyi açıklamıyor (Cramér's V 0,341'e karşı 0,353, 1.4).</li></ul>
+<p><b>Daha az güvenilir olanlar.</b> 2.2'de incelenen 20 aykırı ilanın 12'si veri hatası çıktı, ama bu küçük bir örneklem ve kararlar elle verildi. Otel odası, ortak oda ve K4 gibi küçük gruplarda belirsizlik büyük. Kısmi bağımlılık eğrisi 15–99 gece arasında neredeyse hiç ilan olmayan bir aralıktan geçiyor; oradaki şekil modelin ara değerlemesi.</p>
+<p><b>Söyleyemediklerimiz.</b></p>
+<ul><li>Önem ve kısmi bağımlılık nedensellik göstermez: "süper ev sahibi daha yüksek fiyat istiyor" diyemeyiz.</li><li>Veride cinsiyet, yaş ya da köken yok; adillik yalnız ev sahibine ait boyutlarla ölçüldü.</li><li>Veri tek bir kazımadan (Eylül 2026) geliyor; bulguların mevsime ya da zamana göre değişip değişmediğini bilmiyoruz.</li><li>Fiyatı hatalı ilanlar test etiketlerinde duruyor; skorlar gerçek değerden biraz düşük olabilir.</li></ul></div></article>
+<article class="adim" id="ortak-3"><h3 class="ab">Tez ve araştırma yönleri</h3><p class="st">Sorumlu: Elif Öztürk · <span class="rz yarim">taslak · onay bekliyor</span></p><div class="box"><p><b>Verilen yön:</b> Bu proje, İstanbul'daki kısa dönem kiralamaların ilçelere göre etkisini inceleyen yerel bir tezin öncülü olabilir.</p>
+<p><b>1. Araştırma sorusu (tek cümle):</b> İstanbul'da bir ilçedeki kısa dönem kiralama yoğunluğu ve ticarileşmesi (çok ilanlı işletmecilerin payı), o ilçede uzun dönem kiraları ve kiralık konut arzını nasıl etkiliyor?</p>
+<p><b>2. Projenizden çıkan gerekçe (en az bir kaynak):</b> İlanlar birkaç ilçede yoğunlaşıyor: 39 ilçenin yalnız üçü (Beyoğlu %28,2, Fatih %15,8, Şişli %13,6) ilanların %57,6'sını barındırıyor. Piyasanın yapısı ilçeye göre çok farklı: 10+ ilanlı ev sahiplerinin payı Bahçelievler'de %72, Üsküdar'da %24 (genel %37); en az 30 gecelik ilanların payı Esenyurt'ta %55, Beyoğlu'nda %17. Yani bazı ilçelerde platform turist konaklamasından çok uzun dönem kiralık konut piyasasının bir parçası. Proje bulguları bu farkın evin yapısından gelmediğini gösteriyor: yapı kümeleri bütün ilçelerde aynı merkezde toplanıyor (1.4), konum modelde ikinci planda kalıyor (E2.1 a), ama modelin hata oranı ilçeye göre 0,246 (Esenyurt) ile 0,387 (Fatih) arasında değişiyor (genel 0,336) ve en az konaklama süresi en önemli girdi (E2.1). Barron, Kung ve Proserpio (2021) ABD'de Airbnb ilanlarındaki %1'lik artışın kiraları %0,018, konut fiyatlarını %0,026 artırdığını; Wachsmuth ve Weisler (2018) bu etkinin ticari işletmecilerin yoğun olduğu merkezi semtlerde toplandığını gösteriyor. İstanbul'da ilçeler arasındaki bu yapı farkı, etkinin de ilçeye göre farklı olabileceğini düşündürüyor.</p>
+<p><b>3. Gerekenler (veri, yöntem, değerlendirme):</b> <i>Veri:</i> Inside Airbnb İstanbul'un birden çok kazıması ile ilçe × dönem paneli (ilan sayısı, ticari işletmeci payı, uzun konaklama payı, lisans durumu); ilçe düzeyinde uzun dönem kira ve kiralık ilan sayısı (emlak ilan sitelerinin kira endeksleri), nüfus ve konut stoku (TÜİK). <i>Yöntem:</i> İlçe ve dönem sabit etkili panel regresyon; nedensellik için Barron vd.'nin araç değişken yaklaşımı (platformun genel ilgisi × ilçenin turistik çekiciliği) ya da kısa dönem kiralamaya izin zorunluluğu getiren düzenlemenin önce/sonra karşılaştırması. <i>Değerlendirme:</i> Zamana göre bölme (eski dönemle kur, yeni dönemle sına); ilçe düzeyinde kümelenmiş standart hatalar; Proje 2'den gelen kurallar: ev sahibine göre bölme, aykırı fiyatların temizlenmesi (2.2), ticari işletmecinin 10+ ilan olarak tanımı (Bölüm 3).</p>
+<p><b>4. Fizibilite ve riskler:</b> Inside Airbnb'nin geçmiş kazımaları açık (CC BY 4.0), ama aralıklı. En büyük risk ilçe düzeyinde güvenilir kira verisi: resmi endeksler il düzeyinde. Kazıma ilanları gösterir, gerçekleşen kiralamaları göstermez; doluluk için yorum sayısı vekil olarak kullanılabilir. 39 ilçenin çoğunda ilan az, bu yüzden istatistiksel güç düşük; çalışma ilanların yoğun olduğu 6–8 ilçeye odaklanmalı. İzin düzenlemesi dönemler arasında yapısal bir kırılma yaratıyor; bu hem bir risk hem de bir doğal deney fırsatı (lisans durumu veride var: %57 numaralı, %31 numarasız).</p></div></article>
+<article class="adim" id="ortak-4"><h3 class="ab">Model kartı</h3><p class="st">Sorumlu: Alicem Elverdi · <span class="rz ok">tamam</span></p><div class="box"><div class="scroll"><table><tr><th>Alan</th><th>İçerik</th></tr><tr><td>Model</td><td>Proje 1'in en iyi modeli: rastgele orman (150 ağaç, yaprakta en az 2 ilan, <code>random_state=42</code>). Ön işleme hattın içinde: sayısal girdilerde medyanla doldurma, eksiklik göstergesi ve standartlaştırma; kategorik girdilerde bire-bir kodlama; mülk tipinde 30'dan az ilanı olan tipler birleşik. Proje 1 teslimindeki 300 ağaç, Proje 1 E1.2'nin doyum eğrisine dayanarak 150'ye indirildi. Bu değişiklik başarımı ve açıklamayı değiştirmedi: makro F1 0,662 ± 0,014 (Proje 1'den devralınanlar); permütasyon önemi sıralamasının Proje 1 ile uyumu Spearman 0,906 (E2.1 a). Dosya: <code>p1_hat.joblib</code> (scikit-learn 1.6.1).</td></tr><tr><td>Amaç</td><td>İstanbul'daki bir Airbnb ilanının gecelik fiyat dilimini (ucuz &lt; 2.750 TL ≤ orta &lt; 5.100 TL ≤ pahalı) ilanın yapısı, konumu, kuralları, ev sahibi bilgisi ve geçmiş yorumlarından tahmin etmek. Bir ders projesi kapsamında kuruldu: fiyat dilimini belirleyen etkenleri ve modelin hangi ilanlarda zayıf kaldığını incelemek için. Bir ürün ya da karar sistemi değildir.</td></tr><tr><td>Veri</td><td>Inside Airbnb · İstanbul · 25 Eylül 2026 kazıması (CC BY 4.0). Fiyatı olan 24.553 ilan, 8.550 ev sahibi, 24 girdi (Proje 1'den devralınanlar). Hedef, ev sahibinin belirli tarihler için verdiği teklif fiyatının tercillerle üçe bölünmesi; taban oranları 0,338 / 0,328 / 0,333 (3.0). Gerçekleşen kira değil, istenen fiyat. Fiyatı olmayan ilanlar (çoğu pasif) veride yok. İlanların %37,1'i 10+ ilanlı ev sahiplerine ait (3.0). Girdilerde yorum sayısı ve puanlar var (Proje 1 senaryosu: mevcut ilan).</td></tr><tr><td>Değerlendirme</td><td>Ev sahibine göre tabakalı gruplu çapraz doğrulama: 5 kat × 5 tekrar, tohum 42–46. Aynı ev sahibinin ilanları hiçbir bölmede hem eğitimde hem testte bulunmuyor. Ana ölçüt makro F1. Bütün alt grup ölçütleri test katı tahminlerinden hesaplandı ve ortalama ± std olarak verildi.</td></tr><tr><td>Başarım (alt gruplar dahil)</td><td><b>Bütün veri:</b> makro F1 <b>0,662 ± 0,014</b>, hata oranı 0,337 ± 0,014. Sınıf oranlarıyla rastgele tahmin 0,334 (E1.2). <b>Alt gruplar (3.1):</b> makro F1 en düşük ≥ 100 gecelik tekliflerde (0,470 ± 0,024), 1–2 kişilik ilanlarda (0,577 ± 0,032) ve özel odalarda (0,580 ± 0,019). Pahalı ilanları yakalama oranı (TPR) gruplara göre çok farklı: 5+ kişilik evlerde 0,911 ± 0,015, özel odalarda 0,302 ± 0,040, ≥ 100 gecelik tekliflerde 0,283 ± 0,045. <b>Ev sahibine ait boyutlar (3.1, 3.3):</b> en büyük fark süper ev sahibinde. TPR 0,825'e karşı 0,562, fırsat eşitliği farkı 0,263 ± 0,042. Gruba göre eşik kaydırmayla bu fark 0,043 ± 0,033'e iniyor; bedeli makro F1'de −0,011. <b>Kümeler (E1.1):</b> en düşük makro F1 az donanımlı küçük evlerde (K1, 0,527 ± 0,024). Büyük grup evlerinde (K4) model, her ilana "pahalı" diyen baseline'dan yalnız biraz iyi (hata 0,164'e karşı 0,187). Otel odası (264 ilan) ve ortak oda (149 ilan) için sayılar güvenilir değil.</td></tr><tr><td>Açıklanabilirlik (Ek paket 2)</td><td>Model fiyat dilimini önce <b>en az konaklama süresine</b> bakarak veriyor (permütasyon önemi 0,042 ± 0,006). Ardından kapasite (0,030 ± 0,004), yatak odası (0,026 ± 0,006) ve lisans durumu (0,020 ± 0,001) geliyor (E2.1 a). Ev sahibine ait girdilerin (süper ev sahibi, ilan sayısı, ev sahipliği süresi) kendi önemi gürültü düzeyinde ya da küçük. Kısmi bağımlılık (E2.1 b): 1–3 geceden 100+ geceye "pahalı" olasılığı yaklaşık 0,11 düşüyor; kapasite 1'den 8 kişiye çıkarken 0,26'dan 0,43'e yükseliyor, sonra düzleşiyor. Önem sıralaması alt gruplarda değişiyor (E2.1 c): ≥ 100 gecelik ilanlarda model yalnız kapasiteye ve oda tipine dayanıyor; süper ev sahiplerinde büyüklüğe ve donanıma yaslanıyor.</td></tr><tr><td>Sınırlılıklar</td><td>(1) <b>Hedef bir vekil.</b> 100+ gecelik tekliflerin gecelik fiyatı uzun dönem fiyatından türetiliyor; modelin en önemli girdisi de en az konaklama (E2.1 a). Model kısmen "ilan kısa mı uzun dönem mi" bilgisini öğreniyor. (2) <b>Tek bir kesit:</b> Eylül 2026, TL; dilim sınırları başka bir tarihte geçerli değil. (3) <b>Veri hataları:</b> Bölüm 2'de incelenen 20 aykırı ilanın 12'si veri hatası (5 fiyat, 7 otel ya da pansiyon ilanında bütün tesisin büyüklüğü). Bunları çıkarmak ya da işaretlemek skoru değiştirmiyor (fark ±0,001, std ≈ 0,004; 2.3), ama hatalı etiketler test katlarında da duruyor. (4) <b>Hatanın yönü gruplara göre tersine dönüyor:</b> ≥ 100 gecelik ve küçük ilanlarda düşük tahmin, 5+ kişilik evlerde ve süper ev sahiplerinde yüksek tahmin (3.1, E1.1). Fark en olası dilimi seçme adımında büyüyor (3.2). (5) <b>Korunan kişi özelliği yok:</b> adillik yalnız ev sahibine ait boyutlarda incelenebildi. En az konaklama ve lisans durumu, ev sahibi profilinin orta düzeyde vekili (AUC 0,67–0,75; E2.1 d). (6) <b>Gini önemi yanıltıcı:</b> Proje 1'de rastgele bir sütunu 13. sıraya koydu (Proje 1 E1.3). Bu yüzden açıklamalar yalnız permütasyon önemi ve kısmi bağımlılıkla verildi.</td></tr><tr><td>Uygun olmayan kullanımlar</td><td>(1) Bir ilanın kesin fiyatını önermek ya da ev sahibine fiyatını değiştirmesini söylemek: model yalnız dilim tahmin ediyor ve hedef gerçekleşen kira değil. (2) Başka bir şehirde ya da başka bir tarihte kullanmak. (3) Ev sahipleri hakkında karar almak (denetim, sıralama, platformdan çıkarma): hatanın yönü ev sahibi gruplarına göre değişiyor. (4) 100+ gecelik ilanlarda ve özel odalarda pahalı ilanı tespit etmek (TPR ≈ 0,3). (5) Süper ev sahibi bilgisini modelden çıkarmanın grup farkını gidereceğini varsaymak: aynı bilgi konaklama süresi ve lisanstan geri geliyor (E2.1 d). (6) Önemleri ve kısmi bağımlılık eğrilerini nedensel okumak, örneğin "konaklama süresini değiştirirsem fiyat dilimim değişir" demek.</td></tr></table></div></div></article>
 </div></section>
 
 <style>
@@ -3825,12 +3961,12 @@ ul.kural{list-style:none;padding:0;margin:0;display:grid;gap:8px}ul.kural li{dis
 <section class="band" id="durum"><div class="wrap">
  <h2>Teslim durumu · Proje 2</h2>
  <p class="st" style="margin:-4px 0 14px">Depodaki defterlere bakılarak yönergenin zorunlu parçaları (3.2–3.3) kontrol edildi. Sorumlular ekipte kabul edilen görev dağılımına göre.</p>
- <div class="box"><div class="figs"><div class="f1 k"><small>Tamamlanan parça</small><b>8 / 10</b><i>ortak defterde</i></div><div class="f1"><small>Ortak defter baştan sona</small><b>çalışıyor</b><i>Tümünü çalıştır kuralı</i></div><div class="f1"><small>Son yükleme (proje2)</small><b style="font-size:18px">22.12.2026 22:15</b><i>Barış Aykent · bd1820b</i></div></div>
+ <div class="box"><div class="figs"><div class="f1 k"><small>Tamamlanan parça</small><b>8 / 10</b><i>ortak defterde</i></div><div class="f1"><small>Ortak defter baştan sona</small><b>çalışıyor</b><i>Tümünü çalıştır kuralı</i></div><div class="f1"><small>Son yükleme (proje2)</small><b style="font-size:18px">22.12.2026 22:32</b><i>Barış Aykent · 08fcb6b</i></div></div>
 <h3 style="margin-top:18px">Bölümler</h3><div class="scroll"><table class="durum"><thead><tr><th>Parça</th><th>Sorumlu</th><th>Durum</th><th>Kendi defteri</th><th>Ortak defter</th><th>Okuma</th><th>Varsayım</th><th>Katkı</th><th>YZ</th><th>Kaynak</th></tr></thead><tbody>
 <tr><td><b>Bölüm 1 · Kümeleme</b></td><td>Barış</td><td><span class="rz ok">Ortak defterde</span></td><td>Bolum1_Baris<br><small>4/4 yorum · varsayım · 13.12.2026 07:33</small></td><td>4/4 yorum · 5/5 kod</td><td><span class="rz ok">var</span></td><td><span class="rz ok">var</span></td><td><span class="rz ok">var</span></td><td><span class="rz ok">var</span></td><td><span class="rz ok">var</span></td></tr>
-<tr><td><b>Bölüm 2 · Aykırı gözlem</b></td><td>Kübra</td><td><span class="rz ok">Ortak defterde</span></td><td>Bolum2_Kubra<br><small>3/3 yorum · varsayım · 13.12.2026 22:25</small></td><td>3/3 yorum · 6/6 kod</td><td><span class="rz ok">var</span></td><td><span class="rz ok">var</span></td><td><span class="rz ok">var</span></td><td><span class="rz yok">eksik</span></td><td><span class="rz ok">var</span></td></tr>
+<tr><td><b>Bölüm 2 · Aykırı gözlem</b></td><td>Kübra</td><td><span class="rz ok">Ortak defterde</span></td><td>Bolum2_Kubra<br><small>3/3 yorum · varsayım · 13.12.2026 22:25</small></td><td>3/3 yorum · 6/6 kod</td><td><span class="rz ok">var</span></td><td><span class="rz ok">var</span></td><td><span class="rz ok">var</span></td><td><span class="rz ok">var</span></td><td><span class="rz ok">var</span></td></tr>
 <tr><td><b>Bölüm 3 · Alt grup ve adillik</b></td><td>Elif</td><td><span class="rz ok">Ortak defterde</span></td><td>Bolum3_Elif<br><small>5/5 yorum · varsayım · 18.12.2026 12:44</small></td><td>5/5 yorum · 5/5 kod</td><td><span class="rz ok">var</span></td><td><span class="rz ok">var</span></td><td><span class="rz ok">var</span></td><td><span class="rz ok">var</span></td><td><span class="rz ok">var</span></td></tr>
-<tr><td><b>Ek paket 1 · Kümeler ve sınıflandırma</b></td><td>Nurseda</td><td><span class="rz ok">Ortak defterde</span></td><td>EkPaket1_Nurseda (1)<br><small>3/3 yorum · varsayım · 19.12.2026 16:04 · dosya adında “(1)”</small></td><td>3/3 yorum · 3/3 kod</td><td><span class="rz na">–</span></td><td><span class="rz ok">var</span></td><td><span class="rz ok">var</span></td><td><span class="rz yok">eksik</span></td><td><span class="rz na">–</span></td></tr>
+<tr><td><b>Ek paket 1 · Kümeler ve sınıflandırma</b></td><td>Nurseda</td><td><span class="rz ok">Ortak defterde</span></td><td>EkPaket1_Nurseda (1)<br><small>3/3 yorum · varsayım · 19.12.2026 16:04 · dosya adında “(1)”</small></td><td>3/3 yorum · 3/3 kod</td><td><span class="rz na">–</span></td><td><span class="rz ok">var</span></td><td><span class="rz ok">var</span></td><td><span class="rz ok">var</span></td><td><span class="rz na">–</span></td></tr>
 <tr><td><b>Ek paket 2 · Popüler konular</b></td><td>Alicem</td><td><span class="rz ok">Ortak defterde</span></td><td>EkPaket2_Alicem<br><small>5/5 yorum · varsayım · 22.12.2026 21:44</small></td><td>5/5 yorum · 5/5 kod</td><td><span class="rz na">–</span></td><td><span class="rz ok">var</span></td><td><span class="rz ok">var</span></td><td><span class="rz ok">var</span></td><td><span class="rz na">–</span></td></tr>
 </tbody></table></div><h3 style="margin-top:18px">Ortak parçalar</h3><div class="scroll"><table class="durum"><thead><tr><th>Parça</th><th>Sorumlu</th><th>Durum</th></tr></thead><tbody>
 <tr><td><b>Grup bilgisi</b></td><td>Barış (birleştirme)</td><td><span class="rz ok">dolu</span></td></tr>
@@ -3841,11 +3977,11 @@ ul.kural{list-style:none;padding:0;margin:0;display:grid;gap:8px}ul.kural li{dis
 </tbody></table></div><h3 style="margin-top:18px">Teslim kuralları (yönerge 3.2–3.3)</h3><ul class="kural">
 <li><span class="rz ok">tamam</span> Ortak defter Çalışma Zamanı → Tümünü çalıştır ile baştan sona hatasız çalışıyor</li>
 <li><span class="rz ok">tamam</span> Katkı beyanında beş üyenin satırı var</li>
-<li><span class="rz yok">eksik</span> Eksik: Kübra, Nurseda. Kullanmayan “Kullanılmadı” yazmalı; beyan edilmemiş kullanım dürüstlük ihlali sayılıyor.</li>
+<li><span class="rz ok">tamam</span> Yapay zekâ beyanında beş üyenin satırı var</li>
 <li><span class="rz ok">tamam</span> Varsayım defterinde üç bölümün satırları var</li>
 <li><span class="rz ok">tamam</span> Kaynaklarda üç bölümün makalesi var</li>
 <li><span class="rz yok">eksik</span> proje2/veri/ içinde CSV var. Taslak depoda sorun değil; resmi depoya (Uskudar-Universitesi) veri dosyaları konmamalı, yalnız indirme adımı kalmalı.</li>
-</ul><p class="st" style="margin-top:12px">Anlık görüntü: 22.12.2026 22:32 · efulii/datamining, proje2/ · Sayfa GitHub'a kendi bağlanamıyor (tarayıcı güvenliği); durum <code>proje2/atolye/durum.py</code> ile depodan okunup sayfaya yazılıyor. Güncellemek için Claude'a “durumu güncelle” demen yeterli.</p></div>
+</ul><p class="st" style="margin-top:12px">Anlık görüntü: 22.12.2026 22:41 · efulii/datamining, proje2/ · Sayfa GitHub'a kendi bağlanamıyor (tarayıcı güvenliği); durum <code>proje2/atolye/durum.py</code> ile depodan okunup sayfaya yazılıyor. Güncellemek için Claude'a “durumu güncelle” demen yeterli.</p></div>
 </div></section>
 </main>
 <footer class="band"><div class="wrap st">BIL545 Grup04 · Proje 2. Her bölüm sahibinin defterinden (ortak defterde tamamlandıysa oradan) üretilir; yorumlar değiştirilmeden aktarılır. Bölüm 1'deki hesaplar scikit-learn'ün k-ortalamalar (k-means++), Hopkins ve Ben-Hur adımlarını izleyen tarayıcı koduyla yapılır. Projedeki ayarda 1.4 defterin küme etiketlerini birebir kullanır; başka ayarlarda kümeler tarayıcıda kurulur.</div></footer>
@@ -4014,7 +4150,7 @@ function p14() {
 }
 
 // ---------- gezinme: aşağı doğru akış, şeritte bulunulan bölüm işaretlenir ----------
-const BOL = ['b1', 'b2', 'b3', 'ek1', 'ek2', 'durum'];
+const BOL = ['b1', 'b2', 'b3', 'ek1', 'ek2', 'ortak', 'durum'];
 const isaretle = id => document.querySelectorAll('nav.steps a').forEach(x => x.setAttribute('aria-current', x.getAttribute('href') === '#' + id ? 'page' : 'false'));
 const gozcu = new IntersectionObserver(es => { for (const en of es) if (en.isIntersecting) isaretle(en.target.dataset.bol); }, { rootMargin: '-45% 0px -50% 0px' });
 document.querySelectorAll('main > section').forEach(sec => { const b = /^(e1|b1)/.test(sec.id) ? 'b1' : (BOL.find(x => sec.id.startsWith(x)) || sec.id); sec.dataset.bol = b; gozcu.observe(sec); });
