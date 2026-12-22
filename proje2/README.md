@@ -1,6 +1,28 @@
-# Proje 2 · Kümeleme, aykırı gözlem, alt grup analizi
+# Proje 2 · Kümeleme, aykırı gözlem, alt grup analizi ve adillik (final)
 
-Teslim ve sunum: **14. hafta** (teslim sunumdan bir gün önce; geç teslimde günlük %5 kesinti, 3 günden sonra kabul yok). Ortak defter: [`BIL545_Proje2.ipynb`](BIL545_Proje2.ipynb) · [Colab'da aç](https://colab.research.google.com/github/efulii/datamining/blob/main/proje2/BIL545_Proje2.ipynb)
+**Soru (tek cümle):** Proje 1'de fiyat dilimini (ucuz / orta / pahalı) tahmin eden modelin verisinde doğal gruplar, aykırı ilanlar ve alt gruplara göre hata farkları var mı, ve bunlar modelin güvenilirliği hakkında ne söylüyor?  
+**Teslim:** 14. hafta, en geç **5 Ocak 2027** (teslim sunumdan bir gün önce; geç teslimde günlük %5 kesinti, 3 günden sonra kabul yok). Teslim iki yere: GitHub (`proje2/`) ve STIX (ortak defter); iki kopya aynı olmalı.  
+Grup, veri ve lisans bilgisi: [ana README](../README.md) · Proje 1: [`../proje1/README.md`](../proje1/README.md)
+
+## Defterin çalıştırılması
+
+1. Ortak defteri Colab'da açın: [`BIL545_Proje2.ipynb`](BIL545_Proje2.ipynb) · [Colab'da aç](https://colab.research.google.com/github/efulii/datamining/blob/main/proje2/BIL545_Proje2.ipynb).
+2. **Çalışma Zamanı → Tümünü çalıştır.** İlk hücre sürümleri yazdırır ve tohumu sabitler (`SEED = 42`). Model scikit-learn **1.6.1** ve pandas 2.2.3 ile kaydedildi; farklı bir sürümde yükleme hücresi uyarı verir.
+3. Veri depoya konmaz: "Proje 1'den devralınanlar" hücresi Proje 1'in çıktılarını (temizlenmiş veri, model, protokol) indirir; Bölüm 2'nin kanıt tablosu ham ilan dosyasını Inside Airbnb'den indirir.
+4. Süre: baştan sona yaklaşık 21 dakika (Colab, CPU). En uzun hücreler 2.3, 3.3, E1.2–E1.3 ve E2.1.
+
+## Dosyalar
+
+| Dosya | İçerik |
+|---|---|
+| [`BIL545_Proje2.ipynb`](BIL545_Proje2.ipynb) | **Teslim edilen ortak defter** (bütün bölümler, model kartı, sonuç, beyanlar) |
+| `BIL545_Proje2_Bolum1_Baris.ipynb` | Bölüm 1 çalışma defteri · Barış Refik Aykent |
+| `BIL545_Proje2_Bolum2_Kubra.ipynb` | Bölüm 2 çalışma defteri · Kübra Girit Kopuz |
+| `BIL545_Proje2_Bolum3_Elif.ipynb` | Bölüm 3 çalışma defteri · Elif Öztürk |
+| `BIL545_Proje2_EkPaket1_Nurseda (1).ipynb` | Ek paket 1 çalışma defteri · Nurseda Akgül |
+| `BIL545_Proje2_EkPaket2_Alicem.ipynb` | Ek paket 2 çalışma defteri · Alicem Elverdi |
+| `veri/` | Proje 1'in çıktıları ve Bölüm 1'in küme etiketleri (yalnız bu çalışma deposunda; resmi teslim deposuna konmaz) |
+| `atolye/` | Proje 2 sayfasının kaynağı (aşağıda) |
 
 ## Durum (22.12.2026)
 
@@ -19,7 +41,7 @@ Güncel kontrol: [Proje 2 sayfası → Teslim durumu](https://claude.ai/artifact
 | Tez ve araştırma yönleri | Elif | Taslak, onay bekliyor |
 | Yapay zekâ beyanı | Kübra, Nurseda | Taslak, onay bekliyor |
 
-## Ara bulgular
+## Bulgular
 
 | Bölüm | Ne bulduk? |
 |---|---|
@@ -73,6 +95,10 @@ Kaynak: `atolye/`. Bölümler, ortak defterde tamamlanmışsa oradan, değilse s
 | Bölüm 3 | Alt grup analizi | Elif | Tez ve araştırma yönleri |
 | Ek paket 1 | Kümeler ve sınıflandırma | Nurseda | |
 | Ek paket 2 | Popüler konular | Alicem | Model kartı |
+
+## Katkı beyanı
+
+Ayrıntılı tablo: ortak defterin sonundaki "Katkı beyanı" ve [ana README](../README.md#katkı-beyanı-proje-2). Yapay zekâ beyanları ortak defterin sonunda.
 
 ## Çalışma düzeni
 
