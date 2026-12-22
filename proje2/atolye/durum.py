@@ -77,6 +77,7 @@ ORTAK = [  # (parça, sorumlu, dolu mu)
     ("Model kartı", "Alicem", not re.search(r"\| Amaç \| \|", metin("## Model kartı"))),
     ("Tez ve araştırma yönleri (%5)", "Elif", not bos(metin("## Tez ve araştırma"))),
 ]
+TASLAK = {"Proje 1'den devralınanlar ve düzeltmeler (%10)": metin("## Proje 1'den devralınanlar"), "Tez ve araştırma yönleri (%5)": metin("## Tez ve araştırma"), "Sonuç ve sınırlılıklar": metin("## Sonuç ve sınırlılıklar")}
 kodlar = [c for c in C if c.cell_type == "code" and c.source.strip() not in ("# Kodunuz", "")]
 sirali = [c.execution_count for c in kodlar]
 tumu = all(c.get("execution_count") is not None for c in kodlar) and not any(any(o.output_type == "error" for o in c.outputs) for c in kodlar)
@@ -89,7 +90,7 @@ def rozet(v, ok="var", yok="eksik", na="–"):
 
 def uret():
     e = html.escape
-    tamam = sum(r["sinif"] == "ok" for r in satirlar) + sum(x[2] for x in ORTAK)
+    tamam = sum(r["sinif"] == "ok" for r in satirlar) + sum(x[2] and "onayı bekleniyor" not in TASLAK.get(x[0], "") for x in ORTAK)
     toplam = len(satirlar) + len(ORTAK)
     son = git("log", "-1", "--format=%h · %ad · %an", "--date=format:%d.%m.%Y %H:%M", "--", "proje2")
     h = [f'<div class="figs"><div class="f1 k"><small>Tamamlanan parça</small><b>{tamam} / {toplam}</b><i>ortak defterde</i></div>'
@@ -104,7 +105,9 @@ def uret():
                  f'<td>{rozet(o["okuma"]) if o["okuma"] is not None else rozet(None)}</td><td>{rozet(r["varsayim"])}</td><td>{rozet(r["katki"])}</td><td>{rozet(r["ai"])}</td><td>{rozet(r["kaynak"])}</td></tr>')
     h.append('</tbody></table></div><h3 style="margin-top:18px">Ortak parçalar</h3><div class="scroll"><table class="durum"><thead><tr><th>Parça</th><th>Sorumlu</th><th>Durum</th></tr></thead><tbody>')
     for ad, kim, dolu in ORTAK:
-        h.append(f'<tr><td><b>{e(ad)}</b></td><td>{e(kim)}</td><td><span class="rz {"ok" if dolu else "yok"}">{"dolu" if dolu else "boş"}</span></td></tr>')
+        taslak = dolu and "onayı bekleniyor" in TASLAK.get(ad, "")
+        rz, yz = ("yarim", "taslak · onay bekliyor") if taslak else (("ok", "dolu") if dolu else ("yok", "boş"))
+        h.append(f'<tr><td><b>{e(ad)}</b></td><td>{e(kim)}</td><td><span class="rz {rz}">{yz}</span></td></tr>')
     h.append('</tbody></table></div><h3 style="margin-top:18px">Teslim kuralları (yönerge 3.2–3.3)</h3><ul class="kural">')
     kurallar = [
         (tumu and ardisik, "Ortak defter Çalışma Zamanı → Tümünü çalıştır ile baştan sona hatasız çalışıyor",
