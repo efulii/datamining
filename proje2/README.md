@@ -37,9 +37,9 @@ Güncel kontrol: [Proje 2 sayfası → Teslim durumu](https://claude.ai/artifact
 | Ek paket 2 · Popüler konular | Alicem | Ortak defterde |
 | Model kartı | Alicem | Tamam |
 | Grup bilgisi, Sonuç ve sınırlılıklar | Barış | Tamam |
-| Proje 1'den devralınanlar ve düzeltmeler | Kübra | Taslak, onay bekliyor |
-| Tez ve araştırma yönleri | Elif | Taslak, onay bekliyor |
-| Yapay zekâ beyanı | Kübra | Taslak, onay bekliyor (Nurseda onayladı) |
+| Proje 1'den devralınanlar ve düzeltmeler | Kübra | Tamam |
+| Tez ve araştırma yönleri | Elif | Tamam |
+| Yapay zekâ beyanı | herkes | Tamam |
 
 Teslimden önce: katkı ve yapay zekâ beyanında herkesin satırı, Kaynaklar'da her bölümün makalesi (Ben-Hur 2002, Liu 2008, Mehrabi 2021) ve ortak defterin Colab'da **Tümünü çalıştır** ile baştan sona hatasız çalışması (son kontrol 22.12: 26 dakikada hatasız, veri ham kaynaktan üretilerek).
 
