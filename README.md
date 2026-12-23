@@ -42,7 +42,7 @@ Proje 2 de veriyi depoda tutmaz: ortak defterin "Proje 1'den devralınanlar" hü
 | `proje2/` | Proje 2 · kümeleme, aykırı gözlem, alt grup ve adillik (final) | 14. hafta (en geç 5 Ocak 2027) | [`proje2/README.md`](proje2/README.md) |
 
 1. Defteri Colab'da açın: [Proje 1](https://colab.research.google.com/github/efulii/datamining/blob/main/proje1/BIL545_Proje1_Birlesik.ipynb) · [Proje 2](https://colab.research.google.com/github/efulii/datamining/blob/main/proje2/BIL545_Proje2.ipynb).
-2. **Çalışma Zamanı → Tümünü çalıştır.** Sürümler ilk hücrede yazdırılır (scikit-learn 1.6.1, pandas 2.2.3), tohum `SEED = 42`. Proje 2 defteri baştan sona yaklaşık 21 dakikada hatasız çalışıyor.
+2. **Çalışma Zamanı → Tümünü çalıştır.** Sürümler ilk hücrede yazdırılır (scikit-learn 1.6.1, pandas 2.2.3), tohum `SEED = 42`. Proje 2 defteri baştan sona yaklaşık 26 dakikada hatasız çalışıyor.
 
 ## Sonuç özeti
 

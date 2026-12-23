@@ -9,7 +9,7 @@ Grup, veri ve lisans bilgisi: [ana README](../README.md) · Proje 1: [`../proje1
 1. Ortak defteri Colab'da açın: [`BIL545_Proje2.ipynb`](BIL545_Proje2.ipynb) · [Colab'da aç](https://colab.research.google.com/github/efulii/datamining/blob/main/proje2/BIL545_Proje2.ipynb).
 2. **Çalışma Zamanı → Tümünü çalıştır.** İlk hücre sürümleri yazdırır ve tohumu sabitler (`SEED = 42`). Model scikit-learn **1.6.1** ve pandas 2.2.3 ile kaydedildi; farklı bir sürümde yükleme hücresi uyarı verir.
 3. Veri depoya konmaz: "Proje 1'den devralınanlar" hücresi ham veriyi Inside Airbnb'den indirip Proje 1'in temizlenmiş verisini, modelini ve kat dışı tahminlerini oturumda yeniden üretir (yaklaşık 1 dakika).
-4. Süre: baştan sona yaklaşık 21 dakika (Colab, CPU). En uzun hücreler 2.3, 3.3, E1.2–E1.3 ve E2.1.
+4. Süre: baştan sona yaklaşık 26 dakika (Colab, CPU). En uzun hücreler 2.3, 3.3, E1.2–E1.3 ve E2.1.
 
 ## Dosyalar
 
@@ -19,7 +19,7 @@ Grup, veri ve lisans bilgisi: [ana README](../README.md) · Proje 1: [`../proje1
 | `BIL545_Proje2_Bolum1_Baris.ipynb` | Bölüm 1 çalışma defteri · Barış Refik Aykent |
 | `BIL545_Proje2_Bolum2_Kubra.ipynb` | Bölüm 2 çalışma defteri · Kübra Girit Kopuz |
 | `BIL545_Proje2_Bolum3_Elif.ipynb` | Bölüm 3 çalışma defteri · Elif Öztürk |
-| `BIL545_Proje2_EkPaket1_Nurseda (1).ipynb` | Ek paket 1 çalışma defteri · Nurseda Akgül |
+| `BIL545_Proje2_EkPaket1_Nurseda.ipynb` | Ek paket 1 çalışma defteri · Nurseda Akgül |
 | `BIL545_Proje2_EkPaket2_Alicem.ipynb` | Ek paket 2 çalışma defteri (model kartı taslağı sondaki hücrede; tek başına ≈ 10 dk) · Alicem Elverdi |
 | `p1_protokol.json` | Proje 1'in ayar dosyası (veri içermez) |
 | `atolye/` | Proje 2 sayfasının kaynağı (aşağıda) |
